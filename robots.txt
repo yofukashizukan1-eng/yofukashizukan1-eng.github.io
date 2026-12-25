@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /_source/
+Sitemap: https://yofukashizukan1-eng.github.io/sitemap.xml
