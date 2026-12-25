@@ -80,7 +80,7 @@ class Site:
         o=[b for b in A if b[1]==shelf and b[0]!=slug][:2] or [b for b in A if b[1]=='movie'][:2]
         nx='<p class="next">'+''.join(f'<a href="{s.L(b[0])}">{e(TT[b[0]][0])}</a>' for b in o)+f'<a href="{s.L("articles")}">記事の一覧</a></p>'
         hr=HERO.get(slug);H=f'<div class="hi">{s.fig(hr[0],hr[1],False)}</div>' if hr else ''
-        up='' if date=='2026-12-25' else '（2026年12月14日に改訂）'
+        up='' if date!='2026-12-13' else '（2026年12月14日に改訂）'
         n=len(re.sub(r'\s','',T.split('## 参考資料')[0]))
         return f'<article class="art"><header class="ah"><div class="in"><h1>{e(h)}</h1>'+(f'<p class="sub">{e(sub)}</p>' if sub else '')+f'<p class="m">{cat}　{jd(date)}公開{up}　読む時間 約{round(n/600)}分</p></div></header>{H}<div class="ab">'+''.join(body).replace('<ol class="src">','<ol class="src">')+nx+'</div></article>'
     def plate(s,a):
