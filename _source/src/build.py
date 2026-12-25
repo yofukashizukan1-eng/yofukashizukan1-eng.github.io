@@ -118,7 +118,7 @@ class Site:
     def top(s):return f'<header class="top"><div class="in"><a class="logo" href="{s.L()}"><img src="{s.I("icon")}" alt="">よふかし図鑑</a><nav aria-label="サイト内">'+''.join(f'<a href="{s.L(k)}">{t}</a>' for k,t in NAV)+'</nav></div></header>'
     def foot(s):return f'<footer><div class="in"><div><p>よふかし図鑑　NIGHT OWL FILES</p><p>出典の扱い、画像の利用条件、プライバシーは「この図鑑について」にまとめています。</p></div><nav aria-label="フッター">'+''.join(f'<a href="{s.L(k)}">{t}</a>' for k,t in NAV)+f'<a href="{YT}">YouTube</a></nav></div></footer>'
 NAV=[('articles','記事'),('facts','早見表'),('next','これから'),('about','この図鑑について')]
-VERIFY=os.environ.get('VERIFY','')
+VERIFY='0tDk5gE-gH-XwblTTXorEVVOA-96HRpUCHtZ0y1Syjc'  # Search Console の所有確認。消さない
 DESC='オカルト、都市伝説、未解決事件を、公開された記録から読む図鑑。きさらぎ駅、ディアトロフ峠事件、呪いの板などを、一話完結で出典を付けて解説します。'
 SL=[a[0] for a in A];TT={}
 for k in SL:
@@ -158,6 +158,7 @@ for k,t,d,b0 in [(k,t,d,None) for k,t,d,_ in (setattr(s,'r','') or s.pages())]:
 prune(O.rstrip('/'),al)
 if BASE:
     open(O+'sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{BASE}{u}</loc></url>' for u in urls)+'</urlset>')
+    open(O+'google3402a6f284d38546.html','w').write('google-site-verification: google3402a6f284d38546.html')  # 所有確認。消さない
     open(O+'feed.xml','w').write('<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>よふかし図鑑</title><link>'+BASE+'</link><description>'+e(DESC)+'</description><language>ja</language>'+''.join(f'<item><title>{e(TT[a[0]][0])}</title><link>{BASE}articles/{a[0]}/</link><guid>{BASE}articles/{a[0]}/</guid><description>{e(a[4])}</description></item>' for a in A)+'</channel></rss>')
     open(O+'404.html','w').write(f'<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>ページが見つかりません｜よふかし図鑑</title><link rel="stylesheet" href="{BASE}style.css"></head><body><section class="band"><div class="in"><h2>このページは、まだ白紙です</h2><p class="lead">住所が変わったか、最初からなかったページです。</p><a class="btn" href="{BASE}">表紙へ戻る</a></div></section></body></html>')
     open(O+'robots.txt','w').write(f'User-agent: *\nAllow: /\nDisallow: /_source/\nSitemap: {BASE}sitemap.xml\n')
