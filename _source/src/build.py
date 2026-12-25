@@ -7,7 +7,7 @@ import re,os,sys,json,html,shutil,hashlib
 from urllib.parse import quote
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));sys.path.insert(0,R+'/src')
 from data import *
-BASE=sys.argv[1].rstrip('/')+'/' if len(sys.argv)>1 else ''
+BASE=f'https://{DOMAIN}/' if DOMAIN else sys.argv[1].rstrip('/')+'/' if len(sys.argv)>1 else ''   # 独自ドメインがあれば、いつもそちらを使う
 META=json.load(open(R+'/src/meta.json'));e=html.escape
 def svg(c):
     s=open(f'{R}/src/icons/{c}.svg').read();s=re.sub(r'<\?xml.*?\?>','',s)
@@ -315,6 +315,7 @@ if BASE:
     open(O+'google3402a6f284d38546.html','w').write('google-site-verification: google3402a6f284d38546.html')  # 所有確認。消さない
     open(O+'feed.xml','w').write('<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>よふかし図鑑</title><link>'+BASE+'</link><description>'+e(DESC)+'</description><language>ja</language>'+''.join(f'<item><title>{e(TT[a[0]])}</title><link>{BASE}articles/{a[0]}/</link><guid>{BASE}articles/{a[0]}/</guid><description>{e(a[4])}</description></item>' for a in A)+'</channel></rss>')
     open(O+'404.html','w').write(f'<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">{EARLY}<title>ページが見つかりません｜よふかし図鑑</title><link rel="stylesheet" href="{BASE}style.css?v={CV}"></head><body><section class="band"><div class="in"><h2>このページは、まだ白紙です</h2><p class="lead">住所が変わったか、最初からなかったページです。</p><a class="btn" href="{BASE}">表紙へ戻る</a></div></section></body></html>')
+    if DOMAIN:open(O+'CNAME','w').write(DOMAIN+'\n')   # GitHub Pages の独自ドメイン。消さない
     if ADS:open(O+'ads.txt','w').write(f'google.com, {ADS[0][3:]}, DIRECT, f08c47fec0942fa0\n')
     open(O+'robots.txt','w').write(f'User-agent: *\nAllow: /\nDisallow: /_source/\nSitemap: {BASE}sitemap.xml\n')
 print('ok',len(H),len(urls),os.listdir(R+'/out/artifact/img'))

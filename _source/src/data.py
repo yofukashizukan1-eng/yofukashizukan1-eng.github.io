@@ -11,6 +11,7 @@ CATS=[('toshi','都市伝説','ネットと街で語られてきた噂','1F689')
 # 公開した動画：'記事の名前':('YouTubeの動画ID','動画の題名')。ここに足すと、記事の上に動画が出る
 VIDEO={}
 CHANNEL='UCUNyKRnnC-bxFKor_9p8lVg'
+DOMAIN=''  # 独自ドメイン。DNSの設定が終わってから 'yofukashi-files.com' を入れる（先に入れると、サイトが開けなくなる）
 IRAI=''  # 題材の依頼の受け取り口（Cloudflare Workers の住所＋/irai）。空のあいだは、依頼ページも道も出ない
 ADS=()  # 広告（AdSense）。審査に通ったら ('ca-pub-番号','広告枠の番号')
 NOAD=['dark-web','dyatlov-pass']  # 広告を出さない記事（犯罪や、実際に亡くなった人の話）
