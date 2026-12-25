@@ -39,3 +39,8 @@
 2026年12月26日から https://yofukashi-files.com/ 。以前の yofukashizukan1-eng.github.io は自動で転送される。
 ・data.py の DOMAIN の行と、いちばん上の CNAME ファイルは消さない（消すとサイトが開けなくなる）。
 ・build.py に渡す住所が以前のものでも、DOMAIN が優先されるのでそのままでよい。公開後の確認は新しい住所で行い、報告にも新しい住所を書く。
+
+【題材の依頼と案件の受け取り口】
+2026年12月26日に公開。受け取り口は https://uketsuke.yofukashi-files.com （Cloudflare の Worker「yofukashi-irai」、保存場所は D1「yofukashi-irai」）。
+・data.py の IRAI の行は消さない（消すと「題材の依頼」と「企業・団体の方へ」のページが消える）。
+・届いた内容（投稿者の名前、会社名、メールアドレスを含む）は、記事、サイト、このリポジトリに書かない。リポジトリは誰でも見られる。
