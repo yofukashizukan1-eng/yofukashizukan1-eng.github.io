@@ -54,6 +54,7 @@ sup{line-height:0}
 .mood a{text-decoration:none;display:block}.mood a:hover b{color:var(--seal)}.mood b{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:6px;text-decoration-thickness:2px}
 
 /* まとめ */
+.ab figure img{width:auto;max-height:min(600px,74vh);border-radius:4px}.pl img{height:100%}
 .chip{display:inline-block;font-size:13.5px;font-weight:700;line-height:1.5;color:var(--gold);border:1px solid var(--gold);border-radius:3px;padding:4px 11px;text-decoration:none;margin-bottom:14px}.ah .ds{margin:14px 0 0;font-size:16.5px;line-height:1.9}.ah h1{font-size:clamp(24px,4.4vw,38px);line-height:1.5}.ah .in{padding-bottom:10px}
 .ab>h2{margin:2.2em 0 .7em;padding:0 0 0 14px;border:0;border-left:4px solid var(--gold);color:var(--fg);font-size:clamp(20px,3.2vw,25px);line-height:1.55}.ab>p{margin-bottom:.9em}
 .pts{background:var(--box);border-radius:6px;padding:18px 20px 16px;margin:0 0 1.8em}.pts b{color:var(--gold)}.pts ul{margin:8px 0 0;padding-left:1.2em}.pts li{margin-bottom:6px;line-height:1.8}
