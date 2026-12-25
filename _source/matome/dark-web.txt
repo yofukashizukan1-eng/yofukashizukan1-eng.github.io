@@ -1,0 +1,38 @@
+# 【ダークウェブ】殺し屋サイトとレッドルームの真相まとめ
+殺人の生中継、殺し屋の通販サイト。ネットの裏側の噂は、どこまで本当なのか。調査と論文からまとめました。
+・有名な殺し屋サイトは、代金をだまし取る詐欺だった
+・「レッドルーム」が実在する証拠は見つかっていない
+・約2万5000サイトを調べた研究では、8割以上がコピーサイト
+## そもそもダークウェブって何？
+専用のソフトがないと見られないサイトの集まり。違法な取引の場がある一方で、ニュースサイトの写しや、安全に連絡を取るための道具も置かれている。[1]
+## 殺し屋サイト「ベサ・マフィア」の正体
+お金を払えば殺し屋を手配する、とうたった有名なサイト。中を調べた技術者によって、詐欺だとあばかれた。[2][3]
+依頼に使われた金額は40万ポンドを超え、名前を書かれた人は約175人にのぼるとみられている。[4]
+2022年、運営していたとされる5人がルーマニアで逮捕された。[3]
+## 詐欺でも、笑えない
+殺し屋は来なくても、殺意を持った依頼者は本物。だまされた依頼者が、のちに自分で事件を起こした例もある。[5]
+また、詐欺サイトではない犯罪者の掲示板を通じて、実際に起きた殺人が2件あるとする取材者もいる。「全部ウソ」とも言い切れない。[6]
+## レッドルームは実在する？
+客がお金を払い、残酷な行為を生中継で見る部屋。ベサ・マフィアをあばいた技術者は、ばかげた作り話だと切り捨てている。[2]
+「ない」と証明することはできない。それでも、このまとめで調べた範囲に、実在を示す記録はなかった。
+## 研究者が数えた、本当の中身
+| 調べたこと | 結果 |
+|---|---|
+| たどり着けたサイト | 2万4911 |
+| コピーサイト | 83% |
+| 重複を除いた数 | 4008 |
+| 言語 | 88%が英語 |
+8か月かけた調査。論文[7]による。
+重複を除いて分けると、いちばん多かったのは偽物の販売に関するサイトだった。[7]
+## のぞいてみよう、はおすすめしない
+入り口や探し方は載せない。詐欺が多く、開いただけで違法なものを見てしまうおそれもある。興味があるなら、本や論文、取材した番組で知るのがいちばん安全。
+## まとめ
+映画のような闇の世界を期待して開くと、出てくるのはコピーと詐欺。そして詐欺サイトに残っていたのは、本気でお金を払った人たちの記録だった。
+## 参考資料
+1. [ダークウェブの大規模調査の紹介（英語）｜EurekAlert!（2026年6月29日）](https://www.eurekalert.org/news-releases/1133546)（確認日2026年12月26日）
+2. [Darknet Diaries 第156回の書き起こし（調査した技術者の話）](https://darknetdiaries.com/transcript/156)（確認日2026年12月26日）
+3. [Cops Nab Five Alleged Ringleaders｜Gizmodo（2022年）](https://gizmodo.com/besa-mafia-alleged-ringleaders-arrested-1848769128)（確認日2026年12月26日）
+4. [How a British journalist exposed a hitman-for-hire website｜Cybercrime Magazine（2025年1月15日、英紙タイムズの報道の紹介）](https://cybersecurityventures.com/how-a-british-journalist-exposed-a-hitman-for-hire-website/)（確認日2026年12月26日）
+5. [Inside the dark web’s online murder-for-hire scams｜The Hustle](https://thehustle.co/assassination-market-bitcoin-murder-scam)（確認日2026年12月26日）
+6. [How to hire a dark net hitman｜Jamie Bartlett](https://jamiejbartlett.substack.com/p/how-to-hire-a-dark-net-hitman)（確認日2026年12月26日）
+7. [Snorkeling in dark waters（IEEE Transactions on Information Forensics and Security 掲載論文の拡張版）｜arXiv](https://arxiv.org/pdf/2504.16836)（確認日2026年12月26日）
