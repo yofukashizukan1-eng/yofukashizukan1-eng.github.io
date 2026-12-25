@@ -48,6 +48,7 @@ class Site:
             f=m['file'].replace(' ','_');h=hashlib.md5(f.encode()).hexdigest();q=quote(f);a=f'{h[0]}/{h[:2]}/{q}'
             t='thumbnail.'+f.rsplit('.',1)[1] if len(f.encode())>160 else q   # 長すぎる名前は、Commons側で thumbnail に縮められる
             return f'https://thumb.wikimedia.org/wikipedia/commons/thumb/{a}/960px-{t}' if m['w']==960 else f'https://upload.wikimedia.org/wikipedia/commons/{a}'
+        if not os.path.exists(f'{R}/src/img/{n}.jpg'):sys.exit(f'画像が無い: {n}')
         return f'{s.r}img/{n}.jpg'
     def fig(s,k,cap,lazy=True):
         return f'<figure><img src="{s.I(k)}"{B(k)} alt="{e(cap)}"{" loading=lazy" if lazy else ""}><figcaption>{e(cap)}<br>画像：{credit(k)}</figcaption></figure>'
@@ -227,7 +228,7 @@ UPDATED={k:'2026-12-26' for k in 'dyatlov-pass flat-earth-myth moon-landing curs
 for k in SL:
     TT[k]=open(f'{R}/matome/{k}.txt').readline()[2:].strip()
 FONT='<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">'
-CSS=open(R+'/src/style.css').read()
+CSS=open(R+'/src/style.css').read();CV=hashlib.md5(CSS.encode()).hexdigest()[:8]   # 見た目を直したら番号が変わり、古い控えが使われない
 shutil.rmtree(R+'/out',ignore_errors=True)
 for d in('artifact','pages'):shutil.copytree(R+'/src/img',f'{R}/out/{d}/img')
 def prune(d,h):
@@ -257,13 +258,13 @@ for k,t,d,b0 in [(k,t,d,None) for k,t,d,_ in (setattr(s,'r','') or s.pages())]:
     if ld and BASE:og+='<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False).replace('<','\\u003c')+'</script>'
     if BASE:og+=f'<link rel="alternate" type="application/rss+xml" title="よふかし図鑑" href="{BASE}feed.xml">'
     if VERIFY and not k:og+=f'<meta name="google-site-verification" content="{VERIFY}">'
-    h=f'<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{EARLY}<title>{e(t)}</title><meta name="description" content="{e(d)}">{og}<link rel="icon" href="{s.r}img/icon.jpg">{FONT}<link rel="stylesheet" href="{s.r}style.css"></head><body>{s.top(k,s.ch if k in SL else None)}<main>{b}</main>{s.foot()}<script>{AKJS}</script></body></html>'
+    h=f'<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{EARLY}<title>{e(t)}</title><meta name="description" content="{e(d)}">{og}<link rel="icon" href="{s.r}img/icon.jpg">{FONT}<link rel="stylesheet" href="{s.r}style.css?v={CV}"></head><body>{s.top(k,s.ch if k in SL else None)}<main>{b}</main>{s.foot()}<script>{AKJS}</script></body></html>'
     os.makedirs(O+path,exist_ok=True);open(O+path+'index.html','w').write(h);al+=h
 prune(O.rstrip('/'),al)
 if BASE:
     open(O+'sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{BASE}{u}</loc></url>' for u in urls)+'</urlset>')
     open(O+'google3402a6f284d38546.html','w').write('google-site-verification: google3402a6f284d38546.html')  # 所有確認。消さない
     open(O+'feed.xml','w').write('<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>よふかし図鑑</title><link>'+BASE+'</link><description>'+e(DESC)+'</description><language>ja</language>'+''.join(f'<item><title>{e(TT[a[0]])}</title><link>{BASE}articles/{a[0]}/</link><guid>{BASE}articles/{a[0]}/</guid><description>{e(a[4])}</description></item>' for a in A)+'</channel></rss>')
-    open(O+'404.html','w').write(f'<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">{EARLY}<title>ページが見つかりません｜よふかし図鑑</title><link rel="stylesheet" href="{BASE}style.css"></head><body><section class="band"><div class="in"><h2>このページは、まだ白紙です</h2><p class="lead">住所が変わったか、最初からなかったページです。</p><a class="btn" href="{BASE}">表紙へ戻る</a></div></section></body></html>')
+    open(O+'404.html','w').write(f'<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">{EARLY}<title>ページが見つかりません｜よふかし図鑑</title><link rel="stylesheet" href="{BASE}style.css?v={CV}"></head><body><section class="band"><div class="in"><h2>このページは、まだ白紙です</h2><p class="lead">住所が変わったか、最初からなかったページです。</p><a class="btn" href="{BASE}">表紙へ戻る</a></div></section></body></html>')
     open(O+'robots.txt','w').write(f'User-agent: *\nAllow: /\nDisallow: /_source/\nSitemap: {BASE}sitemap.xml\n')
 print('ok',len(H),len(urls),os.listdir(R+'/out/artifact/img'))
