@@ -20,6 +20,17 @@ def credit(k):
     lt='パブリックドメイン' if 'ublic' in l else l
     if l in LIC: lt=f'<a href="https://creativecommons.org/licenses/{LIC[l]}/">{l}</a>'
     return f'<a href="{e(m["page"])}">{e(a)}</a>／{lt}'
+def lum():                              # 明るい写真ほど強く落とす割合。Pillowが無い環境では保存済みの値を使う
+    f=R+'/src/lum.json';L=json.load(open(f)) if os.path.exists(f) else {}
+    try:
+        from PIL import Image,ImageStat
+        for n in sorted(os.listdir(R+'/src/img')):
+            if n[:-4] not in L:L[n[:-4]]=round(min(.9,max(.5,92/ImageStat.Stat(Image.open(R+'/src/img/'+n).convert('L')).mean[0])),2)
+        json.dump(L,open(f,'w'),indent=0)
+    except ImportError:pass
+    return L
+LUM=lum()
+def B(k):return f' style="--b:{LUM.get(k,.7)}"'
 class Site:
     def __init__(s,spa):s.spa=spa
     def L(s,k=''):                      # ページへのリンク
@@ -27,7 +38,7 @@ class Site:
         return s.r+(('articles/'+k+'/') if k in SL else (k+'/' if k else '')) or './'
     def I(s,n):return f'{s.r}img/{n}.jpg'
     def fig(s,k,cap,lazy=True):
-        return f'<figure><img src="{s.I(k)}" alt="{e(cap)}"{" loading=lazy" if lazy else ""}><figcaption>{e(cap)}<br>画像：{credit(k)}</figcaption></figure>'
+        return f'<figure><img src="{s.I(k)}"{B(k)} alt="{e(cap)}"{" loading=lazy" if lazy else ""}><figcaption>{e(cap)}<br>画像：{credit(k)}</figcaption></figure>'
     def article(s,a):
         slug,shelf,cat,pl,desc,date=a;T=open(f'{R}/content/{slug}.txt').read();P=slug+'-'
         lines=[x for x in T.split('\n')];t=lines[0][2:];h,_,sub=t.partition('　')
@@ -75,7 +86,7 @@ class Site:
                 body.append(f'<blockquote class="q">{il(m[1])}<small>{il(m[2])}</small></blockquote>');continue
             body.append(f'<p{" class=ld" if first else ""}>{il(x)}</p>');first=False
         body.append('</ol>')
-        jl='<details class="jump"><summary>この記事の目次</summary><ol>'+''.join(f'<li><a href="#{k}" data-j>{e(c)}</a></li>' for k,c in ch)+'</ol></details>'
+        s.ch=ch;jl='<details class="jump"><summary>この記事の目次</summary><ol>'+''.join(f'<li><a href="#{k}" data-j>{e(c)}</a></li>' for k,c in ch)+'</ol></details>'
         k0=next(n for n,b in enumerate(body) if b.startswith('<h2'));body.insert(k0,jl)
         o=[b for b in A if b[1]==shelf and b[0]!=slug][:2] or [b for b in A if b[1]=='movie'][:2]
         nx='<p class="next">'+''.join(f'<a href="{s.L(b[0])}">{e(TT[b[0]][0])}</a>' for b in o)+f'<a href="{s.L("articles")}">記事の一覧</a></p>'
@@ -84,7 +95,7 @@ class Site:
         n=len(re.sub(r'\s','',T.split('## 参考資料')[0]))
         return f'<article class="art"><header class="ah"><div class="in"><h1>{e(h)}</h1>'+(f'<p class="sub">{e(sub)}</p>' if sub else '')+f'<p class="m">{cat}　{jd(date)}公開{up}　読む時間 約{round(n/600)}分</p></div></header>{H}<div class="ab">'+''.join(body).replace('<ol class="src">','<ol class="src">')+nx+'</div></article>'
     def plate(s,a):
-        return f'<img src="{s.I(a[3])}" alt="" loading="lazy">' if a[3] in META else svg(a[3])
+        return f'<img src="{s.I(a[3])}"{B(a[3])} alt="" loading="lazy">' if a[3] in META else svg(a[3])
     def card(s,a):
         h=TT[a[0]][0]
         return f'<a class="card" href="{s.L(a[0])}"><span class="pl">{s.plate(a)}</span><h3>{e(h)}</h3><p>{e(a[4])}</p><small>{a[2]}　{jd(a[5])}</small></a>'
@@ -93,10 +104,10 @@ class Site:
     def vids(s):return ''.join(f'<li><b>{e(a)}</b><span>{e(b)}</span>'+(f'<a href="{s.L(k)}">関連する記事を読む</a>' if k else '<i>記事は準備中</i>')+'</li>' for a,b,k in VID)
     def home(s):
         d=[a for a in A if a[1]=='deep'][0]
-        return f'''<section class="hero"><div class="in"><div><h1>よふかし<br>図鑑</h1><p>オカルト、都市伝説、未解決事件を、公開された記録から読む図鑑。予備知識も、動画を見ておく必要もありません。気になる一話からどうぞ。</p><a class="btn" href="{s.L('dyatlov-pass')}">今夜の一話を読む</a></div><figure><img src="{s.I('hero')}" alt="空の端から顔を出し、その向こうの仕組みをのぞく旅人の版画" width="1280" height="1072"><figcaption>「フラマリオン版画」（色を加工）。画像：{credit('er_flammarion')}</figcaption></figure></div></section>
+        return f'''<section class="hero"><div class="in"><div><h1>よふかし<br>図鑑</h1><p>オカルト、都市伝説、未解決事件を、公開された記録から読む図鑑。予備知識も、動画を見ておく必要もありません。気になる一話からどうぞ。</p><a class="btn" href="{s.L('dyatlov-pass')}">今夜の一話を読む</a></div><figure><img src="{s.I('hero')}"{B('hero')} alt="空の端から顔を出し、その向こうの仕組みをのぞく旅人の版画" width="1280" height="1072"><figcaption>「フラマリオン版画」（色を加工）。画像：{credit('er_flammarion')}</figcaption></figure></div></section>
 <section class="band paper"><div class="in"><h2>気分で選ぶ</h2><p class="lead">どれも10分前後で読める一話完結です。</p><ul class="toc mood">{''.join(f'<li><a href="{s.L(k)}"><b>{e(a)}</b><span>{e(b)}</span></a></li>' for a,b,k in MOOD)}</ul></div></section>
 <section class="band night"><div class="in"><h2>動画のつづき</h2><p class="lead">動画で取り上げる題材を、もう一段くわしく。動画を見ていなくても、記事だけで話が分かるように書いています。</p>{s.shelf('movie')}</div></section>
-<section class="band paper"><div class="in"><h2>奥の書庫</h2><p class="lead">細かすぎたり、暗すぎたりして、動画には載せにくい題材を置く棚です。</p><a class="wide" href="{s.L(d[0])}"><img src="{s.I(d[3])}" alt="文字が刻まれた鉛の板の図" loading="lazy"><div><h3>{e(TT[d[0]][0])}</h3><p>{e(d[4])}</p><span>文面を読む</span></div></a></div></section>
+<section class="band paper"><div class="in"><h2>奥の書庫</h2><p class="lead">細かすぎたり、暗すぎたりして、動画には載せにくい題材を置く棚です。</p><a class="wide" href="{s.L(d[0])}"><img src="{s.I(d[3])}"{B(d[3])} alt="文字が刻まれた鉛の板の図" loading="lazy"><div><h3>{e(TT[d[0]][0])}</h3><p>{e(d[4])}</p><span>文面を読む</span></div></a></div></section>
 <section class="band night"><div class="in"><h2>標本棚</h2><p class="lead">一話で読み切れる、都市伝説と伝承の記録です。</p>{s.shelf('std','sm')}</div></section>
 <section class="band paper"><div class="in"><h2>噂と記録の早見表</h2><p class="lead">その噂、記録ではどうなっている？　記事の結論を短くまとめました。</p>{s.facts(F[:3])}<a class="btn" href="{s.L('facts')}">早見表をすべて見る</a></div></section>
 <section class="band night"><div class="in"><h2>これからひらくページ</h2><p class="lead">次に調べたい題材と、その記事で答えを探す問いです。</p><ul class="toc">{s.li(FUT[:4])}</ul><p><a href="{s.L('next')}">予定をすべて見る</a></p></div></section>'''
@@ -113,10 +124,23 @@ class Site:
 <h2>画像</h2><p>写真と図版は、パブリックドメインまたはクリエイティブ・コモンズの画像です。作者と利用条件は、画像の下に書いています。大きさや色を変えたものがあります。線画のアイコンは<a href="https://openmoji.org/">OpenMoji</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>、色を変更）です。</p><p>一覧の図版：{'／'.join(credit(a[3]) for a in A if a[3] in META)}</p>
 <h2>読む方へのお願い</h2><p>記事には、実際に亡くなった方や、そのご家族がいる出来事が出てきます。登場する人や関係者への誹謗中傷はおやめください。</p>
 <h2>訂正</h2><p>誤りが見つかったときは、記事を直し、改訂した日を記します。間違いのご指摘や調べてほしい話は、<a href="{YT}">YouTubeチャンネル</a>の動画のコメント欄へお寄せください。</p>
-<h2 id="{'about-' if s.spa else ''}privacy">プライバシー</h2><p>このサイト自体には、広告、アクセス解析、会員登録、入力フォームはありません。サイトを置いているGitHub（GitHub Pages）と、文字の書体を配信するGoogle Fontsには、表示のためにIPアドレスなどの通信情報が送られます。</p></div></section>'''
+<h2 id="{'about-' if s.spa else ''}privacy">プライバシー</h2><p>このサイト自体には、広告、アクセス解析、会員登録、入力フォームはありません。「あかり」で選んだ明るさと文字の大きさは、お使いの端末の中にだけ保存されます。サイトを置いているGitHub（GitHub Pages）と、文字の書体を配信するGoogle Fontsには、表示のためにIPアドレスなどの通信情報が送られます。</p></div></section>'''
         for a in A:yield a[0],'　'.join(x for x in TT[a[0]] if x)+'｜よふかし図鑑',a[4],s.article(a)
-    def top(s):return f'<header class="top"><div class="in"><a class="logo" href="{s.L()}"><img src="{s.I("icon")}" alt="">よふかし図鑑</a><nav aria-label="サイト内">'+''.join(f'<a href="{s.L(k)}">{t}</a>' for k,t in NAV)+'</nav></div></header>'
+    def top(s,cur='',ch=None):          # ch=記事の章。スマホの下の帯で「これから」の代わりに「目次」を出す
+        def a(k,t,ic,cl=''):return f'<a href="{s.L(k)}"{cl}{" aria-current=page" if k==cur else ""}>{IC[ic] if ic else ""}{t}</a>'
+        n=a('','表紙','home',' class="mo"')+a('articles','記事','book')+a('facts','早見表','list')+a('next','これから','moon')+a('about','この図鑑について','',' class="pc"')
+        tc='<details class="ak tc"><summary>'+IC['toc']+'目次</summary><div><ol>'+''.join(f'<li><a href="#{k}">{e(c)}</a></li>' for k,c in ch)+'</ol></div></details>' if ch else ''
+        return f'<header class="top"><div class="in"><a class="logo" href="{s.L()}"><img src="{s.I("icon")}" alt="">よふかし図鑑</a><nav aria-label="サイト内"{" class=has" if ch else ""}>{n}</nav>{tc}{AK}</div></header>'
     def foot(s):return f'<footer><div class="in"><div><p>よふかし図鑑　NIGHT OWL FILES</p><p>出典の扱い、画像の利用条件、プライバシーは「この図鑑について」にまとめています。</p></div><nav aria-label="フッター">'+''.join(f'<a href="{s.L(k)}">{t}</a>' for k,t in NAV)+f'<a href="{YT}">YouTube</a></nav></div></footer>'
+# あかり（明るさと文字の大きさ）。EARLYは画面が出る前に効かせて、白く光るのを防ぐ
+EARLY='<meta name="color-scheme" content="dark light"><meta name="theme-color" content="#11131b"><style>html{background:#11131b}</style><script>{const d=document.documentElement;d.dataset.js=1;try{for(const k of["akari","moji"]){const v=localStorage.getItem(k);if(v)d.dataset[k]=v}}catch(e){}}</script>'
+AK='<details class="ak"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17c0-2-3-3.500-3-7.500a6 6 0 0 1 12 0c0 4-3 5.500-3 7.500zM9.500 21h5"/></svg>あかり</summary><div><p>明るさ</p><span>'+''.join(f'<button type="button" data-k="akari" data-v="{v}">{t}</button>' for v,t in(('','夜'),('dim','豆電球'),('day','紙')))+'</span><p>記事の文字</p><span>'+''.join(f'<button type="button" data-k="moji" data-v="{v}">{t}</button>' for v,t in(('','標準'),('l','大きめ'),('xl','特大')))+'</span></div></details>'
+AKJS='''{const d=document.documentElement,b=[...document.querySelectorAll('.ak button')],m=[...document.querySelectorAll('.ak')],c=document.querySelector('meta[name=theme-color]');
+const f=()=>{b.forEach(x=>x.setAttribute('aria-pressed',(d.dataset[x.dataset.k]||'')===x.dataset.v));if(c)c.content=getComputedStyle(d).getPropertyValue('--bg').trim()};
+b.forEach(x=>x.onclick=()=>{const{k,v}=x.dataset;if(v)d.dataset[k]=v;else delete d.dataset[k];try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}f()});
+document.addEventListener('click',e=>m.forEach(x=>{if(!x.contains(e.target)||e.target.closest('a'))x.open=false}));document.addEventListener('keydown',e=>{if(e.key==='Escape')m.forEach(x=>{if(x.open){x.open=false;x.firstChild.focus()}})});f()}'''
+def _i(d):return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{d}"/></svg>'
+IC={'home':_i('M4 11l8-7 8 7v9h-5v-6H9v6H4z'),'book':_i('M12 6c-2-1.500-5-2-8-2v14c3 0 6 .5 8 2 2-1.500 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14'),'list':_i('M4 6l1.500 1.500L8 5M4 13l1.500 1.500L8 12M12 6.500h8M12 13.500h8M4 20h16'),'moon':_i('M20 14A8.500 8.500 0 1 1 10 4a7 7 0 0 0 10 10z'),'toc':_i('M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01')}
 NAV=[('articles','記事'),('facts','早見表'),('next','これから'),('about','この図鑑について')]
 VERIFY='0tDk5gE-gH-XwblTTXorEVVOA-96HRpUCHtZ0y1Syjc'  # Search Console の所有確認。消さない
 DESC='オカルト、都市伝説、未解決事件を、公開された記録から読む図鑑。きさらぎ駅、ディアトロフ峠事件、呪いの板などを、一話完結で出典を付けて解説します。'
@@ -138,14 +162,14 @@ js='''{const T=%s,P=[...document.querySelectorAll('[data-page]')];
 function show(){let k=location.hash.slice(1);if(!T[k])k='home';P.forEach(p=>p.classList.toggle('on',p.dataset.page===k));document.title=T[k];scrollTo(0,0)}
 addEventListener('hashchange',show);
 document.addEventListener('click',ev=>{const a=ev.target.closest('a[data-j]');if(!a)return;ev.preventDefault();const t=document.getElementById(a.getAttribute('href').slice(1));if(t){t.tabIndex=-1;t.scrollIntoView();t.focus({preventScroll:true})}});show()}'''%json.dumps(titles,ensure_ascii=False)
-H=f'''<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>よふかし図鑑</title><meta name="claude:search" content="よふかし図鑑の公式サイト。都市伝説、オカルト、未解決事件を、公開された記録と出典から読む日本語の記事サイト。記事の一覧、噂と記録の早見表、これからの題材を見られる。紺と金の版画の表紙と、古い紙のような記事ページ。オカルト検証ブログ、読み物サイト。"><meta name="description" content="{DESC}">{FONT}<style>{CSS}
-[data-page]:not(.on){{display:none}}</style></head><body>{s.top()}<main>{secs}</main>{s.foot()}<script>{js}</script></body></html>'''
+H=f'''<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{EARLY}<title>よふかし図鑑</title><meta name="claude:search" content="よふかし図鑑の公式サイト。都市伝説、オカルト、未解決事件を、公開された記録と出典から読む日本語の記事サイト。記事の一覧、噂と記録の早見表、これからの題材を見られる。紺と金の版画の表紙と、古い紙のような記事ページ。オカルト検証ブログ、読み物サイト。"><meta name="description" content="{DESC}">{FONT}<style>{CSS}
+[data-page]:not(.on){{display:none}}</style></head><body>{s.top()}<main>{secs}</main>{s.foot()}<script>{js}{AKJS}</script></body></html>'''
 open(R+'/out/artifact/index.html','w').write(H);prune(R+'/out/artifact',H)
 # 普通のサイト
 s=Site(False);O=R+'/out/pages/';open(O+'style.css','w').write(CSS);open(O+'.nojekyll','w').write('');al='';urls=[]
 for k,t,d,b0 in [(k,t,d,None) for k,t,d,_ in (setattr(s,'r','') or s.pages())]:
     path=('articles/'+k+'/' if k in SL else k+'/' if k else '');s.r='../'*path.count('/')
-    b=next(b for kk,_,_,b in s.pages() if kk==k);urls.append(path)
+    b=s.article(next(a for a in A if a[0]==k)) if k in SL else next(b for kk,_,_,b in s.pages() if kk==k);urls.append(path)
     im=dict((a[0],a[3]) for a in A).get(k);im=im if im in META else 'hero'
     og=f'<meta property="og:type" content="{"article" if k in SL else "website"}"><meta property="og:title" content="{e(t)}"><meta property="og:description" content="{e(d)}"><meta property="og:site_name" content="よふかし図鑑"><meta name="twitter:card" content="summary_large_image">'+(f'<link rel="canonical" href="{BASE}{path}"><meta property="og:url" content="{BASE}{path}"><meta property="og:image" content="{BASE}img/{im}.jpg">' if BASE else '')
     dt=dict((a[0],a[5]) for a in A).get(k);pub={'@type':'Organization','name':'よふかし図鑑','url':BASE,'sameAs':[YT]}
@@ -153,13 +177,13 @@ for k,t,d,b0 in [(k,t,d,None) for k,t,d,_ in (setattr(s,'r','') or s.pages())]:
     if ld and BASE:og+='<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False).replace('<','\\u003c')+'</script>'
     if BASE:og+=f'<link rel="alternate" type="application/rss+xml" title="よふかし図鑑" href="{BASE}feed.xml">'
     if VERIFY and not k:og+=f'<meta name="google-site-verification" content="{VERIFY}">'
-    h=f'<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(t)}</title><meta name="description" content="{e(d)}">{og}<link rel="icon" href="{s.r}img/icon.jpg">{FONT}<link rel="stylesheet" href="{s.r}style.css"></head><body>{s.top()}<main>{b}</main>{s.foot()}</body></html>'
+    h=f'<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{EARLY}<title>{e(t)}</title><meta name="description" content="{e(d)}">{og}<link rel="icon" href="{s.r}img/icon.jpg">{FONT}<link rel="stylesheet" href="{s.r}style.css"></head><body>{s.top(k,s.ch if k in SL else None)}<main>{b}</main>{s.foot()}<script>{AKJS}</script></body></html>'
     os.makedirs(O+path,exist_ok=True);open(O+path+'index.html','w').write(h);al+=h
 prune(O.rstrip('/'),al)
 if BASE:
     open(O+'sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{BASE}{u}</loc></url>' for u in urls)+'</urlset>')
     open(O+'google3402a6f284d38546.html','w').write('google-site-verification: google3402a6f284d38546.html')  # 所有確認。消さない
     open(O+'feed.xml','w').write('<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>よふかし図鑑</title><link>'+BASE+'</link><description>'+e(DESC)+'</description><language>ja</language>'+''.join(f'<item><title>{e(TT[a[0]][0])}</title><link>{BASE}articles/{a[0]}/</link><guid>{BASE}articles/{a[0]}/</guid><description>{e(a[4])}</description></item>' for a in A)+'</channel></rss>')
-    open(O+'404.html','w').write(f'<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>ページが見つかりません｜よふかし図鑑</title><link rel="stylesheet" href="{BASE}style.css"></head><body><section class="band"><div class="in"><h2>このページは、まだ白紙です</h2><p class="lead">住所が変わったか、最初からなかったページです。</p><a class="btn" href="{BASE}">表紙へ戻る</a></div></section></body></html>')
+    open(O+'404.html','w').write(f'<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">{EARLY}<title>ページが見つかりません｜よふかし図鑑</title><link rel="stylesheet" href="{BASE}style.css"></head><body><section class="band"><div class="in"><h2>このページは、まだ白紙です</h2><p class="lead">住所が変わったか、最初からなかったページです。</p><a class="btn" href="{BASE}">表紙へ戻る</a></div></section></body></html>')
     open(O+'robots.txt','w').write(f'User-agent: *\nAllow: /\nDisallow: /_source/\nSitemap: {BASE}sitemap.xml\n')
 print('ok',len(H),len(urls),os.listdir(R+'/out/artifact/img'))

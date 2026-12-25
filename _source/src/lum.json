@@ -1,0 +1,23 @@
+{
+"am_boot": 0.62,
+"am_plaque": 0.82,
+"ap_lm": 0.9,
+"ap_lrr": 0.9,
+"cr_tama": 0.74,
+"cu_hope": 0.75,
+"cu_lydney": 0.5,
+"cu_silchester": 0.5,
+"dt_profile2": 0.6,
+"dt_tent": 0.81,
+"ea_himawari": 0.9,
+"er_bedford": 0.72,
+"er_colcouncil": 0.65,
+"er_dialogue": 0.5,
+"er_erat": 0.5,
+"er_toscanelli": 0.5,
+"hero": 0.9,
+"icon": 0.9,
+"jfk_dealey": 0.76,
+"op_dyatlov": 0.62,
+"ufo_roswellpaper": 0.58
+}
