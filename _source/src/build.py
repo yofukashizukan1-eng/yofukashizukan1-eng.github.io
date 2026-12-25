@@ -3,7 +3,8 @@
   out/artifact/  … 1枚のページ（#名前 で切り替え）
   out/pages/     … 普通のサイト（記事ごとに1ページ。GitHub Pages などにそのまま置ける）
 使い方: python3 src/build.py [公開URL]"""
-import re,os,sys,json,html,shutil
+import re,os,sys,json,html,shutil,hashlib
+from urllib.parse import quote
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));sys.path.insert(0,R+'/src')
 from data import *
 BASE=sys.argv[1].rstrip('/')+'/' if len(sys.argv)>1 else ''
@@ -14,10 +15,12 @@ def svg(c):
     s=re.sub(r'>\s+<','><',s);return s.replace('<svg','<svg aria-hidden="true"',1).strip()
 def sp(c):return '　'.join(f'<span>{e(x)}</span>' for x in c.split('　'))
 def jd(d):y,m,x=d.split('-');return f'{y}年{int(m)}月{int(x)}日'
-LIC={'CC BY-SA 4.0':'by-sa/4.0','CC BY-SA 3.0':'by-sa/3.0','CC BY-SA 2.0':'by-sa/2.0','CC BY 4.0':'by/4.0'}
+LIC={'CC BY 3.0':'by/3.0','CC BY 2.0':'by/2.0','CC BY 2.5':'by/2.5','CC BY-SA 2.5':'by-sa/2.5','CC BY-SA 3.0 igo':'by-sa/3.0/igo','CC BY-SA 4.0':'by-sa/4.0','CC BY-SA 3.0':'by-sa/3.0','CC BY-SA 2.0':'by-sa/2.0','CC BY 4.0':'by/4.0'}
 def credit(k):
     m=META[k];a=re.sub(r'AnonymousUnknown author|Unknown authorUnknown author','作者不明',m['artist']);l=m['license']
     lt='パブリックドメイン' if 'ublic' in l else l
+    if l=='CC0':lt='<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>'
+    if l=='FAL':lt='<a href="https://artlibre.org/licence/lal/en/">Free Art License</a>'
     if l in LIC: lt=f'<a href="https://creativecommons.org/licenses/{LIC[l]}/">{l}</a>'
     return f'<a href="{e(m["page"])}">{e(a)}</a>／{lt}'
 def lum():                              # 明るい写真ほど強く落とす割合。Pillowが無い環境では保存済みの値を使う
@@ -30,14 +33,21 @@ def lum():                              # 明るい写真ほど強く落とす�
     except ImportError:pass
     return L
 LUM=lum()
-def B(k):return f' style="--b:{LUM.get(k,.7)}"'
+def B(k):
+    m=META.get(k,{})
+    return f' style="--b:{m.get("b",LUM.get(k,.7))}"'+(f' width="{m["w"]}" height="{m["h"]}"' if 'file' in m else '')
 def PATH(k):return 'articles/'+k+'/' if k in SL else 'category/'+k+'/' if k in CN else k+'/' if k else ''
 class Site:
     def __init__(s,spa):s.spa=spa
     def L(s,k=''):                      # ページへのリンク
         if s.spa:return '#'+(k or 'home')
         return s.r+PATH(k) or './'
-    def I(s,n):return f'{s.r}img/{n}.jpg'
+    def I(s,n):                         # fileがある画像は Wikimedia Commons から直接表示する（住所はファイル名から決まる）
+        m=META.get(n,{})
+        if 'file' in m:
+            f=m['file'].replace(' ','_');h=hashlib.md5(f.encode()).hexdigest();q=quote(f);a=f'{h[0]}/{h[:2]}/{q}'
+            return f'https://thumb.wikimedia.org/wikipedia/commons/thumb/{a}/960px-{q}' if m['w']==960 else f'https://upload.wikimedia.org/wikipedia/commons/{a}'
+        return f'{s.r}img/{n}.jpg'
     def fig(s,k,cap,lazy=True):
         return f'<figure><img src="{s.I(k)}"{B(k)} alt="{e(cap)}"{" loading=lazy" if lazy else ""}><figcaption>{e(cap)}<br>画像：{credit(k)}</figcaption></figure>'
     def long(s,a):                      # くわしい記録（content/ の長文）。(本文, 資料) を返す
@@ -164,10 +174,10 @@ class Site:
 <h2>調べ方</h2><p>話の元になった記録を探します。公文書、論文、当時の新聞、所蔵する博物館の資料を優先し、使ったものは文の終わりに番号で示しています。</p><p>事実、推定、分からないことは分けて書きます。ニュースのまとめは、公開した日の時点の内容です。</p>
 <h2>案内役</h2><p>「もっとくわしい記録」の中に出てくるのは、解説するふくろうのミミと、質問する黒猫のコタです。二人の会話は本文のまとめなので、読み飛ばしても内容は変わりません。</p>
 <h2>AIの利用</h2><p>記事の下調べと執筆、サイトの管理には、AI（Anthropic社のClaude）を使っています。間違いが起こりうることを前提に、出典を開いて確かめられる形で載せています。</p>
-<h2>画像</h2><p>写真と図版は、パブリックドメインまたはクリエイティブ・コモンズの画像です。作者と利用条件は、画像の下に書いています。大きさや色を変えたものがあります。線画のアイコンは<a href="https://openmoji.org/">OpenMoji</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>、色を変更）です。</p><p>一覧の図版：{'／'.join(credit(a[3]) for a in A if a[3] in META)}</p>
+<h2>画像</h2><p>写真と図版は、パブリックドメインか、クリエイティブ・コモンズなどの条件で自由に使える画像です。一部はWikimedia Commonsから直接表示しています。作者と利用条件は、画像の下に書いています。大きさや色を変えたものがあります。線画のアイコンは<a href="https://openmoji.org/">OpenMoji</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>、色を変更）です。</p><p>一覧の図版：{'／'.join(credit(a[3]) for a in A if a[3] in META)}</p>
 <h2>読む方へのお願い</h2><p>記事には、実際に亡くなった方や、そのご家族がいる出来事が出てきます。登場する人や関係者への誹謗中傷はおやめください。</p>
 <h2>訂正</h2><p>誤りが見つかったときは、記事を直し、改訂した日を記します。間違いのご指摘や調べてほしい話は、<a href="{YT}">YouTubeチャンネル</a>の動画のコメント欄へお寄せください。</p>
-<h2 id="{'about-' if s.spa else ''}privacy">プライバシー</h2><p>このサイト自体には、広告、アクセス解析、会員登録、入力フォームはありません。「あかり」で選んだ明るさと文字の大きさは、お使いの端末の中にだけ保存されます。サイトを置いているGitHub（GitHub Pages）と、文字の書体を配信するGoogle Fontsには、表示のためにIPアドレスなどの通信情報が送られます。YouTubeの動画を載せたページでは、YouTube（Google）にも通信情報が送られ、クッキーが使われることがあります。</p></div></section>'''
+<h2 id="{'about-' if s.spa else ''}privacy">プライバシー</h2><p>このサイト自体には、広告、アクセス解析、会員登録、入力フォームはありません。「あかり」で選んだ明るさと文字の大きさは、お使いの端末の中にだけ保存されます。サイトを置いているGitHub（GitHub Pages）と、文字の書体を配信するGoogle Fonts、一部の写真を配信するWikimedia Commonsには、表示のためにIPアドレスなどの通信情報が送られます。YouTubeの動画を載せたページでは、YouTube（Google）にも通信情報が送られ、クッキーが使われることがあります。</p></div></section>'''
         for a in A:yield a[0],TT[a[0]]+'｜よふかし図鑑',a[4],s.article(a)
     def top(s,cur='',ch=None):          # ch=記事の章。スマホの下の帯で「これから」の代わりに「目次」を出す
         def a(k,t,ic,cl=''):return f'<a href="{s.L(k)}"{cl}{" aria-current=page" if k==cur else ""}>{IC[ic] if ic else ""}{t}</a>'
@@ -210,14 +220,15 @@ H=f'''<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="vie
 [data-page]:not(.on){{display:none}}</style></head><body>{s.top()}<main>{secs}</main>{s.foot()}<script>{js}{AKJS}</script></body></html>'''
 open(R+'/out/artifact/index.html','w').write(H);prune(R+'/out/artifact',H)
 # 普通のサイト
+OG=lambda k:s.I(k) if 'file' in META.get(k,{}) else f'{BASE}img/{k}.jpg'
 s=Site(False);O=R+'/out/pages/';open(O+'style.css','w').write(CSS);open(O+'.nojekyll','w').write('');al='';urls=[]
 for k,t,d,b0 in [(k,t,d,None) for k,t,d,_ in (setattr(s,'r','') or s.pages())]:
     path=PATH(k);s.r='../'*path.count('/')
     b=s.article(next(a for a in A if a[0]==k)) if k in SL else next(b for kk,_,_,b in s.pages() if kk==k);urls.append(path)
     im=dict((a[0],a[3]) for a in A).get(k);im=im if im in META else 'hero'
-    og=f'<meta property="og:type" content="{"article" if k in SL else "website"}"><meta property="og:title" content="{e(t)}"><meta property="og:description" content="{e(d)}"><meta property="og:site_name" content="よふかし図鑑"><meta name="twitter:card" content="summary_large_image">'+(f'<link rel="canonical" href="{BASE}{path}"><meta property="og:url" content="{BASE}{path}"><meta property="og:image" content="{BASE}img/{im}.jpg">' if BASE else '')
+    og=f'<meta property="og:type" content="{"article" if k in SL else "website"}"><meta property="og:title" content="{e(t)}"><meta property="og:description" content="{e(d)}"><meta property="og:site_name" content="よふかし図鑑"><meta name="twitter:card" content="summary_large_image">'+(f'<link rel="canonical" href="{BASE}{path}"><meta property="og:url" content="{BASE}{path}"><meta property="og:image" content="{OG(im)}">' if BASE else '')
     dt=dict((a[0],a[5]) for a in A).get(k);pub={'@type':'Organization','name':'よふかし図鑑','url':BASE,'sameAs':[YT]}
-    ld=({'@context':'https://schema.org','@type':'Article','headline':TT[k],'description':d,'inLanguage':'ja','datePublished':dt,'dateModified':UPDATED.get(k,dt),'image':f'{BASE}img/{im}.jpg','mainEntityOfPage':BASE+path,'author':pub,'publisher':pub} if k in SL else {'@context':'https://schema.org','@type':'WebSite','name':'よふかし図鑑','url':BASE,'inLanguage':'ja','description':DESC} if not k else None)
+    ld=({'@context':'https://schema.org','@type':'Article','headline':TT[k],'description':d,'inLanguage':'ja','datePublished':dt,'dateModified':UPDATED.get(k,dt),'image':OG(im),'mainEntityOfPage':BASE+path,'author':pub,'publisher':pub} if k in SL else {'@context':'https://schema.org','@type':'WebSite','name':'よふかし図鑑','url':BASE,'inLanguage':'ja','description':DESC} if not k else None)
     if ld and BASE:og+='<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False).replace('<','\\u003c')+'</script>'
     if BASE:og+=f'<link rel="alternate" type="application/rss+xml" title="よふかし図鑑" href="{BASE}feed.xml">'
     if VERIFY and not k:og+=f'<meta name="google-site-verification" content="{VERIFY}">'

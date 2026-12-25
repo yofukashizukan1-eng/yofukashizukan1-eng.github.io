@@ -19,5 +19,17 @@
 "icon": 0.9,
 "jfk_dealey": 0.76,
 "op_dyatlov": 0.62,
-"ufo_roswellpaper": 0.58
+"ufo_roswellpaper": 0.58,
+"am_a11flag": 0.9,
+"am_lro11": 0.9,
+"ap_flag": 0.72,
+"ap_rocks": 0.86,
+"ap_vanallen": 0.9,
+"dt_cedar": 0.77,
+"dt_mon": 0.9,
+"dy_avalanche": 0.58,
+"ea_eclipse": 0.9,
+"er_columbus": 0.9,
+"er_flatmodel": 0.9,
+"er_row": 0.5
 }
