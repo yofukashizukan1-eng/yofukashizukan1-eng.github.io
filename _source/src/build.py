@@ -166,7 +166,7 @@ class Site:
             return f'<div class="vid"><iframe src="https://www.youtube.com/embed/{v}" title="{e(n)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><a href="https://www.youtube.com/watch?v={v}">この動画をYouTubeで見る</a></div>'
         return f'<p class="soon">この題材の動画は準備中です。公開したら、ここで見られるようになります。<a href="{YT}">YouTubeチャンネル</a></p>' if slug in [q[2] for q in VID] else ''
     def sns(s):
-        return f'<div class="sns"><p>新しい動画と記事は、こちらから。</p><a href="{YT}?sub_confirmation=1">{IC["play"]}YouTubeで登録する</a>'+(f'<a href="{X}">{IC["x"]}Xをフォローする</a>' if X else '')+'</div>'
+        return f'<div class="sns"><p>新しい動画と記事は、こちらから。</p><a href="{YT}?sub_confirmation=1">{IC["play"]}YouTubeで登録する</a>'+(f'<a href="{X}">{IC["x"]}Xをフォローする</a>' if X else '')+s.ask()+'</div>'
     def plate(s,a):
         return f'<img src="{s.I(a[3])}"{B(a[3])} alt="" loading="lazy">' if a[3] in META else svg(a[3])
     def row(s,a):return f'<a class="row" href="{s.L(a[0])}"><span class="pl">{s.plate(a)}</span><span><b>{e(TT[a[0]])}</b><small>{CN[a[1]]}　{jd(a[5])}{"　動画あり" if a[0] in VIDEO else ""}</small></span></a>'
@@ -186,6 +186,22 @@ class Site:
 <section class="band paper"><div class="in"><h2>動画で見る</h2>{s.movie()}</div></section>
 <section class="band night"><div class="in"><h2>その噂、ほんと？</h2><p class="lead">よく聞く噂と、記録から言えること。</p>{s.facts(F[:4])}<a class="btn" href="{s.L('facts')}">早見表をすべて見る</a></div></section>
 <section class="band paper"><div class="in"><h2>次にまとめる話</h2><ul class="toc">{s.li(FUT[:4])}</ul><a class="btn" href="{s.L('next')}">予定をすべて見る</a></div></section>'''
+    def ask(s):                         # 依頼ページへの道。受け取り口（IRAI）ができるまでは出さない
+        return f'<a href="{s.L("request")}">{IC["mail"]}題材を依頼する</a>' if IRAI else ''
+    def request(s):
+        def f(n,t,h,el):return f'<label class="fl" for="rq-{n}"><b>{t}</b><small>{h}</small></label>{el}'
+        return f'''<section class="band paper"><div class="in txt rq"><h2>題材の依頼</h2><p class="lead">「この話を動画で調べてほしい」という題材を送るページです。都市伝説、陰謀論、ホラー、アングラ、宇宙、深海、歴史や神話なら何でもどうぞ。</p>
+<ul class="rl"><li>送った内容は公開されません。読むのは運営者と、選ぶのを手伝うAIだけです。</li><li>すべての題材を動画にできるわけではありません。返事もしていません。</li><li>本名、住所、電話番号、学校名など、自分やほかの人の個人情報は書かないでください。</li></ul>
+<form id="rq" novalidate>{f('title','取り上げてほしい題材','必須。60文字まで。例：八尺様','<input id="rq-title" name="title" maxlength="60" autocomplete="off" required>')}
+{f('body','気になっていること','なくてもかまいません。800文字まで。例：元の話はどこから始まったのか知りたい','<textarea id="rq-body" name="body" maxlength="800" rows="5"></textarea>')}
+{f('url','参考になるページ','なくてもかまいません。違法なサイトの住所は書かないでください','<input id="rq-url" name="url" type="url" inputmode="url" maxlength="300" autocomplete="off" placeholder="https://">')}
+{f('name','動画で呼ばれてもよい名前','なくてもかまいません。本名ではなく、ニックネームで。20文字まで','<input id="rq-name" name="name" maxlength="20" autocomplete="off">')}
+<p class="hp" aria-hidden="true"><label>空のままにしてください<input name="hp" tabindex="-1" autocomplete="off"></label></p>
+<div class="ms" id="rq-ms" role="alert" tabindex="-1" hidden></div>
+<button class="go" type="submit">確認して送る</button><p class="nt">押すと、AIが内容を先に確かめます。法律に触れるおそれがあるときは、送る前にお知らせします。</p></form>
+<h2>受け取れないもの</h2><ul><li>犯罪のやり方、違法なサイトへの入り方や住所</li><li>一般の人を特定する、さらす、犯人扱いする内容</li><li>人をおどす内容、差別をあおる内容、性的な内容</li></ul><p>事件や犯罪の歴史、詐欺の手口、闇サイトの実態を「知りたい」「確かめてほしい」という依頼は、受け取れます。</p>
+<p>AIの判定は目安で、法律の専門家の判断ではありません。まちがって止められたと思ったら、言い方を変えて送ってみてください。</p>
+<h2>送った内容の扱い</h2><p>Cloudflareという会社のサービスで受け取り、AIの確認もその中で行います。止められた内容は保存しません。受け取った内容は、最長1年で消します。いたずらを防ぐため、送った回数を数える符号を作りますが、IPアドレスそのものは記録しません。</p></div></section><script>{RQJS}</script>'''
     def facts(s,x):return ''.join(f'<div class="fact"><h3>「{e(a)}」</h3><p>{e(b)} <a href="{s.L(k)}">まとめを読む</a></p><span class="st {o}">{c}</span></div>' for a,b,c,o,k in x)
     def pages(s):
         yield '','よふかし図鑑｜都市伝説・陰謀論・ホラー・宇宙と深海の最新まとめ',DESC,s.home()
@@ -193,6 +209,7 @@ class Site:
         for k,n,d,ic in CATS:yield k,f'{n}のまとめ｜よふかし図鑑',f'{n}のまとめ記事の一覧。{d}。',f'<section class="band paper"><div class="in"><h2>{n}</h2><p class="lead">{d}。</p><div class="shelf">{"".join(s.card(a) for a in A if a[1]==k)}</div></div></section><section class="band night"><div class="in"><h2>ほかのカテゴリ</h2>{s.cats()}</div></section>'
         yield 'facts','噂と記録の早見表｜よふかし図鑑','よく聞く噂と、記録から言えることを並べた早見表です。',f'<section class="band paper"><div class="in"><h2>噂と記録の早見表</h2><p class="lead">よく聞く噂と、記録から言えることを並べました。短くまとめているので、根拠と出典は各記事で確かめてください。</p>{s.facts(F)}</div></section>'
         yield 'next','動画と予定｜よふかし図鑑','よふかし図鑑の動画と、これから取り上げる題材です。',f'<section class="band paper"><div class="in"><h2>動画で見る</h2>{s.movie()}</div></section><section class="band night"><div class="in"><h2>動画の予定</h2><p class="lead">最初に公開する7本の題材です。</p><ul class="toc">{s.vids()}</ul></div></section><section class="band paper"><div class="in"><h2>次に調べたい題材</h2><p class="lead">これから調べて、まとめにする題材です。</p><ul class="toc">{s.li(FUT)}</ul></div></section><section class="band night"><div class="in"><h2>もっとディープな題材</h2><p class="lead">動画には載せにくい、細かい話や暗い話です。</p><ul class="toc">{s.li(DEEP)}</ul></div></section>'
+        if IRAI:yield 'request','題材の依頼｜よふかし図鑑','動画で取り上げてほしい話を送るページです。送った内容は公開されません。',s.request()
         yield 'about','この図鑑について｜よふかし図鑑','よふかし図鑑の調べ方、訂正の方針、プライバシーについて。',f'''<section class="band paper"><div class="in txt"><h2 style="font-size:36px;margin-top:0">この図鑑について</h2><p>よふかし図鑑は、眠れない夜に読むまとめサイトです。都市伝説、陰謀論、ホラー、アングラ、宇宙と深海の最新情報を、出典つきで短くまとめています。同じ題材を<a href="{YT}">YouTubeの動画</a>でも取り上げます。</p>
 <h2>調べ方</h2><p>話の元になった記録を探します。公文書、論文、当時の新聞、所蔵する博物館の資料を優先し、使ったものは文の終わりに番号で示しています。</p><p>記録に書かれている事実と、私たちの考察は分けて書きます。考察のあとには必ず結論を出し、どれくらい確かだと考えているかを4段階で示します。新しい記録が見つかれば、結論も直します。ニュースのまとめは、公開した日の時点の内容です。</p><p>点線の付いた言葉を押すと、注釈が開きます。</p>
 <h2>案内役</h2><p>「もっとくわしい記録」の中に出てくるのは、解説するふくろうのミミと、質問する黒猫のコタです。二人の会話は本文のまとめなので、読み飛ばしても内容は変わりません。</p>
@@ -200,11 +217,11 @@ class Site:
 <h2>画像</h2><p>写真と図版は、パブリックドメインか、クリエイティブ・コモンズなどの条件で自由に使える画像です。一部はWikimedia Commonsから直接表示しています。作者と利用条件は、画像の下に書いています。大きさや色を変えたものがあります。線画のアイコンは<a href="https://openmoji.org/">OpenMoji</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>、色を変更）です。</p><p>一覧の図版：{'／'.join(credit(a[3]) for a in A if a[3] in META)}</p>
 <h2>読む方へのお願い</h2><p>記事には、実際に亡くなった方や、そのご家族がいる出来事が出てきます。登場する人や関係者への誹謗中傷はおやめください。</p>
 <h2>訂正</h2><p>誤りが見つかったときは、記事を直し、改訂した日を記します。間違いのご指摘や調べてほしい話は、<a href="{YT}">YouTubeチャンネル</a>の動画のコメント欄へお寄せください。</p>
-<h2 id="{'about-' if s.spa else ''}privacy">プライバシー</h2><p>このサイト自体には、広告、アクセス解析、会員登録、入力フォームはありません。「あかり」で選んだ明るさと文字の大きさは、お使いの端末の中にだけ保存されます。サイトを置いているGitHub（GitHub Pages）と、文字の書体を配信するGoogle Fonts、一部の写真を配信するWikimedia Commonsには、表示のためにIPアドレスなどの通信情報が送られます。YouTubeの動画を載せたページでは、YouTube（Google）にも通信情報が送られ、クッキーが使われることがあります。</p></div></section>'''
+<h2 id="{'about-' if s.spa else ''}privacy">プライバシー</h2><p>このサイト自体には、広告、アクセス解析、会員登録はありません。'''+('入力する所は「題材の依頼」のページだけです。' if IRAI else '入力フォームもありません。')+f'''「あかり」で選んだ明るさと文字の大きさは、お使いの端末の中にだけ保存されます。サイトを置いているGitHub（GitHub Pages）と、文字の書体を配信するGoogle Fonts、一部の写真を配信するWikimedia Commonsには、表示のためにIPアドレスなどの通信情報が送られます。YouTubeの動画を載せたページでは、YouTube（Google）にも通信情報が送られ、クッキーが使われることがあります。</p>'''+(f'<p><a href="{s.L("request")}">題材の依頼</a>から送られた内容は、Cloudflareのサービスで受け取り、確認します。くわしくはそのページに書いています。</p>' if IRAI else '')+f'''</div></section>'''
         for a in A:yield a[0],TT[a[0]]+'｜よふかし図鑑',a[4],s.article(a)
     def top(s,cur='',ch=None):          # ch=記事の章。スマホの下の帯で「これから」の代わりに「目次」を出す
         def a(k,t,ic,cl=''):return f'<a href="{s.L(k)}"{cl}{" aria-current=page" if k==cur else ""}>{IC[ic] if ic else ""}{t}</a>'
-        n=a('','表紙','home',' class="mo"')+a('articles','記事','book')+a('facts','早見表','list')+a('next','動画','play')+a('about','この図鑑について','',' class="pc"')
+        n=a('','表紙','home',' class="mo"')+a('articles','記事','book')+a('facts','早見表','list')+a('next','動画','play')+(a('request','題材の依頼','',' class="pc"') if IRAI else '')+a('about','この図鑑について','',' class="pc"')
         tc='<details class="ak tc"><summary>'+IC['toc']+'目次</summary><div><ol>'+''.join(f'<li><a href="#{k}">{e(c)}</a></li>' for k,c in ch)+'</ol></div></details>' if ch else ''
         return f'<header class="top"><div class="in"><a class="logo" href="{s.L()}"><img src="{s.I("icon")}" alt="">よふかし図鑑</a><nav aria-label="サイト内"{" class=has" if ch else ""}>{n}</nav>{tc}{AK}</div></header>'
     def foot(s):return f'<footer><div class="in"><div><p>よふかし図鑑　NIGHT OWL FILES</p><p>出典の扱い、画像の利用条件、プライバシーは「この図鑑について」にまとめています。</p></div><nav aria-label="フッター">'+''.join(f'<a href="{s.L(k)}">{t}</a>' for k,t in NAV)+f'<a href="{YT}">YouTube</a>'+(f'<a href="{X}">X</a>' if X else '')+'</nav></div></footer>'
@@ -219,8 +236,17 @@ const f=()=>{b.forEach(x=>x.setAttribute('aria-pressed',(d.dataset[x.dataset.k]|
 b.forEach(x=>x.onclick=()=>{const{k,v}=x.dataset;if(v)d.dataset[k]=v;else delete d.dataset[k];try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}f()});
 document.addEventListener('click',e=>m.forEach(x=>{if(!x.contains(e.target)||e.target.closest('a'))x.open=false}));document.addEventListener('keydown',e=>{if(e.key==='Escape')m.forEach(x=>{if(x.open){x.open=false;x.firstChild.focus()}})});f()}'''
 def _i(d):return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{d}"/></svg>'
-IC={'home':_i('M4 11l8-7 8 7v9h-5v-6H9v6H4z'),'book':_i('M12 6c-2-1.500-5-2-8-2v14c3 0 6 .5 8 2 2-1.500 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14'),'list':_i('M4 6l1.500 1.500L8 5M4 13l1.500 1.500L8 12M12 6.500h8M12 13.500h8M4 20h16'),'play':_i('M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM10 9l5 3-5 3z'),'x':_i('M5 4l14 16M19 4L5 20'),'toc':_i('M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01')}
-NAV=[('articles','記事'),('facts','早見表'),('next','動画'),('about','この図鑑について')]
+IC={'mail':_i('M3 6h18v12H3zM3 7l9 7 9-7'),'home':_i('M4 11l8-7 8 7v9h-5v-6H9v6H4z'),'book':_i('M12 6c-2-1.500-5-2-8-2v14c3 0 6 .5 8 2 2-1.500 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14'),'list':_i('M4 6l1.500 1.500L8 5M4 13l1.500 1.500L8 12M12 6.500h8M12 13.500h8M4 20h16'),'play':_i('M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM10 9l5 3-5 3z'),'x':_i('M5 4l14 16M19 4L5 20'),'toc':_i('M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01')}
+RQM={'howto':'犯罪や違法行為のやり方、または違法なサイトへの案内にあたるおそれがあるため、送れません。広めた人が罪に問われることもあります。「何が起きたのか」「どんな被害があったのか」を知りたい、という形なら受け取れます。',
+'person':'一般の人の特定や、名誉を傷つける内容にあたるおそれがあるため、送れません。書いた人が名誉毀損などの責任を問われることもあります。名前や手がかりを消し、出来事そのものを題材にしてください。',
+'pii':'電話番号、メールアドレス、住所のような文字が入っています。自分のものでもほかの人のものでも、消してから送ってください。',
+'threat':'人をおどす、危害を予告する内容にあたるおそれがあるため、送れません。冗談のつもりでも、脅迫や業務妨害の罪に問われることがあります。',
+'minor':'18歳未満の人を性的に扱う内容は、法律で禁じられています。送れません。','sexual':'性的な内容は受け取っていません。','hate':'差別をあおる内容にあたるおそれがあるため、送れません。特定の人たちをおとしめない書き方なら受け取れます。',
+'copyright':'作品や映像を許可なくそのまま流すと、著作権の侵害になるおそれがあります。動画では、解説に必要な範囲でしか使えません。「その作品を解説してほしい」という依頼としてなら、このまま送れます。',
+'danger':'立入禁止の場所に入ることや、危険なことを実際に試すことは、法律違反やけがにつながるおそれがあるため、動画では行いません。「調べて解説してほしい」という依頼としてなら、このまま送れます。あなたも試さないでください。',
+'long':'文字が多すぎます。少し短くしてください。','short':'題材を2文字以上で書いてください。','url':'参考になるページは、https:// から始まる住所を書いてください。','many':'今日送れる回数の上限になりました。また明日お願いします。','down':'うまく送れませんでした。書いた内容は残っているので、少し待ってからもう一度押してください。'}
+RQJS='{const M=%s,U=%s,f=document.getElementById("rq"),m=document.getElementById("rq-ms"),g=f.querySelector(".go"),t0=Date.now();const say=(t,c)=>{m.className="ms "+(c||"");m.replaceChildren();for(const x of [].concat(t)){const p=document.createElement("p");p.append(x);m.append(p)}m.hidden=false;m.focus({preventScroll:true});m.scrollIntoView({block:"center"})};const send=async ack=>{if(g.disabled)return;const d=Object.fromEntries(new FormData(f));if(d.title.trim().length<2){say(M.short);f.title.focus?.();return}g.disabled=true;g.textContent="確かめています";m.hidden=true;let r;try{const c=new AbortController,t=setTimeout(()=>c.abort(),30000);r=await(await fetch(U,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({...d,ack,ms:Date.now()-t0}),signal:c.signal})).json();clearTimeout(t)}catch(e){r={r:"down"}}g.disabled=false;g.textContent="確認して送る";if(r.r==="ok"){f.reset();say("受け取りました。ありがとうございます。続けて別の題材も送れます。","ok");return}if(r.kind==="self"){const a=document.createElement("a");a.href="https://www.mhlw.go.jp/mamorouyokokoro/";a.textContent="電話やSNSで話せる窓口（厚生労働省）";say(["つらい気持ちを書いてくれたのだと思います。このページではすぐに返事ができないので、いま話を聞いてくれる所を案内させてください。",a,"命の危険が迫っているときは、119番か110番に電話してください。"]);return}say(M[r.kind]||M[r.r]||M.down,r.r);if(r.r==="warn"){const b=document.createElement("button");b.type="button";b.className="go";b.textContent="解説の依頼として送る";b.onclick=()=>send(true);m.append(b)}};f.addEventListener("submit",e=>{e.preventDefault();send(false)})}'%(json.dumps(RQM,ensure_ascii=False).replace('</','<\\/'),json.dumps(IRAI))
+NAV=[('articles','記事'),('facts','早見表'),('next','動画')]+([('request','題材の依頼')] if IRAI else [])+[('about','この図鑑について')]
 VERIFY='0tDk5gE-gH-XwblTTXorEVVOA-96HRpUCHtZ0y1Syjc'  # Search Console の所有確認。消さない
 DESC='都市伝説、陰謀論、ホラー、アングラ、宇宙と深海の最新情報を、出典つきで短くまとめるサイト。きさらぎ駅、ディアトロフ峠事件、ダークウェブの噂などを、すぐ読める形で。'
 SL=[a[0] for a in A];TT={};CN={k:n for k,n,*_ in CATS}
