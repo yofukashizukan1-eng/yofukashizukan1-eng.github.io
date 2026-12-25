@@ -2731,5 +2731,295 @@
   "w": 960,
   "h": 808,
   "b": 0.75
+ },
+ "s_carina": {
+  "title": "File:Carina Nebula Complex from Roman Space Telescope (APOD 2026-12-08).jpg",
+  "file": "Carina Nebula Complex from Roman Space Telescope (APOD 2026-12-08).jpg",
+  "license": "Public domain",
+  "artist": "NASA",
+  "page": "https://commons.wikimedia.org/wiki/File:Carina_Nebula_Complex_from_Roman_Space_Telescope_%28APOD_2026-12-08%29.jpg",
+  "w": 960,
+  "h": 597,
+  "b": 0.9
+ },
+ "s_bennu": {
+  "title": "File:Bennu mosaic OSIRIS-REx (square).png",
+  "file": "Bennu mosaic OSIRIS-REx (square).png",
+  "license": "Public domain",
+  "artist": "NASA/Goddard/University of Arizona",
+  "page": "https://commons.wikimedia.org/wiki/File:Bennu_mosaic_OSIRIS-REx_%28square%29.png",
+  "w": 960,
+  "h": 960,
+  "b": 0.9
+ },
+ "s_mag": {
+  "title": "File:NASA magnetosphere plasma waves diagram.png",
+  "file": "NASA magnetosphere plasma waves diagram.png",
+  "license": "Public domain",
+  "artist": "NASA",
+  "page": "https://commons.wikimedia.org/wiki/File:NASA_magnetosphere_plasma_waves_diagram.png",
+  "w": 960,
+  "h": 700,
+  "b": 0.9
+ },
+ "s_red": {
+  "title": "File:First Stars- Redshift (4358-Image).jpeg",
+  "file": "First Stars- Redshift (4358-Image).jpeg",
+  "license": "Public domain",
+  "artist": "STScI",
+  "page": "https://commons.wikimedia.org/wiki/File:First_Stars-_Redshift_%284358-Image%29.jpeg",
+  "w": 960,
+  "h": 529,
+  "b": 0.9
+ },
+ "s_lag": {
+  "title": "File:Sun-Earth Lagrange points.jpg",
+  "file": "Sun-Earth Lagrange points.jpg",
+  "license": "CC BY 4.0",
+  "artist": "Space Travel Blog / R. M. Jansone / M.-L. Aru",
+  "page": "https://commons.wikimedia.org/wiki/File:Sun-Earth_Lagrange_points.jpg",
+  "w": 960,
+  "h": 540,
+  "b": 0.9
+ },
+ "s_art": {
+  "title": "File:A New View of the Moon.jpg",
+  "file": "A New View of the Moon.jpg",
+  "license": "Public domain",
+  "artist": "NASA",
+  "page": "https://commons.wikimedia.org/wiki/File:A_New_View_of_the_Moon.jpg",
+  "w": 960,
+  "h": 640,
+  "b": 0.9
+ },
+ "s_ecl": {
+  "title": "File:Solar eclipse taken from Artemis II - April 2026.jpg",
+  "file": "Solar eclipse taken from Artemis II - April 2026.jpg",
+  "license": "Public domain",
+  "artist": "NASA",
+  "page": "https://commons.wikimedia.org/wiki/File:Solar_eclipse_taken_from_Artemis_II_-_April_2026.jpg",
+  "w": 960,
+  "h": 640,
+  "b": 0.9
+ },
+ "d_chikyu": {
+  "title": "File:Chikyu 1.jpg",
+  "file": "Chikyu 1.jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "Gleam",
+  "page": "https://commons.wikimedia.org/wiki/File:Chikyu_1.jpg",
+  "w": 960,
+  "h": 720,
+  "b": 0.66
+ },
+ "d_nod": {
+  "title": "File:Observation lors de la campagne EDEN des traces du prélèvement de nodules polymétaliques par le robot Patania en 2021 (Ifremer 00956-106832 - 54946).jpg",
+  "file": "Observation lors de la campagne EDEN des traces du prélèvement de nodules polymétaliques par le robot Patania en 2021 (Ifremer 00956-106832 - 54946).jpg",
+  "license": "CC BY 4.0",
+  "artist": "Florian Besson (Ifremer)",
+  "page": "https://commons.wikimedia.org/wiki/File:Observation_lors_de_la_campagne_EDEN_des_traces_du_pr%C3%A9l%C3%A8vement_de_nodules_polym%C3%A9taliques_par_le_robot_Patania_en_2021_%28Ifremer_00956-106832_-_54946%29.jpg",
+  "w": 960,
+  "h": 540,
+  "b": 0.9
+ },
+ "d_zone": {
+  "title": "File:Schematic representation of pelagic and benthic zones.jpg",
+  "file": "Schematic representation of pelagic and benthic zones.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Deepdisco",
+  "page": "https://commons.wikimedia.org/wiki/File:Schematic_representation_of_pelagic_and_benthic_zones.jpg",
+  "w": 960,
+  "h": 580,
+  "b": 0.5
+ },
+ "d_seep": {
+  "title": "File:Expl2365 - Flickr - NOAA Photo Library.jpg",
+  "file": "Expl2365 - Flickr - NOAA Photo Library.jpg",
+  "license": "Public domain",
+  "artist": "NOAA-OER/BOEMRE",
+  "page": "https://commons.wikimedia.org/wiki/File:Expl2365_-_Flickr_-_NOAA_Photo_Library.jpg",
+  "w": 960,
+  "h": 720,
+  "b": 0.9
+ },
+ "d_vent": {
+  "title": "File:MARUM Schwarzer Raucher.jpg",
+  "file": "MARUM Schwarzer Raucher.jpg",
+  "license": "CC BY 4.0",
+  "artist": "MARUM, Universität Bremen",
+  "page": "https://commons.wikimedia.org/wiki/File:MARUM_Schwarzer_Raucher.jpg",
+  "w": 960,
+  "h": 720,
+  "b": 0.9
+ },
+ "w_silk": {
+  "title": "File:Silk Road Seized.jpg",
+  "file": "Silk Road Seized.jpg",
+  "license": "Public domain",
+  "artist": "FBI",
+  "page": "https://commons.wikimedia.org/wiki/File:Silk_Road_Seized.jpg",
+  "w": 960,
+  "h": 720,
+  "b": 0.5
+ },
+ "w_euro": {
+  "title": "File:Europol building, The Hague, the Netherlands - 931.jpg",
+  "file": "Europol building, The Hague, the Netherlands - 931.jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "OSeveno",
+  "page": "https://commons.wikimedia.org/wiki/File:Europol_building%2C_The_Hague%2C_the_Netherlands_-_931.jpg",
+  "w": 960,
+  "h": 720,
+  "b": 0.61
+ },
+ "y_cave": {
+  "title": "File:Flickr - The U.S. Army - Snow cave.jpg",
+  "file": "Flickr - The U.S. Army - Snow cave.jpg",
+  "license": "Public domain",
+  "artist": "The U.S. Army",
+  "page": "https://commons.wikimedia.org/wiki/File:Flickr_-_The_U.S._Army_-_Snow_cave.jpg",
+  "w": 960,
+  "h": 720,
+  "b": 0.53
+ },
+ "k_sperm": {
+  "title": "File:Mother and baby sperm whale.jpg",
+  "file": "Mother and baby sperm whale.jpg",
+  "license": "CC BY-SA 2.0",
+  "artist": "Gabriel Barathieu",
+  "page": "https://commons.wikimedia.org/wiki/File:Mother_and_baby_sperm_whale.jpg",
+  "w": 960,
+  "h": 540,
+  "b": 0.9
+ },
+ "i_maga": {
+  "title": "File:矢藤治山古墳出土 勾玉.JPG",
+  "file": "矢藤治山古墳出土 勾玉.JPG",
+  "license": "Public domain",
+  "artist": "Saigen Jiro",
+  "page": "https://commons.wikimedia.org/wiki/File:%E7%9F%A2%E8%97%A4%E6%B2%BB%E5%B1%B1%E5%8F%A4%E5%A2%B3%E5%87%BA%E5%9C%9F_%E5%8B%BE%E7%8E%89.JPG",
+  "w": 960,
+  "h": 887,
+  "b": 0.9
+ },
+ "a_ori": {
+  "title": "File:Oricalco.jpg",
+  "file": "Oricalco.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "作者不明",
+  "page": "https://commons.wikimedia.org/wiki/File:Oricalco.jpg",
+  "w": 960,
+  "h": 614,
+  "b": 0.9
+ },
+ "a_solon": {
+  "title": "File:Bust of Solon in Vatican Museums.jpg",
+  "file": "Bust of Solon in Vatican Museums.jpg",
+  "license": "CC BY 3.0",
+  "artist": "GeoTrou",
+  "page": "https://commons.wikimedia.org/wiki/File:Bust_of_Solon_in_Vatican_Museums.jpg",
+  "w": 960,
+  "h": 960,
+  "b": 0.5
+ },
+ "f_trin": {
+  "title": "File:Holy Trinity Church (Middletown, Ohio) - portal tympanum, Eye of Providence and Alpha Omega.jpg",
+  "file": "Holy Trinity Church (Middletown, Ohio) - portal tympanum, Eye of Providence and Alpha Omega.jpg",
+  "license": "CC0",
+  "artist": "Nheyob",
+  "page": "https://commons.wikimedia.org/wiki/File:Holy_Trinity_Church_%28Middletown%2C_Ohio%29_-_portal_tympanum%2C_Eye_of_Providence_and_Alpha_Omega.jpg",
+  "w": 960,
+  "h": 683,
+  "b": 0.62
+ },
+ "f_thom": {
+  "title": "File:CharlesThomson.jpg",
+  "file": "CharlesThomson.jpg",
+  "license": "Public domain",
+  "artist": "Joseph Wright",
+  "page": "https://commons.wikimedia.org/wiki/File:CharlesThomson.jpg",
+  "w": 960,
+  "h": 960,
+  "b": 0.9
+ },
+ "e_wall": {
+  "title": "File:Alfred-Russel-Wallace-c1895.jpg",
+  "file": "Alfred-Russel-Wallace-c1895.jpg",
+  "license": "Public domain",
+  "artist": "London Stereoscopic Co.",
+  "page": "https://commons.wikimedia.org/wiki/File:Alfred-Russel-Wallace-c1895.jpg",
+  "w": 960,
+  "h": 1405,
+  "b": 0.82
+ },
+ "e_irv": {
+  "title": "File:Irving-Washington-LOC.jpg",
+  "file": "Irving-Washington-LOC.jpg",
+  "license": "Public domain",
+  "artist": "Mathew Brady / John Plumbe",
+  "page": "https://commons.wikimedia.org/wiki/File:Irving-Washington-LOC.jpg",
+  "w": 960,
+  "h": 1367,
+  "b": 0.9
+ },
+ "b_lens": {
+  "title": "File:SDSSJ0946+1006.jpg",
+  "file": "SDSSJ0946+1006.jpg",
+  "license": "Public domain",
+  "artist": "NASA/ESA ハッブル宇宙望遠鏡",
+  "page": "https://commons.wikimedia.org/wiki/File:SDSSJ0946%2B1006.jpg",
+  "w": 960,
+  "h": 768,
+  "b": 0.9
+ },
+ "b_spag": {
+  "title": "File:Artist’s impression of star being tidally disrupted by a supermassive black hole (eso2018a).jpg",
+  "file": "Artist’s impression of star being tidally disrupted by a supermassive black hole (eso2018a).jpg",
+  "license": "CC BY 4.0",
+  "artist": "ESO/M. Kornmesser",
+  "page": "https://commons.wikimedia.org/wiki/File:Artist%E2%80%99s_impression_of_star_being_tidally_disrupted_by_a_supermassive_black_hole_%28eso2018a%29.jpg",
+  "w": 960,
+  "h": 582,
+  "b": 0.9
+ },
+ "c_den": {
+  "title": "File:Ancient Roman Silver Denarius Depicting Emperor Caracalla (198-217 CE).jpg",
+  "file": "Ancient Roman Silver Denarius Depicting Emperor Caracalla (198-217 CE).jpg",
+  "license": "CC0",
+  "artist": "Graearms",
+  "page": "https://commons.wikimedia.org/wiki/File:Ancient_Roman_Silver_Denarius_Depicting_Emperor_Caracalla_%28198-217_CE%29.jpg",
+  "w": 960,
+  "h": 1041,
+  "b": 0.61
+ },
+ "c_min": {
+  "title": "File:Sulis Minerva (5196256275).jpg",
+  "file": "Sulis Minerva (5196256275).jpg",
+  "license": "CC BY 2.0",
+  "artist": "john.purvis",
+  "page": "https://commons.wikimedia.org/wiki/File:Sulis_Minerva_%285196256275%29.jpg",
+  "w": 960,
+  "h": 1350,
+  "b": 0.9
+ },
+ "m_reg": {
+  "title": "File:Lunar Regolith 70050 from Apollo 17 in National Museum of Natural History.jpg",
+  "file": "Lunar Regolith 70050 from Apollo 17 in National Museum of Natural History.jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "Wknight94",
+  "page": "https://commons.wikimedia.org/wiki/File:Lunar_Regolith_70050_from_Apollo_17_in_National_Museum_of_Natural_History.jpg",
+  "w": 960,
+  "h": 640,
+  "b": 0.89
+ },
+ "ks_map": {
+  "title": "File:Hamamatsu in Shizuoka Prefecture.png",
+  "file": "Hamamatsu in Shizuoka Prefecture.png",
+  "license": "Public domain",
+  "artist": "alberth2",
+  "page": "https://commons.wikimedia.org/wiki/File:Hamamatsu_in_Shizuoka_Prefecture.png",
+  "w": 960,
+  "h": 600,
+  "b": 0.5
  }
 }

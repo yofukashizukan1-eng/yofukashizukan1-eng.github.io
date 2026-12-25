@@ -46,7 +46,8 @@ class Site:
         m=META.get(n,{})
         if 'file' in m:
             f=m['file'].replace(' ','_');h=hashlib.md5(f.encode()).hexdigest();q=quote(f);a=f'{h[0]}/{h[:2]}/{q}'
-            return f'https://thumb.wikimedia.org/wikipedia/commons/thumb/{a}/960px-{q}' if m['w']==960 else f'https://upload.wikimedia.org/wikipedia/commons/{a}'
+            t='thumbnail.'+f.rsplit('.',1)[1] if len(f.encode())>160 else q   # 長すぎる名前は、Commons側で thumbnail に縮められる
+            return f'https://thumb.wikimedia.org/wikipedia/commons/thumb/{a}/960px-{t}' if m['w']==960 else f'https://upload.wikimedia.org/wikipedia/commons/{a}'
         return f'{s.r}img/{n}.jpg'
     def fig(s,k,cap,lazy=True):
         return f'<figure><img src="{s.I(k)}"{B(k)} alt="{e(cap)}"{" loading=lazy" if lazy else ""}><figcaption>{e(cap)}<br>画像：{credit(k)}</figcaption></figure>'
@@ -100,8 +101,14 @@ class Site:
         return ''.join(body[:cut]),body[cut:]
     def article(s,a):                   # まとめ（matome/）。長文があれば下に折りたたむ
         slug,cat,sub,pl,desc,date=a;P=slug+'-';T=open(f'{R}/matome/{slug}.txt').read();L=T.strip().split('\n');t=L[0][2:]
+        nt=re.findall(r'^＊(.+?)｜',T,re.M);NI={q:f'{P}n{z+1}' for z,q in enumerate(nt)}   # 注釈：＊用語｜説明｜画像(任意)。本文の [[用語]] か [[表示|用語]] から開く
+        def tm(m):
+            a,_,c=m[1].partition('|');c=c or a
+            if c not in NI:sys.exit(f'{slug}: 注釈の無い用語 {c}')
+            used.add(c);return f'<a class="tm" href="#{NI[c]}" data-n>{a}</a>'
+        used=set()
         def il(x):
-            x=re.sub(r'\*\*(.+?)\*\*',r'<b>\1</b>',e(x,False))
+            x=re.sub(r'\*\*(.+?)\*\*',r'<b>\1</b>',e(x,False));x=re.sub(r'\[\[(.+?)\]\]',tm,x)
             return re.sub(r'\[(\d+)\]',lambda m:f'<sup><a href="#{P}s{m[1]}" data-j aria-label="資料{m[1]}">[{m[1]}]</a></sup>',x)
         pts=[x[1:] for x in L if x.startswith('・')];b=[];src=[];s.ch=[];i=1;insrc=False;seen=set()
         while i<len(L):
@@ -111,6 +118,16 @@ class Site:
             if insrc:
                 m=re.match(r'(\d+)\. \[(.+)\]\((\S+)\)(（.*)$',x) or sys.exit(f'{slug}: 資料の行が読めない {x}')
                 src.append(f'<li id="{P}s{m[1]}"><a href="{e(m[3])}">{e(m[2])}</a>{e(m[4])}</li>');continue
+            if x[0]=='＊':
+                g=[x]
+                while i<len(L) and L[i].startswith('＊'):g.append(L[i].rstrip());i+=1
+                g=[q[1:].split('｜') for q in g]
+                tb=''.join(f'<button type="button" role="tab" id="{NI[q[0]]}t" aria-controls="{NI[q[0]]}" aria-selected="{"false" if z else "true"}"{" tabindex=-1" if z else ""}>{e(q[0])}</button>' for z,q in enumerate(g))
+                pn=''.join(f'<div class="np{"" if z else " on"}" role="tabpanel" id="{NI[q[0]]}" aria-labelledby="{NI[q[0]]}t"><b>{e(q[0])}</b><p>{il(q[1])}</p>{s.fig(q[2],q[0]) if len(q)>2 else ""}</div>' for z,q in enumerate(g))
+                b.append(f'<details class="nb"><summary><b>注釈</b><span>{"・".join(e(q[0]) for q in g)}</span></summary><div><div class="nt2" role="tablist" aria-label="注釈">{tb}</div>{pn}<button type="button" class="bk" hidden>読んでいた所へ戻る</button></div></details>');continue
+            if x[0]=='◎':                # 結論：◎判定｜確からしさ｜理由
+                v,c,w=x[1:].split('｜');n=['低い','中くらい','高い','とても高い'].index(c)+1;k=f'{P}kt';s.ch.append((k,'結論'))
+                b.append(f'<div class="kt" id="{k}"><b>よふかし図鑑の結論</b><p class="kv">{e(v)}</p><p class="ks">確からしさ：{c}<i aria-hidden="true">{"●"*n}{"○"*(4-n)}</i></p><p>{il(w)}</p></div>');continue
             if x.startswith('## '):
                 n=x[3:];k=f'{P}m{len(s.ch)+1}';s.ch.append((k,n));b.append(f'<h2 id="{k}">{e(n)}</h2>');continue
             if x.startswith('!['):
@@ -130,13 +147,18 @@ class Site:
         lg='';sr=''
         if os.path.exists(f'{R}/content/{slug}.txt'):
             lt,ls=s.long(a);k=f'{P}more';s.ch.append((k,'もっとくわしい記録'))
-            lg=f'<details class="more" id="{k}"><summary>もっとくわしい記録を読む<small>時系列の長い記事。約{round(len(re.sub("<[^>]+>","",lt))/600)}分</small></summary><div>{lt}</div></details>';src=ls[1:]
+            lg=f'<details class="more" id="{k}"><summary>もっとくわしい記録を読む<small>時系列の長い記事。約{round(len(re.sub("<[^>]+>","",lt))/600)}分</small></summary><div>{lt}</div></details>';src=ls[1:]+src
+        if [int(re.match(r'<li id="\S+-s(\d+)"',q)[1]) for q in src]!=list(range(1,len(src)+1)):sys.exit(f'{slug}: 資料の番号が続いていない')
+        if max(map(int,re.findall(r'\[(\d+)\]',T)),default=0)>len(src):sys.exit(f'{slug}: 無い資料番号を使っている')
+        if set(nt)-used:print('本文から開けない注釈',slug,set(nt)-used)
+        if '◎' not in T:sys.exit(f'{slug}: 結論（◎）が無い')
+        mi=max(1,round(len(T.split('## 参考資料')[0])/500))
         k=f'{P}src';s.ch.append((k,'参考資料'));sr=f'<h2 id="{k}">参考資料</h2><ol class="src">{"".join(src)}</ol>'
         hr=HERO.get(slug);H=s.fig(hr[0],hr[1],False) if hr and hr[0] not in seen else ''
         o=([q for q in A if q[1]==cat and q[0]!=slug]+[q for q in A if q[1]!=cat])[:4]
         up=f'　{jd(UPDATED[slug])}更新' if slug in UPDATED else ''
-        pt='<div class="pts"><b>ざっくり言うと</b><ul>'+''.join(f'<li>{e(q)}</li>' for q in pts)+'</ul></div>'
-        return f'<article class="art"><header class="ah"><div class="in"><a class="chip" href="{s.L(cat)}">{CN[cat]}</a><h1>{e(t)}</h1><p class="ds">{e(L[1])}</p><p class="m">{jd(date)}公開{up}</p></div></header><div class="ab">{s.video(slug)}{pt}{H}{"".join(b)}{lg}{sr}<h2>次に読む</h2><div class="rows">{"".join(s.row(q) for q in o)}</div>{s.sns()}</div></article>'
+        pt='<div class="pts"><b>ざっくり言うと</b><ul>'+''.join(f'<li>{e(q)}</li>' for q in pts)+f'</ul><a href="#{P}kt" data-j>先に結論を読む</a></div>'
+        return f'<article class="art"><header class="ah"><div class="in"><a class="chip" href="{s.L(cat)}">{CN[cat]}</a><h1>{e(t)}</h1><p class="ds">{e(L[1])}</p><p class="m">{jd(date)}公開{up}　約{mi}分</p></div></header><div class="ab">{s.video(slug)}{pt}{H}{"".join(b)}{lg}{sr}<h2>次に読む</h2><div class="rows">{"".join(s.row(q) for q in o)}</div>{s.sns()}</div></article>'
     def video(s,slug):                  # 自動再生にすると再生数に入らないので、普通の埋め込みのまま使う
         if slug in VIDEO:
             v,n=VIDEO[slug]
@@ -171,7 +193,7 @@ class Site:
         yield 'facts','噂と記録の早見表｜よふかし図鑑','よく聞く噂と、記録から言えることを並べた早見表です。',f'<section class="band paper"><div class="in"><h2>噂と記録の早見表</h2><p class="lead">よく聞く噂と、記録から言えることを並べました。短くまとめているので、根拠と出典は各記事で確かめてください。</p>{s.facts(F)}</div></section>'
         yield 'next','動画と予定｜よふかし図鑑','よふかし図鑑の動画と、これから取り上げる題材です。',f'<section class="band paper"><div class="in"><h2>動画で見る</h2>{s.movie()}</div></section><section class="band night"><div class="in"><h2>動画の予定</h2><p class="lead">最初に公開する7本の題材です。</p><ul class="toc">{s.vids()}</ul></div></section><section class="band paper"><div class="in"><h2>次に調べたい題材</h2><p class="lead">これから調べて、まとめにする題材です。</p><ul class="toc">{s.li(FUT)}</ul></div></section><section class="band night"><div class="in"><h2>もっとディープな題材</h2><p class="lead">動画には載せにくい、細かい話や暗い話です。</p><ul class="toc">{s.li(DEEP)}</ul></div></section>'
         yield 'about','この図鑑について｜よふかし図鑑','よふかし図鑑の調べ方、訂正の方針、プライバシーについて。',f'''<section class="band paper"><div class="in txt"><h2 style="font-size:36px;margin-top:0">この図鑑について</h2><p>よふかし図鑑は、眠れない夜に読むまとめサイトです。都市伝説、陰謀論、ホラー、アングラ、宇宙と深海の最新情報を、出典つきで短くまとめています。同じ題材を<a href="{YT}">YouTubeの動画</a>でも取り上げます。</p>
-<h2>調べ方</h2><p>話の元になった記録を探します。公文書、論文、当時の新聞、所蔵する博物館の資料を優先し、使ったものは文の終わりに番号で示しています。</p><p>事実、推定、分からないことは分けて書きます。ニュースのまとめは、公開した日の時点の内容です。</p>
+<h2>調べ方</h2><p>話の元になった記録を探します。公文書、論文、当時の新聞、所蔵する博物館の資料を優先し、使ったものは文の終わりに番号で示しています。</p><p>記録に書かれている事実と、私たちの考察は分けて書きます。考察のあとには必ず結論を出し、どれくらい確かだと考えているかを4段階で示します。新しい記録が見つかれば、結論も直します。ニュースのまとめは、公開した日の時点の内容です。</p><p>点線の付いた言葉を押すと、注釈が開きます。</p>
 <h2>案内役</h2><p>「もっとくわしい記録」の中に出てくるのは、解説するふくろうのミミと、質問する黒猫のコタです。二人の会話は本文のまとめなので、読み飛ばしても内容は変わりません。</p>
 <h2>AIの利用</h2><p>記事の下調べと執筆、サイトの管理には、AI（Anthropic社のClaude）を使っています。間違いが起こりうることを前提に、出典を開いて確かめられる形で載せています。</p>
 <h2>画像</h2><p>写真と図版は、パブリックドメインか、クリエイティブ・コモンズなどの条件で自由に使える画像です。一部はWikimedia Commonsから直接表示しています。作者と利用条件は、画像の下に書いています。大きさや色を変えたものがあります。線画のアイコンは<a href="https://openmoji.org/">OpenMoji</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>、色を変更）です。</p><p>一覧の図版：{'／'.join(credit(a[3]) for a in A if a[3] in META)}</p>
@@ -188,7 +210,10 @@ class Site:
 # あかり（明るさと文字の大きさ）。EARLYは画面が出る前に効かせて、白く光るのを防ぐ
 EARLY='<meta name="color-scheme" content="dark light"><meta name="theme-color" content="#11131b"><style>html{background:#11131b}</style><script>{const d=document.documentElement;d.dataset.js=1;try{for(const k of["akari","moji"]){const v=localStorage.getItem(k);if(v)d.dataset[k]=v}}catch(e){}}</script>'
 AK='<details class="ak"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17c0-2-3-3.500-3-7.500a6 6 0 0 1 12 0c0 4-3 5.500-3 7.500zM9.500 21h5"/></svg>あかり</summary><div><p>明るさ</p><span>'+''.join(f'<button type="button" data-k="akari" data-v="{v}">{t}</button>' for v,t in(('','夜'),('dim','豆電球'),('day','紙')))+'</span><p>記事の文字</p><span>'+''.join(f'<button type="button" data-k="moji" data-v="{v}">{t}</button>' for v,t in(('','標準'),('l','大きめ'),('xl','特大')))+'</span></div></details>'
-AKJS='''{const op=()=>{const h=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));const t=h&&h.closest('details.more');if(t&&!t.open){t.open=true;h.scrollIntoView()}};addEventListener('hashchange',op);op();const d=document.documentElement,b=[...document.querySelectorAll('.ak button')],m=[...document.querySelectorAll('.ak')],c=document.querySelector('meta[name=theme-color]');
+AKJS='''{let bk;const pick=(p,go)=>{const n=p.closest('.nb');n.querySelectorAll('.np').forEach(x=>x.classList.toggle('on',x===p));n.querySelectorAll('[role=tab]').forEach(t=>{const o=t.getAttribute('aria-controls')===p.id;t.setAttribute('aria-selected',o);t.tabIndex=o?0:-1;if(o&&go)t.focus({preventScroll:true})})};
+document.addEventListener('click',e=>{const t=e.target.closest('.nb [role=tab]'),a=e.target.closest('a[data-n]'),r=e.target.closest('.bk');if(t)pick(document.getElementById(t.getAttribute('aria-controls')));if(a){e.preventDefault();const p=document.getElementById(a.getAttribute('href').slice(1)),n=p.closest('.nb');n.open=true;pick(p,1);if(!n.contains(a))bk=a;const b=n.querySelector('.bk');b.hidden=!bk;n.scrollIntoView({block:'center'})}if(r&&bk){bk.scrollIntoView({block:'center'});bk.focus({preventScroll:true});r.hidden=true}});
+document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('.nb [role=tab]'),d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!t||!d)return;const l=[...t.parentNode.children],x=l[(l.indexOf(t)+d+l.length)%l.length];e.preventDefault();pick(document.getElementById(x.getAttribute('aria-controls')),1)});
+const op=()=>{const h=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));const t=h&&h.closest('details.more,details.nb');if(t&&!t.open){t.open=true;h.scrollIntoView()}};addEventListener('hashchange',op);op();const d=document.documentElement,b=[...document.querySelectorAll('.ak button')],m=[...document.querySelectorAll('.ak')],c=document.querySelector('meta[name=theme-color]');
 const f=()=>{b.forEach(x=>x.setAttribute('aria-pressed',(d.dataset[x.dataset.k]||'')===x.dataset.v));if(c)c.content=getComputedStyle(d).getPropertyValue('--bg').trim()};
 b.forEach(x=>x.onclick=()=>{const{k,v}=x.dataset;if(v)d.dataset[k]=v;else delete d.dataset[k];try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}f()});
 document.addEventListener('click',e=>m.forEach(x=>{if(!x.contains(e.target)||e.target.closest('a'))x.open=false}));document.addEventListener('keydown',e=>{if(e.key==='Escape')m.forEach(x=>{if(x.open){x.open=false;x.firstChild.focus()}})});f()}'''
@@ -198,7 +223,7 @@ NAV=[('articles','記事'),('facts','早見表'),('next','動画'),('about','こ
 VERIFY='0tDk5gE-gH-XwblTTXorEVVOA-96HRpUCHtZ0y1Syjc'  # Search Console の所有確認。消さない
 DESC='都市伝説、陰謀論、ホラー、アングラ、宇宙と深海の最新情報を、出典つきで短くまとめるサイト。きさらぎ駅、ディアトロフ峠事件、ダークウェブの噂などを、すぐ読める形で。'
 SL=[a[0] for a in A];TT={};CN={k:n for k,n,*_ in CATS}
-UPDATED={k:'2026-12-26' for k in 'dyatlov-pass flat-earth-myth moon-landing curse-tablets kisaragi-station hanako nessie kraken dollar-eye atlantis amanoiwayato black-hole'.split()}  # 記事を直したら日付を変える
+UPDATED={k:'2026-12-26' for k in 'dyatlov-pass flat-earth-myth moon-landing curse-tablets kisaragi-station hanako nessie kraken dollar-eye atlantis amanoiwayato black-hole space-news-2026-12 deep-sea-2026 dark-web'.split()}  # 記事を直したら日付を変える
 for k in SL:
     TT[k]=open(f'{R}/matome/{k}.txt').readline()[2:].strip()
 FONT='<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">'
