@@ -75,9 +75,11 @@ sup{line-height:0}
 
 /* 題材の依頼 */
 .rq .rl{margin:0 0 1.6em;padding:16px 18px 10px 2.1em;background:var(--box);border-radius:6px}.rq li{margin-bottom:7px;line-height:1.85}.rq ul{padding-left:1.2em}.fl{display:block;margin:1.5em 0 .5em}.fl b{display:block;color:var(--gold)}.fl small{font-size:14.5px;line-height:1.7;color:var(--mut)}
-.rq input,.rq textarea{display:block;width:100%;font:500 17px/1.7 var(--san);min-height:52px;padding:10px 14px;color:var(--fg);background:var(--bg);border:1px solid var(--mut);border-radius:6px}.rq textarea{resize:vertical}.rq ::placeholder{color:var(--mut);opacity:1}
+.rq input,.rq textarea,.rq select{display:block;width:100%;font:500 17px/1.7 var(--san);min-height:52px;padding:10px 14px;color:var(--fg);background:var(--bg);border:1px solid var(--mut);border-radius:6px}.rq textarea{resize:vertical}.rq ::placeholder{color:var(--mut);opacity:1}
 .hp{position:absolute;left:-9999px}.go{display:block;width:100%;min-height:58px;margin:26px 0 10px;font:700 18px/1.4 var(--san);color:var(--bg);background:var(--gold);border:0;border-radius:6px;cursor:pointer}.go:disabled{background:var(--mut)}
 .ms{margin:22px 0 0;padding:16px 18px;border:2px solid var(--seal);border-radius:6px;background:var(--box)}.ms.ok{border-color:var(--gold)}.txt .ms p{margin:0 0 .6em}.ms p:last-child{margin:0}.ms .go{margin:14px 0 2px;color:var(--gold);background:none;border:2px solid var(--gold)}
+
+.ad{margin:2.2em 0;padding:8px 0 12px;border-block:1px solid var(--line);min-height:120px}.ad small{display:block;font-size:13px;color:var(--mut)}
 
 /* あかり */
 .ak{display:none;position:relative}[data-js] .ak{display:block}.ak summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;padding:9px 14px;border:1px solid var(--line);border-radius:99px;color:var(--gold);font-size:14.5px;font-weight:700;line-height:1.5;background:var(--bg)}.ak summary::-webkit-details-marker{display:none}.ak summary svg{width:19px;height:19px}

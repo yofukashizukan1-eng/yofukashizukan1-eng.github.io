@@ -12,6 +12,8 @@ CATS=[('toshi','都市伝説','ネットと街で語られてきた噂','1F689')
 VIDEO={}
 CHANNEL='UCUNyKRnnC-bxFKor_9p8lVg'
 IRAI=''  # 題材の依頼の受け取り口（Cloudflare Workers の住所＋/irai）。空のあいだは、依頼ページも道も出ない
+ADS=()  # 広告（AdSense）。審査に通ったら ('ca-pub-番号','広告枠の番号')
+NOAD=['dark-web','dyatlov-pass']  # 広告を出さない記事（犯罪や、実際に亡くなった人の話）
 X=''   # Xのアカウントができたら https://x.com/名前 を入れる。全ページに道が出る
 A=[
 ('space-news-2026-12','uchu','宇宙ニュース','sp_orbit','水星、月の中身、最初の星、生命の材料。12月の発表をやさしく。','2026-12-26'),

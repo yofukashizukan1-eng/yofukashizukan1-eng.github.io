@@ -159,7 +159,11 @@ class Site:
         o=([q for q in A if q[1]==cat and q[0]!=slug]+[q for q in A if q[1]!=cat])[:4]
         up=f'　{jd(UPDATED[slug])}更新' if slug in UPDATED else ''
         pt='<div class="pts"><b>ざっくり言うと</b><ul>'+''.join(f'<li>{e(q)}</li>' for q in pts)+f'</ul><a href="#{P}kt" data-j>先に結論を読む</a></div>'
-        return f'<article class="art"><header class="ah"><div class="in"><a class="chip" href="{s.L(cat)}">{CN[cat]}</a><h1>{e(t)}</h1><p class="ds">{e(L[1])}</p><p class="m">{jd(date)}公開{up}　約{mi}分</p></div></header><div class="ab">{s.video(slug)}{pt}{H}{"".join(b)}{lg}{sr}<h2>次に読む</h2><div class="rows">{"".join(s.row(q) for q in o)}</div>{s.sns()}</div></article>'
+        return f'<article class="art"><header class="ah"><div class="in"><a class="chip" href="{s.L(cat)}">{CN[cat]}</a><h1>{e(t)}</h1><p class="ds">{e(L[1])}</p><p class="m">{jd(date)}公開{up}　約{mi}分</p></div></header><div class="ab">{s.video(slug)}{pt}{H}{s.ads(b,slug)}{lg}{sr}<h2>次に読む</h2><div class="rows">{"".join(s.row(q) for q in o)}</div>{s.sns()}</div></article>'
+    def ads(s,b,slug):                  # 広告の枠。本文の中ほどに1つだけ。data.py の ADS が空のあいだと、NOAD の記事には出さない
+        if not ADS or slug in NOAD:return ''.join(b)
+        h=[i for i,x in enumerate(b) if x.startswith('<h2')];n=h[len(h)//2]
+        return ''.join(b[:n])+f'<aside class="ad"><small>広告</small><ins class="adsbygoogle" style="display:block" data-ad-client="{ADS[0]}" data-ad-slot="{ADS[1]}" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({{}})</script></aside>'+''.join(b[n:])
     def video(s,slug):                  # 自動再生にすると再生数に入らないので、普通の埋め込みのまま使う
         if slug in VIDEO:
             v,n=VIDEO[slug]
@@ -188,6 +192,22 @@ class Site:
 <section class="band paper"><div class="in"><h2>次にまとめる話</h2><ul class="toc">{s.li(FUT[:4])}</ul><a class="btn" href="{s.L('next')}">予定をすべて見る</a></div></section>'''
     def ask(s):                         # 依頼ページへの道。受け取り口（IRAI）ができるまでは出さない
         return f'<a href="{s.L("request")}">{IC["mail"]}題材を依頼する</a>' if IRAI else ''
+    def business(s):
+        f=lambda n,t,h,el:f'<label class="fl" for="rq-{n}"><b>{t}</b><small>{h}</small></label>{el}'
+        return f'''<section class="band paper"><div class="in txt rq"><h2>企業・団体の方へ</h2><p class="lead">スポンサー、広告、商品の紹介、共同企画、取材など、お仕事の相談窓口です。</p>
+<h2>お受けできること</h2><ul><li>動画やサイトでの、スポンサー名や商品の紹介</li><li>展示、書籍、映画、ゲーム、旅行など、番組の題材に近いものの紹介</li><li>資料の提供、取材、共同企画</li></ul>
+<h2>お約束いただきたいこと</h2><ul><li>広告や提供であることを、見る人に分かる形で必ず表示します。表示しない依頼は受けられません。</li><li>調べた内容や結論を、依頼に合わせて変えることはしません。</li><li>違法な賭け、必ずもうかるとうたう投資や副業、情報商材、アダルト、効果を保証する健康食品、霊感商法の宣伝は受けていません。</li></ul>
+<h2>相談を送る</h2><form id="rq" novalidate>{f('company','会社・団体の名前','必須','<input id="rq-company" name="company" maxlength="60" autocomplete="organization">')}
+{f('person','担当の方の名前','なくてもかまいません','<input id="rq-person" name="person" maxlength="40" autocomplete="name">')}
+{f('mail','返信先のメールアドレス','必須','<input id="rq-mail" name="mail" type="email" inputmode="email" maxlength="120" autocomplete="email">')}
+{f('menu','相談の種類','近いものを選んでください','<select id="rq-menu" name="menu"><option>スポンサー・広告</option><option>商品やサービスの紹介</option><option>共同企画・出演</option><option>取材・資料の提供</option><option>そのほか</option></select>')}
+{f('body','相談の内容','必須。希望の時期や予算の目安があれば書いてください。1500文字まで','<textarea id="rq-body" name="body" maxlength="1500" rows="7"></textarea>')}
+{f('url','会社や商品のページ','なくてもかまいません','<input id="rq-url" name="url" type="url" inputmode="url" maxlength="300" placeholder="https://">')}
+<p class="hp" aria-hidden="true"><label>空のままにしてください<input name="hp" tabindex="-1" autocomplete="off"></label></p>
+<div class="ms" id="rq-ms" role="alert" tabindex="-1" hidden></div>
+<button class="go" type="submit">確認して送る</button></form>
+<p>内容を確かめて、お受けできそうなものにメールで返信します。すべてに返信できるとは限りません。</p>
+<h2>送った内容の扱い</h2><p>内容は公開しません。連絡と検討のためだけに使います。Cloudflareのサービスで受け取り、AIが相談の種類を分けます。そのとき、担当の方の名前とメールアドレスの欄はAIに渡しません。進んでいる仕事のほかは、最長1年で消します。視聴者の方の題材の依頼は、<a href="{s.L('request')}">こちらのページ</a>へお願いします。</p></div></section><script>{RQJS.replace('/irai"','/anken"').replace('"MODE"','"biz"')}</script>'''
     def request(s):
         def f(n,t,h,el):return f'<label class="fl" for="rq-{n}"><b>{t}</b><small>{h}</small></label>{el}'
         return f'''<section class="band paper"><div class="in txt rq"><h2>題材の依頼</h2><p class="lead">「この話を動画で調べてほしい」という題材を送るページです。都市伝説、陰謀論、ホラー、アングラ、宇宙、深海、歴史や神話なら何でもどうぞ。</p>
@@ -210,6 +230,7 @@ class Site:
         yield 'facts','噂と記録の早見表｜よふかし図鑑','よく聞く噂と、記録から言えることを並べた早見表です。',f'<section class="band paper"><div class="in"><h2>噂と記録の早見表</h2><p class="lead">よく聞く噂と、記録から言えることを並べました。短くまとめているので、根拠と出典は各記事で確かめてください。</p>{s.facts(F)}</div></section>'
         yield 'next','動画と予定｜よふかし図鑑','よふかし図鑑の動画と、これから取り上げる題材です。',f'<section class="band paper"><div class="in"><h2>動画で見る</h2>{s.movie()}</div></section><section class="band night"><div class="in"><h2>動画の予定</h2><p class="lead">最初に公開する7本の題材です。</p><ul class="toc">{s.vids()}</ul></div></section><section class="band paper"><div class="in"><h2>次に調べたい題材</h2><p class="lead">これから調べて、まとめにする題材です。</p><ul class="toc">{s.li(FUT)}</ul></div></section><section class="band night"><div class="in"><h2>もっとディープな題材</h2><p class="lead">動画には載せにくい、細かい話や暗い話です。</p><ul class="toc">{s.li(DEEP)}</ul></div></section>'
         if IRAI:yield 'request','題材の依頼｜よふかし図鑑','動画で取り上げてほしい話を送るページです。送った内容は公開されません。',s.request()
+        if IRAI:yield 'business','企業・団体の方へ｜よふかし図鑑','よふかし図鑑のスポンサー、広告、共同企画など、お仕事の相談窓口です。',s.business()
         yield 'about','この図鑑について｜よふかし図鑑','よふかし図鑑の調べ方、訂正の方針、プライバシーについて。',f'''<section class="band paper"><div class="in txt"><h2 style="font-size:36px;margin-top:0">この図鑑について</h2><p>よふかし図鑑は、眠れない夜に読むまとめサイトです。都市伝説、陰謀論、ホラー、アングラ、宇宙と深海の最新情報を、出典つきで短くまとめています。同じ題材を<a href="{YT}">YouTubeの動画</a>でも取り上げます。</p>
 <h2>調べ方</h2><p>話の元になった記録を探します。公文書、論文、当時の新聞、所蔵する博物館の資料を優先し、使ったものは文の終わりに番号で示しています。</p><p>記録に書かれている事実と、私たちの考察は分けて書きます。考察のあとには必ず結論を出し、どれくらい確かだと考えているかを4段階で示します。新しい記録が見つかれば、結論も直します。ニュースのまとめは、公開した日の時点の内容です。</p><p>点線の付いた言葉を押すと、注釈が開きます。</p>
 <h2>案内役</h2><p>「もっとくわしい記録」の中に出てくるのは、解説するふくろうのミミと、質問する黒猫のコタです。二人の会話は本文のまとめなので、読み飛ばしても内容は変わりません。</p>
@@ -217,7 +238,7 @@ class Site:
 <h2>画像</h2><p>写真と図版は、パブリックドメインか、クリエイティブ・コモンズなどの条件で自由に使える画像です。一部はWikimedia Commonsから直接表示しています。作者と利用条件は、画像の下に書いています。大きさや色を変えたものがあります。線画のアイコンは<a href="https://openmoji.org/">OpenMoji</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>、色を変更）です。</p><p>一覧の図版：{'／'.join(credit(a[3]) for a in A if a[3] in META)}</p>
 <h2>読む方へのお願い</h2><p>記事には、実際に亡くなった方や、そのご家族がいる出来事が出てきます。登場する人や関係者への誹謗中傷はおやめください。</p>
 <h2>訂正</h2><p>誤りが見つかったときは、記事を直し、改訂した日を記します。間違いのご指摘や調べてほしい話は、<a href="{YT}">YouTubeチャンネル</a>の動画のコメント欄へお寄せください。</p>
-<h2 id="{'about-' if s.spa else ''}privacy">プライバシー</h2><p>このサイト自体には、広告、アクセス解析、会員登録はありません。'''+('入力する所は「題材の依頼」のページだけです。' if IRAI else '入力フォームもありません。')+f'''「あかり」で選んだ明るさと文字の大きさは、お使いの端末の中にだけ保存されます。サイトを置いているGitHub（GitHub Pages）と、文字の書体を配信するGoogle Fonts、一部の写真を配信するWikimedia Commonsには、表示のためにIPアドレスなどの通信情報が送られます。YouTubeの動画を載せたページでは、YouTube（Google）にも通信情報が送られ、クッキーが使われることがあります。</p>'''+(f'<p><a href="{s.L("request")}">題材の依頼</a>から送られた内容は、Cloudflareのサービスで受け取り、確認します。くわしくはそのページに書いています。</p>' if IRAI else '')+f'''</div></section>'''
+<h2 id="{'about-' if s.spa else ''}privacy">プライバシー</h2><p>'''+('記事の途中に、Google AdSenseの広告を載せています。Googleなどの広告配信事業者がクッキーを使い、ほかのサイトを見た記録などに合わせた広告を出すことがあります。<a href="https://adssettings.google.com/">Googleの広告設定</a>で止められます。くわしくは<a href="https://policies.google.com/technologies/ads?hl=ja">Googleの説明</a>をご覧ください。アクセス解析と会員登録はありません。' if ADS else 'このサイト自体には、広告、アクセス解析、会員登録はありません。')+('入力する所は「題材の依頼」と「企業・団体の方へ」のページだけです。' if IRAI else '入力フォームもありません。')+f'''「あかり」で選んだ明るさと文字の大きさは、お使いの端末の中にだけ保存されます。サイトを置いているGitHub（GitHub Pages）と、文字の書体を配信するGoogle Fonts、一部の写真を配信するWikimedia Commonsには、表示のためにIPアドレスなどの通信情報が送られます。YouTubeの動画を載せたページでは、YouTube（Google）にも通信情報が送られ、クッキーが使われることがあります。</p>'''+(f'<p><a href="{s.L("request")}">題材の依頼</a>から送られた内容は、Cloudflareのサービスで受け取り、確認します。くわしくはそのページに書いています。</p>' if IRAI else '')+f'''</div></section>'''
         for a in A:yield a[0],TT[a[0]]+'｜よふかし図鑑',a[4],s.article(a)
     def top(s,cur='',ch=None):          # ch=記事の章。スマホの下の帯で「これから」の代わりに「目次」を出す
         def a(k,t,ic,cl=''):return f'<a href="{s.L(k)}"{cl}{" aria-current=page" if k==cur else ""}>{IC[ic] if ic else ""}{t}</a>'
@@ -244,9 +265,10 @@ RQM={'howto':'犯罪や違法行為のやり方、または違法なサイトへ
 'minor':'18歳未満の人を性的に扱う内容は、法律で禁じられています。送れません。','sexual':'性的な内容は受け取っていません。','hate':'差別をあおる内容にあたるおそれがあるため、送れません。特定の人たちをおとしめない書き方なら受け取れます。',
 'copyright':'作品や映像を許可なくそのまま流すと、著作権の侵害になるおそれがあります。動画では、解説に必要な範囲でしか使えません。「その作品を解説してほしい」という依頼としてなら、このまま送れます。',
 'danger':'立入禁止の場所に入ることや、危険なことを実際に試すことは、法律違反やけがにつながるおそれがあるため、動画では行いません。「調べて解説してほしい」という依頼としてなら、このまま送れます。あなたも試さないでください。',
+'shortB':'会社・団体の名前と、相談の内容（10文字以上）を書いてください。','mail':'返信先のメールアドレスを確かめてください。','refuse':'この分野の宣伝は受けていません。上の「お約束いただきたいこと」をご覧ください。','stealth':'広告であることを隠す依頼や、結論を変える依頼は受けられません。広告だと表示する形なら相談できます。',
 'long':'文字が多すぎます。少し短くしてください。','short':'題材を2文字以上で書いてください。','url':'参考になるページは、https:// から始まる住所を書いてください。','many':'今日送れる回数の上限になりました。また明日お願いします。','down':'うまく送れませんでした。書いた内容は残っているので、少し待ってからもう一度押してください。'}
-RQJS='{const M=%s,U=%s,f=document.getElementById("rq"),m=document.getElementById("rq-ms"),g=f.querySelector(".go"),t0=Date.now();const say=(t,c)=>{m.className="ms "+(c||"");m.replaceChildren();for(const x of [].concat(t)){const p=document.createElement("p");p.append(x);m.append(p)}m.hidden=false;m.focus({preventScroll:true});m.scrollIntoView({block:"center"})};const send=async ack=>{if(g.disabled)return;const d=Object.fromEntries(new FormData(f));if(d.title.trim().length<2){say(M.short);f.title.focus?.();return}g.disabled=true;g.textContent="確かめています";m.hidden=true;let r;try{const c=new AbortController,t=setTimeout(()=>c.abort(),30000);r=await(await fetch(U,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({...d,ack,ms:Date.now()-t0}),signal:c.signal})).json();clearTimeout(t)}catch(e){r={r:"down"}}g.disabled=false;g.textContent="確認して送る";if(r.r==="ok"){f.reset();say("受け取りました。ありがとうございます。続けて別の題材も送れます。","ok");return}if(r.kind==="self"){const a=document.createElement("a");a.href="https://www.mhlw.go.jp/mamorouyokokoro/";a.textContent="電話やSNSで話せる窓口（厚生労働省）";say(["つらい気持ちを書いてくれたのだと思います。このページではすぐに返事ができないので、いま話を聞いてくれる所を案内させてください。",a,"命の危険が迫っているときは、119番か110番に電話してください。"]);return}say(M[r.kind]||M[r.r]||M.down,r.r);if(r.r==="warn"){const b=document.createElement("button");b.type="button";b.className="go";b.textContent="解説の依頼として送る";b.onclick=()=>send(true);m.append(b)}};f.addEventListener("submit",e=>{e.preventDefault();send(false)})}'%(json.dumps(RQM,ensure_ascii=False).replace('</','<\\/'),json.dumps(IRAI))
-NAV=[('articles','記事'),('facts','早見表'),('next','動画')]+([('request','題材の依頼')] if IRAI else [])+[('about','この図鑑について')]
+RQJS='{const M=%s,U=%s,f=document.getElementById("rq"),m=document.getElementById("rq-ms"),g=f.querySelector(".go"),t0=Date.now();const say=(t,c)=>{m.className="ms "+(c||"");m.replaceChildren();for(const x of [].concat(t)){const p=document.createElement("p");p.append(x);m.append(p)}m.hidden=false;m.focus({preventScroll:true});m.scrollIntoView({block:"center"})};const send=async ack=>{if(g.disabled)return;const d=Object.fromEntries(new FormData(f));const B="MODE"==="biz";if(B?d.company.trim().length<2||d.body.trim().length<10:d.title.trim().length<2){say(B?M.shortB:M.short);return}if(B&&!/^[^ @]+@[^ @]+[.][^ @]{2,}$/.test(d.mail.trim())){say(M.mail);return}g.disabled=true;g.textContent="確かめています";m.hidden=true;let r;try{const c=new AbortController,t=setTimeout(()=>c.abort(),30000);r=await(await fetch(U,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({...d,ack,ms:Date.now()-t0}),signal:c.signal})).json();clearTimeout(t)}catch(e){r={r:"down"}}g.disabled=false;g.textContent="確認して送る";if(r.r==="ok"){f.reset();say(B?"受け取りました。ありがとうございます。内容を確かめて、メールで返信します。":"受け取りました。ありがとうございます。続けて別の題材も送れます。","ok");return}if(r.kind==="self"){const a=document.createElement("a");a.href="https://www.mhlw.go.jp/mamorouyokokoro/";a.textContent="電話やSNSで話せる窓口（厚生労働省）";say(["つらい気持ちを書いてくれたのだと思います。このページではすぐに返事ができないので、いま話を聞いてくれる所を案内させてください。",a,"命の危険が迫っているときは、119番か110番に電話してください。"]);return}say(M[r.kind]||M[r.r]||M.down,r.r);if(r.r==="warn"){const b=document.createElement("button");b.type="button";b.className="go";b.textContent="解説の依頼として送る";b.onclick=()=>send(true);m.append(b)}};f.addEventListener("submit",e=>{e.preventDefault();send(false)})}'%(json.dumps(RQM,ensure_ascii=False).replace('</','<\\/'),json.dumps(IRAI))
+NAV=[('articles','記事'),('facts','早見表'),('next','動画')]+([('request','題材の依頼')] if IRAI else [])+[('about','この図鑑について')]+([('business','企業・団体の方へ')] if IRAI else [])
 VERIFY='0tDk5gE-gH-XwblTTXorEVVOA-96HRpUCHtZ0y1Syjc'  # Search Console の所有確認。消さない
 DESC='都市伝説、陰謀論、ホラー、アングラ、宇宙と深海の最新情報を、出典つきで短くまとめるサイト。きさらぎ駅、ディアトロフ峠事件、ダークウェブの噂などを、すぐ読める形で。'
 SL=[a[0] for a in A];TT={};CN={k:n for k,n,*_ in CATS}
@@ -283,6 +305,7 @@ for k,t,d,b0 in [(k,t,d,None) for k,t,d,_ in (setattr(s,'r','') or s.pages())]:
     ld=({'@context':'https://schema.org','@type':'Article','headline':TT[k],'description':d,'inLanguage':'ja','datePublished':dt,'dateModified':UPDATED.get(k,dt),'image':OG(im),'mainEntityOfPage':BASE+path,'author':pub,'publisher':pub} if k in SL else {'@context':'https://schema.org','@type':'WebSite','name':'よふかし図鑑','url':BASE,'inLanguage':'ja','description':DESC} if not k else None)
     if ld and BASE:og+='<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False).replace('<','\\u003c')+'</script>'
     if BASE:og+=f'<link rel="alternate" type="application/rss+xml" title="よふかし図鑑" href="{BASE}feed.xml">'
+    if ADS:og+=f'<meta name="google-adsense-account" content="{ADS[0]}">'+(f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADS[0]}" crossorigin="anonymous"></script>' if k in SL and k not in NOAD else '')
     if VERIFY and not k:og+=f'<meta name="google-site-verification" content="{VERIFY}">'
     h=f'<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{EARLY}<title>{e(t)}</title><meta name="description" content="{e(d)}">{og}<link rel="icon" href="{s.r}img/icon.jpg">{FONT}<link rel="stylesheet" href="{s.r}style.css?v={CV}"></head><body>{s.top(k,s.ch if k in SL else None)}<main>{b}</main>{s.foot()}<script>{AKJS}</script></body></html>'
     os.makedirs(O+path,exist_ok=True);open(O+path+'index.html','w').write(h);al+=h
@@ -292,5 +315,6 @@ if BASE:
     open(O+'google3402a6f284d38546.html','w').write('google-site-verification: google3402a6f284d38546.html')  # 所有確認。消さない
     open(O+'feed.xml','w').write('<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>よふかし図鑑</title><link>'+BASE+'</link><description>'+e(DESC)+'</description><language>ja</language>'+''.join(f'<item><title>{e(TT[a[0]])}</title><link>{BASE}articles/{a[0]}/</link><guid>{BASE}articles/{a[0]}/</guid><description>{e(a[4])}</description></item>' for a in A)+'</channel></rss>')
     open(O+'404.html','w').write(f'<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">{EARLY}<title>ページが見つかりません｜よふかし図鑑</title><link rel="stylesheet" href="{BASE}style.css?v={CV}"></head><body><section class="band"><div class="in"><h2>このページは、まだ白紙です</h2><p class="lead">住所が変わったか、最初からなかったページです。</p><a class="btn" href="{BASE}">表紙へ戻る</a></div></section></body></html>')
+    if ADS:open(O+'ads.txt','w').write(f'google.com, {ADS[0][3:]}, DIRECT, f08c47fec0942fa0\n')
     open(O+'robots.txt','w').write(f'User-agent: *\nAllow: /\nDisallow: /_source/\nSitemap: {BASE}sitemap.xml\n')
 print('ok',len(H),len(urls),os.listdir(R+'/out/artifact/img'))
