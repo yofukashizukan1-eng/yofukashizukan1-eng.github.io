@@ -95,7 +95,7 @@ html{scroll-padding-top:14px}body{padding-bottom:calc(64px + env(safe-area-inset
 .ak,.tc{position:fixed;z-index:7;bottom:env(safe-area-inset-bottom);right:0;width:20%}[data-js] .tc{display:block!important;right:20%}.ak summary{border:0;border-radius:0;background:none}.ak[open] summary{color:var(--gold)}
 .ak div{position:fixed;left:0;right:0;top:auto;bottom:calc(63px + env(safe-area-inset-bottom));width:auto;max-height:66vh;max-height:66dvh;overflow-y:auto;overscroll-behavior:contain;border-width:1px 0;border-radius:16px 16px 0 0;padding:18px 18px 20px;box-shadow:0 0 0 100vmax #0006}.ak button{min-height:56px;font-size:16px}.ak span{gap:8px}
 .tc ol{list-style:none;margin:0;padding:0}.tc li a{display:flex;align-items:center;min-height:52px;padding:8px 2px;font-size:15.5px;line-height:1.55;text-decoration:none;border-bottom:1px solid var(--line)}
-.hero h1{font-size:13.6vw;letter-spacing:.02em}.hero h1 br{display:none}.hero .in{padding-block:0 34px;gap:14px}.hero figure img{aspect-ratio:3/2}.hero p{font-size:16.5px;margin-top:12px;line-height:1.9}
+.hero h1{font-size:12vw;letter-spacing:.02em}.hero h1 br{display:none}.hero .in{padding-block:0 34px;gap:14px}.hero figure img{aspect-ratio:3/2}.hero p{font-size:16.5px;margin-top:12px;line-height:1.9}
 .btn{display:flex;align-items:center;justify-content:center;min-height:56px;padding:8px 16px;margin-top:20px}
 .lead{margin-bottom:18px;font-size:15.5px;line-height:1.85}.toc li{padding:0}.toc li>a:not(.in),.mood a{padding:14px 0;min-height:56px}.toc li>b{padding-top:14px}.toc li>span{padding-bottom:14px}.toc li>i{display:block;padding-bottom:14px;margin-top:-8px}.toc b{font-size:18.5px}
 .shelf,.shelf.sm{gap:0}.shelf .card{padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:16px;align-items:start}.shelf .pl{grid-row:1/4;aspect-ratio:1}.shelf .card h3{margin-top:0;font-size:18px}.shelf .card p{font-size:14.5px;line-height:1.75}
@@ -105,3 +105,4 @@ html{scroll-padding-top:14px}body{padding-bottom:calc(64px + env(safe-area-inset
 sup a{font-size:13px;padding:12px 7px;margin:-12px -3px}.src li{margin-bottom:14px}
 footer nav{display:grid;grid-template-columns:1fr 1fr;width:100%;column-gap:20px}footer nav a{min-height:48px;display:flex;align-items:center}}
 @media print{.ak,.top nav,footer nav{display:none!important}}
+.hero p.of{font-size:15px;color:var(--gold);margin-top:14px}

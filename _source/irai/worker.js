@@ -1,4 +1,4 @@
-// よふかし図鑑「題材の依頼」の受け取り口（Cloudflare Workers）
+// よふかし図書館「題材の依頼」の受け取り口（Cloudflare Workers）
 // 読み出す入口は作らない。投稿を見られるのは、Cloudflareのアカウントを持つ運営者と、つないだClaudeだけ。
 // 必要なもの：AI（Workers AI）、DB（D1。schema.sql）、SALT（秘密の文字列）、ORIGIN（サイトの住所）
 const MODELS = ['@cf/google/gemma-4-26b-a4b-it', '@cf/zai-org/glm-4.7-flash'];   // 上がだめなら次
