@@ -78,12 +78,34 @@ const day = () => new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
 async function count(env, who) {
   const r = await env.DB.prepare('INSERT INTO kazu(day,who,n) VALUES(?1,?2,1) ON CONFLICT(day,who) DO UPDATE SET n=n+1 RETURNING n').bind(day(), who).first(); return r.n;
 }
+// 読まれた回数（人気順に使う）。だれが読んだかは残さない。1人が1日に数えられるのは60回まで
+async function sign(env, q) {            // 住所の番号（IP）はそのまま残さず、その日だけ使える符号にする
+  const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(env.SALT + day() + (q.headers.get('cf-connecting-ip') || '')));
+  return [...new Uint8Array(h)].slice(0, 12).map(x => x.toString(16).padStart(2, '0')).join('');
+}
+async function yomu(q, env, R) {
+  if (q.headers.get('origin') !== env.ORIGIN) return R({ r: 'none' }, 403);
+  const k = (await q.text()).slice(0, 80); if (!/^[a-z0-9-]{2,60}$/.test(k)) return R({ r: 'bad' }, 400);
+  if (await count(env, 'y' + await sign(env, q)) > 60) return R({ r: 'many' }, 429);
+  await env.DB.prepare('INSERT INTO yomu(day,slug,n) VALUES(?1,?2,1) ON CONFLICT(day,slug) DO UPDATE SET n=n+1').bind(day(), k).run(); return R({ r: 'ok' });
+}
+async function ninki(q, env, H) {        // この30日の合計。10分は控えを返す
+  const c = globalThis.caches?.default, key = new URL('/ninki', q.url).href, hit = await c?.match(key); if (hit) return hit;
+  const d = new Date(Date.now() + 9 * 36e5 - 30 * 864e5).toISOString().slice(0, 10);
+  const r = await env.DB.prepare('SELECT slug,SUM(n) AS n FROM yomu WHERE day>=? GROUP BY slug ORDER BY n DESC LIMIT 1000').bind(d).all();
+  const s = new Response(JSON.stringify(Object.fromEntries(r.results.map(x => [x.slug, x.n]))), { headers: { ...H, 'cache-control': 'public, max-age=600' } });
+  await c?.put(key, s.clone()); return s;
+}
 export default {
   async fetch(q, env) {
     const H = { 'access-control-allow-origin': env.ORIGIN, 'access-control-allow-headers': 'content-type', 'access-control-allow-methods': 'POST', 'vary': 'origin', 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' };
     const R = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: H });
     if (q.method === 'OPTIONS') return new Response(null, { headers: H });
     const path = new URL(q.url).pathname, biz = path === '/anken', K = biz ? KINDB : KIND, L = biz ? LIMB : LIM;
+    try {
+      if (path === '/ninki' && q.method === 'GET') return await ninki(q, env, H);
+      if (path === '/yomu' && q.method === 'POST') return await yomu(q, env, R);
+    } catch (e) { console.log(e.message); return R({ r: 'down' }, 503); }
     if (q.method !== 'POST' || !(biz || path === '/irai')) return R({ r: 'none' }, 404);
     if (q.headers.get('origin') !== env.ORIGIN) return R({ r: 'none' }, 403);
     if (+(q.headers.get('content-length') || 0) > 9000) return R({ r: 'long' }, 413);
@@ -94,9 +116,7 @@ export default {
     if (v.url && !/^https?:\/\/[^\s]+$/i.test(v.url)) return R({ r: 'url' }, 400);
     if (d.hp || !(d.ms > 2500)) return R({ r: 'ok' });         // 人には見えない欄が埋まっている、早すぎる＝機械。しまわずに捨てる
     try {
-      // 住所の番号（IP）はそのまま残さず、その日だけ使える符号にして回数だけ数える
-      const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(env.SALT + day() + (q.headers.get('cf-connecting-ip') || '')));
-      const who = [...new Uint8Array(h)].slice(0, 12).map(x => x.toString(16).padStart(2, '0')).join('');
+      const who = await sign(env, q);    // 回数だけ数える
       if (await count(env, who) > PER_DAY) return R({ r: 'many' }, 429);
       // 案件では、AIに担当者名とメールアドレスを渡さない
       const text = biz ? `会社：${v.company}\n種類：${v.menu}\n内容：${v.body}\nページ：${v.url}` : `題材：${v.title}\nくわしく：${v.body}\n参考ページ：${v.url}\n名前：${v.name}`;
@@ -115,6 +135,7 @@ export default {
   async scheduled(_, env) {              // 1日1回の片づけ
     const ago = n => new Date(Date.now() - n * 864e5).toISOString();
     await env.DB.batch([env.DB.prepare('DELETE FROM kazu WHERE day<?').bind(ago(2).slice(0, 10)),
+      env.DB.prepare('DELETE FROM yomu WHERE day<?').bind(ago(60).slice(0, 10)),
       env.DB.prepare("DELETE FROM irai WHERE label='troll' AND at<?").bind(ago(30)),
       env.DB.prepare("DELETE FROM irai WHERE at<?").bind(ago(365)),
       env.DB.prepare("DELETE FROM anken WHERE label='spam' AND at<?").bind(ago(30)),

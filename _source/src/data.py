@@ -34,6 +34,8 @@ A=[
 ('amanoiwayato','rekishi','神話','iw_print','太陽の神様を外へ出したのは、踊りと大爆笑だった。','2026-12-13'),
 ('black-hole','uchu','宇宙','bh_m87','なぜ写真が撮れた？ 落ちたらどうなる？ をやさしく。','2026-12-13'),
 ]
+# おすすめ順。はじめての人に読んでほしい記事から。新しい記事を書いたら、合う位置に足す（足さなければ、この並びのあとに新しい順で付く）
+OSUSUME=['dyatlov-pass','dark-web','kisaragi-station','freemason','nessie','moon-landing','curse-tablets','black-hole','hanako','atlantis','deep-sea-2026','kraken','dollar-eye','space-news-2026-12','flat-earth-myth','amanoiwayato']
 HERO={'dyatlov-pass':None,'flat-earth-myth':None,'moon-landing':('am_boot','1969年7月、月面に残されたバズ・オルドリンの足跡'),'curse-tablets':None}
 VID=[('エプスタイン事件','裁判の記録と公開文書から、事件とその周りの陰謀論を確かめる',None),
 ('UFOファイル','2026年に公開された記録に、何が書いてあるのか',None),
