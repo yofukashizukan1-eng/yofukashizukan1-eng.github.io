@@ -6,6 +6,8 @@ function madori(w,h){const ft=Math.round(h*.6),sh=Math.round(cl(ft*.2,30,46)),sw
  const wx=12,ww=Math.round(Math.min(w*.52,w-116)),wy=11,wh=Math.round(cl(ft*.5,50,130)),yb=wy+wh+7,ey=ft+(h-ft)*.5,M={w,h,ft,sh,sw,y0,py,px,c0,t1,t2,wx,ww,wy,wh,ex:w*.5,ey};
  // 乗れる台。via=そこへ行くまでに踏む台
  M.pf={hon:{l:30,r:sw-4,y:y0,z:sh},dai:{l:c0-2,r:c0+22,y:y0,z:t1},ue:{l:w-30,r:w-6,y:y0,z:t2,via:'dai'},mado:{l:wx+24,r:wx+ww-14,y:y0-1,z:y0-1-(wy+wh+3),via:'hon'},su:{l:px-30,r:px-12,y:y0,z:y0-py,via:'ue'}};
+ // 机。窓がよく見える所に置く。大事件のとき、ミミがコタをここへ避難させる
+ const dl=c0-sw>200?sw+42:Math.round(cl(sw+15,sw+6,c0-60)),dh=26;M.dk={x:dl,w:50,h:dh};M.pf.tsukue={l:dl+2,r:dl+48,y:y0,z:dh};
  // 品物の場所
  const g=ft-12-yb,iy=yb+Math.max(2,Math.round((g-28)*.42)),x0=sw+8,x1=c0-8,n=x1-x0,I={};I.san={x:x0+Math.round(n*.02),y:iy,w:24,h:28};I.kagami={x:x0+Math.round(n*.5)-8,y:iy+1,w:17,h:27};I.moe={x:x1-Math.round(n*.02)-24,y:iy,w:24,h:28};
  if(n<72){I.kagami={x:x0+n/2-6,y:iy+2,w:13,h:24};I.san={...I.san,w:21,x:x0};I.moe={...I.moe,w:21,x:x1-21}}
@@ -27,6 +29,8 @@ function heya(M){const cv=$('canvas');cv.width=M.w;cv.height=M.h;const x=cv.getC
  const lx=8,ly=y0-sh;r('#b89458',lx-3,ly-1,7,1);r('#b89458',lx,ly-7,1,6);r('#d8a45a',lx-4,ly-14,9,7);r('#f0cd8a',lx-3,ly-14,7,1);r('#b9803f',lx-5,ly-8,11,1);
  // 猫の台。柱では爪とぎができる
  const g='#8f7788',g2='#b59dae',po='#b89670';r(po,c0+9,y0-t1,5,t1);r('#92764f',c0+13,y0-t1,1,t1);r(po,w-17,y0-t2,5,t2);r('#92764f',w-13,y0-t2,1,t2);for(let j=y0-t2+5;j<y0;j+=4)r('#d3b189',w-17,j,4,1);for(let j=y0-t1+5;j<y0;j+=4)r('#d3b189',c0+9,j,4,1);r(g,c0-4,y0-t1,28,5);r(g2,c0-4,y0-t1,28,2);r(g,w-32,y0-t2,32,5);r(g2,w-32,y0-t2,32,2);r(g,c0,y0,w-c0,4);r(g2,c0,y0,w-c0,1);
+ // 机
+ {const d=M.dk,a=d.x,b=y0-d.h;r('#0003',a+2,y0,d.w-2,2);r('#5a4034',a+3,b+3,4,d.h-3);r('#5a4034',a+d.w-7,b+3,4,d.h-3);r('#72523f',a+3,b+3,1,d.h-3);r('#72523f',a+d.w-7,b+3,1,d.h-3);r('#6b4a3a',a+5,b+3,d.w-10,7);r('#7f5a46',a+15,b+4,20,5);r('#d9ac5c',a+24,b+6,2,1);r('#a07355',a,b,d.w,3);r('#bd8d6a',a,b,d.w,1);r('#5a4034',a+7,y0-6,d.w-14,2)}
  // 敷物と座ぶとん
  const ell=(c,a,b)=>{for(let j=-b;j<=b;j++){const q=Math.round(a*Math.sqrt(1-j*j/(b*b||1)));r(c,ex-q,ey+1+j,q*2,1)}},ra=Math.min(w*.4,96),rb=Math.min((h-ft)*.36,26);ell('#74608a',ra,rb);ell('#5e4c73',ra-3,rb-2);ell('#866f9f',ra-8,rb-5);ell('#65527c',ra-10,rb-6);ell('#8a4a52',24,6);ell('#c26a6c',23,5);ell('#d98683',18,3);
  for(const k in M.I)shina(r,k,M.I[k],0);x.clearRect(wx,wy,ww,wh);r('#6e5a63',wx+Math.round(ww/2)-1,wy,2,wh);r('#6e5a63',wx,wy+Math.round(wh*.48),ww,2);return cv}
@@ -43,6 +47,10 @@ function shina(r,k,o,s,t=0){const{x,y,w,h}=o;
  else if(k==='hako'){r('#7a4660',x,y+2,w,h-2);r('#9a5f7d',x,y+2,w,1);r('#e0bb6a',x+w/2-1,y+4,2,2);if(s){r('#5a3046',x,y-5,w,6);r('#c98ba9',x+1,y-4,w-2,4);r('#f3e6d2',x+w/2-1,y-2,2,4)}else r('#8d5270',x,y,w,2);r('#e0bb6a',x+w,y+4,2,1)}
  else if(k==='ningyo'){r('#2a2028',x+3,y,7,6);r('#ead9c4',x+4,y+2,5,4);r('#1a1218',x+4,y+1,5,1);const e=s?'#ff5a48':'#1b1420';r(e,x+5,y+3,1,1);r(e,x+7,y+3,1,1);r('#b4545a',x+6,y+5,1,1);r('#7d3a4c',x+2,y+6,9,6);r('#98506a',x+2,y+6,9,1);r('#e6c989',x+5,y+7,3,1);r('#ead9c4',x+3,y+12,2,2);r('#ead9c4',x+8,y+12,2,2)}
  else if(k==='ita'){r('#6f7684',x,y,w,h);r('#8d95a5',x,y,w,1);r('#565c69',x,y+h-1,w,1);const q=rnd(31);for(let j=2;j<h-1;j+=2)for(let i=1;i<w-1;i++)if(q()<.62)r(s?'#b6ffd0':'#474d59',x+i,y+j,1,1);r('#b98a55',x+w-4,y+1,2,2)}}
+// カーテン。k=しめ具合（0 わきに寄せた形、1 しまった形）、yu=ゆれ、am=部屋の色
+function kaaten(x,M,kl,kr,t,yu,am){const X0=M.wx-7,Y0=M.wy-6,H=M.wh+17,half=M.ww/2+7,base=8,ml=(a,b)=>{const p=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),u=p(a),v=p(b);return`rgb(${u.map((q,i)=>Math.round(q*(.25+.75*v[i]/255))).join()})`},P=['#4d2438','#6a3148','#82405a','#9a5270'].map(c=>ml(c,am)),G=ml('#d8b06a',am),K=ml('#6e5130',am);
+ for(const s of[0,1]){const k=s?kr:kl,W=Math.round(base+(half-base)*k+(k>.98?1:0)),n=6;for(let i=0;i<W;i++){const u=i/W,f=Math.sin(u*n*6.283+(s?1:0)),w1=Math.sin(t*2.300+u*5)*yu*(k*.7+.3),X=s?X0+M.ww+14-1-i:X0+i,h=Math.round(H+f*1.200+w1*2),sx=Math.round(w1*.8);x.fillStyle=P[f>.55?3:f>-.05?2:f>-.6?1:0];x.fillRect(X,Y0+2,1,Math.round(h*.6));x.fillRect(X+sx,Y0+2+Math.round(h*.6),1,h-Math.round(h*.6));x.fillStyle=G;x.fillRect(X+sx,Y0+h-1,1,1)}if(k<.3){x.fillStyle=G;x.fillRect(s?X0+M.ww+14-W:X0,Y0+Math.round(H*.58),W,2)}}
+ x.fillStyle=K;x.fillRect(X0-2,Y0,M.ww+18,2);x.fillStyle=G;x.fillRect(X0-2,Y0,M.ww+18,1);x.fillRect(X0-4,Y0-1,3,4);x.fillRect(X0+M.ww+15,Y0-1,3,4)}
 // 時計の針
 function hari(r,o,t){const R=o.w/2,X=o.x+R-.5,Y=o.y+R-.5,l=(a,n,c)=>{for(let i=0;i<=n;i+=.5)r(c,X+Math.sin(a)*i,Y-Math.cos(a)*i,1,1)};l((t%12)/12*Math.PI*2,R-5,'#3a2c22');l((t%1)*Math.PI*2,R-3.2,'#6b4a34')}
 // ぼんやり見えてくる、のぞきこむ二人の顔

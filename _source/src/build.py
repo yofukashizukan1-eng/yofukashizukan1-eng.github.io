@@ -306,7 +306,7 @@ FONT='<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link 
 CSS=open(R+'/src/style.css').read()+open(R+'/src/mascot.css').read()
 # ミミとコタ（絵 e、動き m、ページ p、ミニゲーム g、開始 z）を1本にまとめる。記事の表示が終わってから読みこむ
 MJ='/* よふかし図書館：ミミとコタ */(()=>{"use strict";\n'+''.join(open(f'{R}/src/mascot_{k}.js').read() for k in 'empgz')+'})();';MV=hashlib.md5(MJ.encode()).hexdigest()[:8]
-RJ='/* よふかし図書館：コタの部屋 */window.__yfroom=K=>{"use strict";const{D,$,R,pickOf,cl,sg,DPR,still,store,buzz,Cat,Owl,Toy,Sprite,Pix,C,RGB,POSE,kota,mimi,al,ACT,btn,toys,petCat,press,say,zz,puff,worlds,kick,onquit,begin,ROOT}=K,TENKI=%s;\n'%json.dumps(IRAI.rsplit('/',1)[0]+'/tenki' if IRAI else '')+open(R+'/src/mascot_i.js').read()+''.join(open(f'{R}/src/room_{k}.js').read() for k in 'sir')+'return room};';RV=hashlib.md5(RJ.encode()).hexdigest()[:8]
+RJ='/* よふかし図書館：コタの部屋 */window.__yfroom=K=>{"use strict";const{D,$,R,pickOf,cl,sg,DPR,still,store,buzz,Cat,Owl,Toy,Sprite,Pix,C,RGB,POSE,kota,mimi,al,ACT,btn,toys,petCat,press,say,zz,puff,worlds,kick,onquit,begin,ROOT}=K,TENKI=%s;\n'%json.dumps(IRAI.rsplit('/',1)[0]+'/tenki' if IRAI else '')+open(R+'/src/mascot_i.js').read()+''.join(open(f'{R}/src/room_{k}.js').read() for k in 'wsmoir')+'return room};';RV=hashlib.md5(RJ.encode()).hexdigest()[:8]
 def quiz():                             # quiz.txt をミニゲームの問題にする。形がおかしいと、ここで止まる
     z={'f':[],'h':[],'k':[]};f=None;seen=set()
     for i,l in enumerate(open(R+'/src/quiz.txt').read().split('\n'),1):

@@ -97,7 +97,7 @@ class Owl extends Sprite{constructor(w){super(w,'mimi');this.st='perch';this.t=0
   else if(this.st==='hover'){k='umdm'[Math.floor(this.t*11)%4];q={grab:this.grab,ly:1,dy:k==='d'?-1:0};if(this.t>this.hd){this.st='perch';this.hc&&this.hc()}}
   else{if(!still.matches||this.w.room){this.nx-=dt;if(this.nx<0){this.nx=R(2,6);const n=pickOf(['','','','pr','st','kubi','uto','ashi','haba','hoo']);this.big=n;this.bt=0;this.act=pickOf([{},{},{lx:1},{lx:-1},{tl:1,hd:1,lx:1},{tl:-1,hd:1,lx:-1},{ly:1}])}}if(!this.hug&&!this.look)q={...q,...this.act};else if(this.look)q={...q,...this.look};
    if(this.big&&!this.hug){const a=this.bt+=dt,B={pr:[2.6,()=>({pr:1,st:a%.8<.4?-1:0})],st:[2.4,()=>a<1.2?{st:1}:{st:1,sd:1}],kubi:[2.4,()=>a<.4?{lx:1}:a<.6?{lx:1,tl:1}:a<1.5?{bk:1}:a<1.8?{lx:-1,tl:-1}:{lx:-1}],uto:[3.4,()=>a%1.7<1.2?{bl:1,hd:Math.min(1,Math.floor(a%1.7/.5))}:{hd:0}],ashi:[1.6,()=>({fo:a%.5<.25?1:-1})],haba:[.9,()=>({})],hoo:[1.5,()=>{if(a>.3&&!this.ho){this.ho=1;this.w.puff&&this.w.puff(this,'ホー')}return{pf:a>.3&&a<1.1?1:0,bl:a>.3&&a<1.1}}]}[this.big];if(a>B[0]){this.big='';this.ho=0}else{q={...q,...B[1]()};if(this.big==='haba')k='mdmu'[Math.floor(a*9)%4]}}
-   if(this.hug){q={bl:this.hug>1||q.bl,hug:1,lx:-1,ly:1};if(this.hug>1&&this.w.zz)this.w.zz(this,dt)}if(this.wv>0){this.wv-=dt;q.wv=Math.floor(this.wv*6)%2}}
+   if(this.hug){q={bl:this.hug>1||q.bl,hug:1,lx:-1,ly:1,...(this.hug<2&&this.look||{})};if(this.hug>1&&this.w.zz)this.w.zz(this,dt)}if(this.wv>0){this.wv-=dt;q.wv=Math.floor(this.wv*6)%2}}
   this.paint(k+JSON.stringify(q),()=>mimi(k,q));this.place(OW/2,31)}
  hover(d,cb,grab){this.st='hover';this.t=0;this.hd=d;this.hc=cb;this.grab=grab}}
 // ---- 赤い点とボール
