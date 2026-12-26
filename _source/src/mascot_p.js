@@ -1,7 +1,7 @@
 // ---- ページの中のミミとコタ
 const ME=D.currentScript,ROOT=ME.dataset.r||'',QV=ME.dataset.q||'';
 function pageWorld(){const box=$('div');box.id='mk';box.setAttribute('aria-hidden','true');D.body.append(box);
- const w={box,s:unit(),zz,play:false,room:false,mode:'dot',toy:null,xy:e=>({x:e.clientX+scrollX,y:e.clientY+scrollY}),b:()=>({l:scrollX,t:scrollY+4,r:scrollX+H.clientWidth,b:scrollY+innerHeight-6}),floor:y=>{const b=w.b();return cl(y,b.t+34*w.s,b.b-4)}};
+ const w={box,s:unit(),zz,puff,play:false,room:false,mode:'dot',toy:null,xy:e=>({x:e.clientX+scrollX,y:e.clientY+scrollY}),b:()=>({l:scrollX,t:scrollY+4,r:scrollX+H.clientWidth,b:scrollY+innerHeight-6}),floor:y=>{const b=w.b();return cl(y,b.t+34*w.s,b.b-4)}};
  const cat=w.cat=new Cat(w),owl=w.owl=new Owl(w);cat.show(false);owl.show(false);cat.go('gone');
  // 文字・ボタン・画像の位置を測り、どれにも重ならない所をさがす
  const main=D.querySelector('main');
@@ -19,7 +19,7 @@ function pageWorld(){const box=$('div');box.id='mk';box.setAttribute('aria-hidde
  let sy=scrollY,st=0,outC=0,outO=0,inC=0,nextC=1.2,ca=null,oa=null,settle=0,D0=0;
  const inV=(sp,m)=>{const b=w.b();return sp.y>b.t+58&&sp.y-m*w.s<b.b&&sp.x>0&&sp.x<b.r};
  const edge=y=>{const b=w.b(),l=cat.x-b.l<b.r-cat.x;return l?-40*w.s:b.r+40*w.s};
- function come(){const p=catSpot();if(!p){nextC=2.5;return}w.last=p;ca=p;const b=w.b(),L=p.x-b.l<b.r-p.x;cat.show(true);cat.z=cat.base=0;inC=0;if(still.matches){cat.x=p.x;cat.y=p.y;cat.vx=cat.vy=0;cat.rest(p.low);return}cat.x=L?-36*w.s:b.r+36*w.s;cat.y=p.y;cat.vx=cat.vy=0;cat.cur=POSE.stand;const far=Math.abs(p.x-cat.x);cat.moveTo(p.x,p.y,far>220?230:95,()=>{cat.dir=p.x<innerWidth/2?1:-1;if(Math.random()<.4)cat.dir*=-1;cat.rest(p.low,p.low?'loaf':'sit');if(w.hintC){w.hintC=0;hint('kota',cat,'長押しで、赤い点が出るよー')}});kick()}
+ function come(){const p=catSpot();if(!p){nextC=2.5;return}w.last=p;ca=p;const b=w.b(),L=p.x-b.l<b.r-p.x;cat.show(true);cat.z=cat.base=0;inC=0;if(still.matches){cat.x=p.x;cat.y=p.y;cat.vx=cat.vy=0;cat.rest(p.low);return}cat.x=L?-36*w.s:b.r+36*w.s;cat.y=p.y;cat.vx=cat.vy=0;cat.cur=POSE.stand;const far=Math.abs(p.x-cat.x);cat.moveTo(p.x,p.y,far>220?230:95,()=>{cat.dir=p.x<innerWidth/2?1:-1;if(Math.random()<.4)cat.dir*=-1;cat.rest(p.low,p.low?'loaf':'sit');if(!p.low&&Math.random()<.4)cat.doAct(pickOf(['str','strB','kaki','groom','fumi']));if(w.hintC){w.hintC=0;hint('kota',cat,'長押しで、赤い点が出るよー')}});kick()}
  function away(cb){ca=null;const x=edge();cat.startle(()=>cat.moveTo(x,cat.y,430,()=>{cat.show(false);cat.go('gone');cb&&cb()}));kick()}
  function hint(k,sp,t){const c=+(store.get('mk-h-'+k)||0);if(c<2){store.set('mk-h-'+k,c+1);say(w,sp,t,4200)}}
  function owlTo(p,cb){oa=p;owl.on||(owl.show(true),owl.x=p.x+(p.x<innerWidth/2?-1:1)*160,owl.y=scrollY-20);if(still.matches){owl.x=p.x;owl.y=p.y;cb&&cb();return}owl.fly(p.x,p.y,()=>{stick(owl,oa);cb&&cb()});kick()}

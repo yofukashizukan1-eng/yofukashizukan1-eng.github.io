@@ -247,7 +247,7 @@ class Site:
         if IRAI:yield 'business','企業・団体の方へ｜よふかし図書館','YouTubeチャンネル「よふかし図鑑」と公式サイト「よふかし図書館」の、スポンサー、広告、共同企画などの相談窓口です。',s.business()
         yield 'about','この図書館について｜よふかし図書館','よふかし図書館の調べ方、訂正の方針、プライバシーについて。',f'''<section class="sec"><div class="in txt"><h1>この図書館について</h1><p>よふかし図書館は、YouTubeチャンネル「<a href="{YT}">よふかし図鑑</a>」の公式サイトで、眠れない夜に読むまとめサイトです。都市伝説、陰謀論、ホラー、アングラ、宇宙と深海の最新情報を、出典つきで短くまとめています。同じ題材を<a href="{YT}">YouTubeの動画</a>でも取り上げます。</p>
 <h2>調べ方</h2><p>話の元になった記録を探します。公文書、論文、当時の新聞、所蔵する博物館の資料を優先し、使ったものは文の終わりに番号で示しています。</p><p>記録に書かれている事実と、私たちの考察は分けて書きます。考察のあとには必ず結論を出し、どれくらい確かだと考えているかを4段階で示します。新しい記録が見つかれば、結論も直します。ニュースのまとめは、公開した日の時点の内容です。</p><p>点線の付いた言葉を押すと、注釈が開きます。</p>
-<h2>案内役</h2><p>「もっとくわしい記録」の中に出てくるのは、解説するふくろうのミミと、質問する黒猫のコタです。二人の会話は本文のまとめなので、読み飛ばしても内容は変わりません。</p><p>ページの中にも、ドット絵のミミとコタがいます。さわると別の場所へ移ります。ミミを長押しするとミニゲーム、コタを長押しすると赤い点の遊びが始まります。左上のメニューからもミニゲームを開けます。気になるときは「あかり」の中の「休ませる」で消せます。</p>
+<h2>案内役</h2><p>「もっとくわしい記録」の中に出てくるのは、解説するふくろうのミミと、質問する黒猫のコタです。二人の会話は本文のまとめなので、読み飛ばしても内容は変わりません。</p><p>ページの中にも、ドット絵のミミとコタがいます。さわると別の場所へ移ります。ミミを長押しするとミニゲーム、コタを長押しすると赤い点の遊びが始まります。左上のメニューからもミニゲームを開けます。気になるときは「あかり」の中の「休ませる」で消せます。</p><p>ミニゲーム「コタと遊ぼう」の窓の外は、東京の時刻と、その日の天気予報に合わせて変わります。天気は、気象庁ホームページの天気予報を1日1回読みこみ、加工して使っています。部屋に飾ってある絵や品物は、どれもこのサイトのために描いた架空のものです。</p>
 <h2>AIの利用</h2><p>記事の下調べと執筆、サイトの管理には、AI（Anthropic社のClaude）を使っています。間違いが起こりうることを前提に、出典を開いて確かめられる形で載せています。</p>
 <h2>画像</h2><p>写真と図版は、パブリックドメインか、クリエイティブ・コモンズなどの条件で自由に使える画像です。一部はWikimedia Commonsから直接表示しています。作者と利用条件は、画像の下に書いています。大きさや色を変えたものがあります。表紙の版画は「フラマリオン版画」（パブリックドメイン、色を加工）です。線画のアイコンは<a href="https://openmoji.org/">OpenMoji</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>、色を変更）です。</p><p>一覧の図版：{'／'.join(credit(a[3]) for a in A if a[3] in META)}</p>
 <h2>読む方へのお願い</h2><p>記事には、実際に亡くなった方や、そのご家族がいる出来事が出てきます。登場する人や関係者への誹謗中傷はおやめください。</p>
@@ -305,7 +305,8 @@ for k in SL:
 FONT='<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">'
 CSS=open(R+'/src/style.css').read()+open(R+'/src/mascot.css').read()
 # ミミとコタ（絵 e、動き m、ページ p、ミニゲーム g、開始 z）を1本にまとめる。記事の表示が終わってから読みこむ
-MJ='/* よふかし図書館：ミミとコタ */(()=>{"use strict";\n'+''.join(open(f'{R}/src/mascot_{k}.js').read() for k in 'empigz')+'})();';MV=hashlib.md5(MJ.encode()).hexdigest()[:8]
+MJ='/* よふかし図書館：ミミとコタ */(()=>{"use strict";\n'+''.join(open(f'{R}/src/mascot_{k}.js').read() for k in 'empgz')+'})();';MV=hashlib.md5(MJ.encode()).hexdigest()[:8]
+RJ='/* よふかし図書館：コタの部屋 */window.__yfroom=K=>{"use strict";const{D,$,R,pickOf,cl,sg,DPR,still,store,buzz,Cat,Owl,Toy,Sprite,Pix,C,RGB,POSE,kota,mimi,al,ACT,btn,toys,petCat,press,say,zz,puff,worlds,kick,onquit,begin,ROOT}=K,TENKI=%s;\n'%json.dumps(IRAI.rsplit('/',1)[0]+'/tenki' if IRAI else '')+open(R+'/src/mascot_i.js').read()+''.join(open(f'{R}/src/room_{k}.js').read() for k in 'sir')+'return room};';RV=hashlib.md5(RJ.encode()).hexdigest()[:8]
 def quiz():                             # quiz.txt をミニゲームの問題にする。形がおかしいと、ここで止まる
     z={'f':[],'h':[],'k':[]};f=None;seen=set()
     for i,l in enumerate(open(R+'/src/quiz.txt').read().split('\n'),1):
@@ -340,7 +341,7 @@ H=f'''<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="vie
 open(R+'/out/artifact/index.html','w').write(H);prune(R+'/out/artifact',H)
 # 普通のサイト
 OG=lambda k:s.I(k) if 'file' in META.get(k,{}) else f'{BASE}img/{k}.jpg'
-s=Site(False);O=R+'/out/pages/';open(O+'style.css','w').write(CSS);open(O+'.nojekyll','w').write('');open(O+'mascot.js','w').write(MJ);open(O+'quiz.json','w').write(QJ);al='';urls=[]
+s=Site(False);O=R+'/out/pages/';open(O+'style.css','w').write(CSS);open(O+'.nojekyll','w').write('');open(O+'mascot.js','w').write(MJ);open(O+'room.js','w').write(RJ);open(O+'quiz.json','w').write(QJ);al='';urls=[]
 for k,t,d,b0 in [(k,t,d,None) for k,t,d,_ in (setattr(s,'r','') or s.pages())]:
     path=PATH(k);s.r='../'*path.count('/')
     b=s.article(next(a for a in A if a[0]==k)) if k in SL else next(b for kk,_,_,b in s.pages() if kk==k);urls.append(path)
@@ -352,7 +353,7 @@ for k,t,d,b0 in [(k,t,d,None) for k,t,d,_ in (setattr(s,'r','') or s.pages())]:
     if BASE:og+=f'<link rel="alternate" type="application/rss+xml" title="よふかし図書館" href="{BASE}feed.xml">'
     if ADS:og+=f'<meta name="google-adsense-account" content="{ADS[0]}">'+(f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADS[0]}" crossorigin="anonymous"></script>' if k in SL and k not in NOAD else '')
     if VERIFY and not k:og+=f'<meta name="google-site-verification" content="{VERIFY}">'
-    h=f'<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{EARLY}<title>{e(t)}</title><meta name="description" content="{e(d)}">{og}<link rel="icon" href="{s.r}img/icon.jpg">{FONT}<link rel="stylesheet" href="{s.r}style.css?v={CV}"></head><body{f' data-k="{k}"' if k in SL else ' data-mk="off"' if k in('request','business') else ''}>{s.top(k,s.ch if k in SL else None)}<main>{b}</main>{s.foot()}<script>{AKJS}{LSJS}</script><script defer src="{s.r}mascot.js?v={MV}" data-r="{s.r}" data-q="{QH}"></script></body></html>'
+    h=f'<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{EARLY}<title>{e(t)}</title><meta name="description" content="{e(d)}">{og}<link rel="icon" href="{s.r}img/icon.jpg">{FONT}<link rel="stylesheet" href="{s.r}style.css?v={CV}"></head><body{f' data-k="{k}"' if k in SL else ' data-mk="off"' if k in('request','business') else ''}>{s.top(k,s.ch if k in SL else None)}<main>{b}</main>{s.foot()}<script>{AKJS}{LSJS}</script><script defer src="{s.r}mascot.js?v={MV}" data-r="{s.r}" data-q="{QH}" data-o="{RV}"></script></body></html>'
     os.makedirs(O+path,exist_ok=True);open(O+path+'index.html','w').write(h);al+=h
 prune(O.rstrip('/'),al)
 if BASE:

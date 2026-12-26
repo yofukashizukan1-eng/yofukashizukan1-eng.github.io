@@ -102,6 +102,33 @@ async function ninki(q, env, H) {        // この30日の合計。10分は控�
   const s = new Response(JSON.stringify(Object.fromEntries(r.results.map(x => [x.slug, x.n]))), { headers: { ...H, 'cache-control': 'public, max-age=600' } });
   await c?.put(key, s.clone()); return s;
 }
+// 東京の天気（ミニゲーム「コタと遊ぼう」の窓の外）。気象庁の天気予報を1日1回だけ読み、時間ごとの天気に直してしまっておく。見に来た人のたびに取りに行かない
+const JI = { 未明: [0, 3], 明け方: [3, 6], 朝のうち: [6, 9], 朝: [6, 9], 昼前: [9, 12], 昼過ぎ: [12, 15], 夕方: [15, 18], 夜のはじめ頃: [18, 21], 夜遅く: [21, 24], 夜: [18, 24], 昼: [9, 18], 日中: [9, 18] };
+export function yohou(text) {            // 予報の文 → 24時間ぶんの天気。h=晴れ u=うす曇り k=くもり a=雨 A=強い雨や雷 m=みぞれ y=雪 f=霧
+  const t = text.replace(/[\s　]+/g, '').replace(/所により.*$/, m => /を伴う|強く|激しく/.test(m) ? m.match(/(雷を伴|強く|激しく)/)[0] : ''), H = Array(24).fill('u');
+  const T = Object.keys(JI).sort((a, b) => b.length - a.length).join('|'), W = '雨か雪|雪か雨|晴れ|くもり|雨|雪|霧', C = { 雨か雪: 'm', 雪か雨: 'm', 晴れ: 'h', くもり: 'k', 雨: 'a', 雪: 'y', 霧: 'f' };
+  let first = true, m; const re = new RegExp(`(${T})?(から|まで)?(時々|一時|後|のち)?(${T})?(から|まで)?(時々|一時)?(${W})`, 'g');
+  while (m = re.exec(t)) {
+    const c = C[m[7]], j = JI[m[1] || m[4]], how = m[6] || m[3], made = (m[2] || m[5]) === 'まで', kara = (m[2] || m[5]) === 'から';
+    if (first) { H.fill(c); first = false; continue; }
+    let a = 0, b = 24; if (j) [a, b] = kara ? [j[0], m[1] && m[4] ? JI[m[4]][1] : 24] : made ? [0, j[1]] : j; else if (how === '後' || how === 'のち') a = 12; else if (how === '一時') { a = 12; b = 15; } else if (!how) continue;
+    for (let i = a; i < b; i++) if (how !== '時々' || Math.floor(i / 2) % 3 === 1) H[i] = c;
+  }
+  if (/朝晩くもり/.test(t)) for (const i of [5, 6, 7, 8, 18, 19, 20, 21, 22, 23]) H[i] = 'k';
+  if (H.includes('h') && H.includes('k') && /時々/.test(t)) for (let i = 0; i < 24; i++) if (H[i] === 'h' && (H[i + 1] === 'k' || H[i - 1] === 'k')) H[i] = 'u';
+  if (/雷|激しく|強く降/.test(t)) for (let i = 0; i < 24; i++) if (H[i] === 'a' && i >= 12) H[i] = 'A';
+  return H.join('');
+}
+export async function asa(env) {         // 朝に1回（cron）。今日と明日のぶんをしまう。失敗したら、前の日にしまった「明日」が使われる
+  const r = await fetch('https://www.jma.go.jp/bosai/forecast/data/forecast/130000.json', { signal: AbortSignal.timeout(15000) }); if (!r.ok) throw Error('yohou ' + r.status);
+  const s = (await r.json())[0].timeSeries[0], w = s.areas.find(a => a.area.code === '130010').weathers;
+  for (let i = 0; i < Math.min(2, w.length); i++) await env.DB.prepare('INSERT INTO tenki(day,w,h) VALUES(?1,?2,?3) ON CONFLICT(day) DO UPDATE SET w=?2,h=?3').bind(s.timeDefines[i].slice(0, 10), w[i].replace(/[\s　]+/g, ' ').slice(0, 200), yohou(w[i])).run();
+}
+async function tenki(q, env, H) {        // しまってある今日の予報を返すだけ
+  const c = globalThis.caches?.default, key = new URL('/tenki?' + day(), q.url).href, hit = await c?.match(key); if (hit) return hit;
+  const o = await env.DB.prepare('SELECT day,w,h FROM tenki WHERE day=?').bind(day()).first(), s = new Response(JSON.stringify(o || { day: day() }), { headers: { ...H, 'cache-control': 'public, max-age=1800' } });
+  await c?.put(key, s.clone()); return s;
+}
 export default {
   async fetch(q, env) {
     const H = { 'access-control-allow-origin': env.ORIGIN, 'access-control-allow-headers': 'content-type', 'access-control-allow-methods': 'POST', 'vary': 'origin', 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' };
@@ -110,6 +137,7 @@ export default {
     const path = new URL(q.url).pathname, biz = path === '/anken', K = biz ? KINDB : KIND, L = biz ? LIMB : LIM;
     try {
       if (path === '/ninki' && q.method === 'GET') return await ninki(q, env, H);
+      if (path === '/tenki' && q.method === 'GET') return await tenki(q, env, H);
       if (path === '/yomu' && q.method === 'POST') return await yomu(q, env, R);
     } catch (e) { console.log(e.message); return R({ r: 'down' }, 503); }
     if (q.method !== 'POST' || !(biz || path === '/irai')) return R({ r: 'none' }, 404);
@@ -145,10 +173,12 @@ export default {
       return R({ r: 'ok' });
     } catch (e) { console.log(e.message); return R({ r: 'down' }, 503); }
   },
-  async scheduled(_, env) {              // 1日1回の片づけ
+  async scheduled(_, env) {              // 1日1回、朝5時23分（日本時間）。天気予報の読みこみと片づけ
+    try { await asa(env); } catch (e) { console.log(e.message); }
     const ago = n => new Date(Date.now() - n * 864e5).toISOString();
     await env.DB.batch([env.DB.prepare('DELETE FROM kazu WHERE day<?').bind(ago(2).slice(0, 10)),
       env.DB.prepare('DELETE FROM yomu WHERE day<?').bind(ago(60).slice(0, 10)),
+      env.DB.prepare('DELETE FROM tenki WHERE day<?').bind(ago(5).slice(0, 10)),
       env.DB.prepare("DELETE FROM irai WHERE label='troll' AND at<?").bind(ago(30)),
       env.DB.prepare("DELETE FROM irai WHERE at<?").bind(ago(365)),
       env.DB.prepare("DELETE FROM anken WHERE label='spam' AND at<?").bind(ago(30)),
