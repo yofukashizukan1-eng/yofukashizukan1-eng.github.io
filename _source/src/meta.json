@@ -3021,5 +3021,625 @@
   "w": 960,
   "h": 600,
   "b": 0.5
+ },
+ "fm_sym": {
+  "title": "File:Masonic Lodge 282 - Masonic Square and Compass, Lake Placid, Florida.jpg",
+  "file": "Masonic Lodge 282 - Masonic Square and Compass, Lake Placid, Florida.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Beyond My Ken",
+  "page": "https://commons.wikimedia.org/wiki/File:Masonic_Lodge_282_-_Masonic_Square_and_Compass%2C_Lake_Placid%2C_Florida.jpg",
+  "w": 960,
+  "h": 977,
+  "b": 0.54
+ },
+ "fm_hall": {
+  "title": "File:Freemason's Hall Exterior 2025-09-18.jpg",
+  "file": "Freemason's Hall Exterior 2025-09-18.jpg",
+  "license": "CC BY 4.0",
+  "artist": "www.mgaylard.co.uk",
+  "page": "https://commons.wikimedia.org/wiki/File:Freemason%27s_Hall_Exterior_2025-09-18.jpg",
+  "w": 960,
+  "h": 1440,
+  "b": 0.66
+ },
+ "fm_apron": {
+  "title": "File:WMK - Freimaurerschurz.jpg",
+  "file": "WMK - Freimaurerschurz.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Wolfgang Sauber",
+  "page": "https://commons.wikimedia.org/wiki/File:WMK_-_Freimaurerschurz.jpg",
+  "w": 960,
+  "h": 698,
+  "b": 0.62
+ },
+ "fm_init": {
+  "title": "File:Freimaurer Initiation.jpg",
+  "file": "Freimaurer Initiation.jpg",
+  "license": "Public domain",
+  "artist": "作者不明",
+  "page": "https://commons.wikimedia.org/wiki/File:Freimaurer_Initiation.jpg",
+  "w": 945,
+  "h": 594,
+  "b": 0.51
+ },
+ "fm_const": {
+  "title": "File:Anderson'sConstitutions.jpg",
+  "file": "Anderson'sConstitutions.jpg",
+  "license": "Public domain",
+  "artist": "Christophe Dioux（撮影）",
+  "page": "https://commons.wikimedia.org/wiki/File:Anderson%27sConstitutions.jpg",
+  "w": 960,
+  "h": 611,
+  "b": 0.51
+ },
+ "fm_poster": {
+  "title": "File:Les Mystères de la franc-maçonnerie dévoilés par Léo Taxil.jpg",
+  "file": "Les Mystères de la franc-maçonnerie dévoilés par Léo Taxil.jpg",
+  "license": "Public domain",
+  "artist": "Imp. Edw. Ancourt & Cie（印刷）",
+  "page": "https://commons.wikimedia.org/wiki/File:Les_Myst%C3%A8res_de_la_franc-ma%C3%A7onnerie_d%C3%A9voil%C3%A9s_par_L%C3%A9o_Taxil.jpg",
+  "w": 960,
+  "h": 1331,
+  "b": 0.9
+ },
+ "fm_morgan": {
+  "title": "File:William Morgan (anti-Mason).jpg",
+  "file": "William Morgan (anti-Mason).jpg",
+  "license": "Public domain",
+  "artist": "A. Cooley",
+  "page": "https://commons.wikimedia.org/wiki/File:William_Morgan_%28anti-Mason%29.jpg",
+  "w": 502,
+  "h": 646,
+  "b": 0.65
+ },
+ "fm_pillar": {
+  "title": "File:WIlliam Morgan Pillar Apr 11.JPG",
+  "file": "WIlliam Morgan Pillar Apr 11.JPG",
+  "license": "Public domain",
+  "artist": "Pubdog",
+  "page": "https://commons.wikimedia.org/wiki/File:WIlliam_Morgan_Pillar_Apr_11.JPG",
+  "w": 960,
+  "h": 1839,
+  "b": 0.64
+ },
+ "iw_kuni": {
+  "title": "File:Origin of Iwato Kagura Dance Amaterasu by Toyokuni III (Kunisada) 1856.png",
+  "file": "Origin of Iwato Kagura Dance Amaterasu by Toyokuni III (Kunisada) 1856.png",
+  "license": "Public domain",
+  "artist": "三代歌川豊国（国貞）",
+  "page": "https://commons.wikimedia.org/wiki/File:Origin_of_Iwato_Kagura_Dance_Amaterasu_by_Toyokuni_III_%28Kunisada%29_1856.png",
+  "w": 960,
+  "h": 458,
+  "b": 0.84
+ },
+ "iw_shrine": {
+  "title": "File:Amanoiwato-west-shrine (28795304727).jpg",
+  "file": "Amanoiwato-west-shrine (28795304727).jpg",
+  "license": "CC BY-SA 2.0",
+  "artist": "Big Ben in Japan",
+  "page": "https://commons.wikimedia.org/wiki/File:Amanoiwato-west-shrine_%2828795304727%29.jpg",
+  "w": 960,
+  "h": 633,
+  "b": 0.9
+ },
+ "iw_taji": {
+  "title": "File:Tajikarao.jpg",
+  "file": "Tajikarao.jpg",
+  "license": "Public domain",
+  "artist": "As6673",
+  "page": "https://commons.wikimedia.org/wiki/File:Tajikarao.jpg",
+  "w": 960,
+  "h": 720,
+  "b": 0.9
+ },
+ "at_ship": {
+  "title": "File:Ship procession fresco, part 4, Akrotiri, Greece.jpg",
+  "file": "Ship procession fresco, part 4, Akrotiri, Greece.jpg",
+  "license": "Public domain",
+  "artist": "作者不明",
+  "page": "https://commons.wikimedia.org/wiki/File:Ship_procession_fresco%2C_part_4%2C_Akrotiri%2C_Greece.jpg",
+  "w": 960,
+  "h": 544,
+  "b": 0.53
+ },
+ "at_tim": {
+  "title": "File:Timaeus trans calcidius med manuscript.jpg",
+  "file": "Timaeus trans calcidius med manuscript.jpg",
+  "license": "Public domain",
+  "artist": "カルキディウス（訳）",
+  "page": "https://commons.wikimedia.org/wiki/File:Timaeus_trans_calcidius_med_manuscript.jpg",
+  "w": 960,
+  "h": 651,
+  "b": 0.5
+ },
+ "bh_pol": {
+  "title": "File:A view of the M87 supermassive black hole in polarised light (eso2105a).jpg",
+  "file": "A view of the M87 supermassive black hole in polarised light (eso2105a).jpg",
+  "license": "CC BY 4.0",
+  "artist": "EHT Collaboration",
+  "page": "https://commons.wikimedia.org/wiki/File:A_view_of_the_M87_supermassive_black_hole_in_polarised_light_%28eso2105a%29.jpg",
+  "w": 960,
+  "h": 969,
+  "b": 0.9
+ },
+ "bh_spt": {
+  "title": "File:South pole telescope nov2009.jpg",
+  "file": "South pole telescope nov2009.jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "Amble",
+  "page": "https://commons.wikimedia.org/wiki/File:South_pole_telescope_nov2009.jpg",
+  "w": 960,
+  "h": 1280,
+  "b": 0.73
+ },
+ "bh_jet": {
+  "title": "File:M87 jet.jpg",
+  "file": "M87 jet.jpg",
+  "license": "Public domain",
+  "artist": "NASA and The Hubble Heritage Team (STScI/AURA)",
+  "page": "https://commons.wikimedia.org/wiki/File:M87_jet.jpg",
+  "w": 960,
+  "h": 1002,
+  "b": 0.9
+ },
+ "bh_schw": {
+  "title": "File:Karl schwarzschild.portrait.jpg",
+  "file": "Karl schwarzschild.portrait.jpg",
+  "license": "Public domain",
+  "artist": "作者不明",
+  "page": "https://commons.wikimedia.org/wiki/File:Karl_schwarzschild.portrait.jpg",
+  "w": 432,
+  "h": 600,
+  "b": 0.9
+ },
+ "bh_cyg": {
+  "title": "File:Black Hole Cygnus X-1 (Illustration) (4187-Image).png",
+  "file": "Black Hole Cygnus X-1 (Illustration) (4187-Image).png",
+  "license": "Public domain",
+  "artist": "NASA, CXC, Melissa Weiss (CXC)",
+  "page": "https://commons.wikimedia.org/wiki/File:Black_Hole_Cygnus_X-1_%28Illustration%29_%284187-Image%29.png",
+  "w": 960,
+  "h": 679,
+  "b": 0.9
+ },
+ "cu_case": {
+  "title": "File:The Curse Tablets - Roman Baths (Bath).jpg",
+  "file": "The Curse Tablets - Roman Baths (Bath).jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Joyofmuseums",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Curse_Tablets_-_Roman_Baths_%28Bath%29.jpg",
+  "w": 960,
+  "h": 261,
+  "b": 0.65
+ },
+ "cu_spring": {
+  "title": "File:Roman Baths, Bath - Sacred Spring.jpg",
+  "file": "Roman Baths, Bath - Sacred Spring.jpg",
+  "license": "CC BY-SA 2.0",
+  "artist": "Andrew Dunn",
+  "page": "https://commons.wikimedia.org/wiki/File:Roman_Baths%2C_Bath_-_Sacred_Spring.jpg",
+  "w": 960,
+  "h": 785,
+  "b": 0.64
+ },
+ "cu_ring": {
+  "title": "File:Ring of Silvianus 01.jpg",
+  "file": "Ring of Silvianus 01.jpg",
+  "license": "CC BY 2.0",
+  "artist": "Simon Q",
+  "page": "https://commons.wikimedia.org/wiki/File:Ring_of_Silvianus_01.jpg",
+  "w": 960,
+  "h": 712,
+  "b": 0.9
+ },
+ "dw_alpha": {
+  "title": "File:AlphaBay shutdown notice.png",
+  "file": "AlphaBay shutdown notice.png",
+  "license": "Public domain",
+  "artist": "US Department of Justice",
+  "page": "https://commons.wikimedia.org/wiki/File:AlphaBay_shutdown_notice.png",
+  "w": 960,
+  "h": 541,
+  "b": 0.9
+ },
+ "dw_serv": {
+  "title": "File:BalticServers data center.jpg",
+  "file": "BalticServers data center.jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "BalticServers.com",
+  "page": "https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg",
+  "w": 960,
+  "h": 638,
+  "b": 0.9
+ },
+ "dw_mine": {
+  "title": "File:Bitcoin mining farm.jpg",
+  "file": "Bitcoin mining farm.jpg",
+  "license": "CC BY 2.0",
+  "artist": "Marko Ahtisaari",
+  "page": "https://commons.wikimedia.org/wiki/File:Bitcoin_mining_farm.jpg",
+  "w": 960,
+  "h": 540,
+  "b": 0.9
+ },
+ "dw_ulb": {
+  "title": "File:November 2020 Ross William Ulbricht's Laptop (50586804768).jpg",
+  "file": "November 2020 Ross William Ulbricht's Laptop (50586804768).jpg",
+  "license": "Public domain",
+  "artist": "Federal Bureau of Investigation (FBI)",
+  "page": "https://commons.wikimedia.org/wiki/File:November_2020_Ross_William_Ulbricht%27s_Laptop_%2850586804768%29.jpg",
+  "w": 960,
+  "h": 642,
+  "b": 0.9
+ },
+ "dl_seal": {
+  "title": "File:Dollarnote siegel hq.jpg",
+  "file": "Dollarnote siegel hq.jpg",
+  "license": "Public domain",
+  "artist": "Verwüstung",
+  "page": "https://commons.wikimedia.org/wiki/File:Dollarnote_siegel_hq.jpg",
+  "w": 720,
+  "h": 726,
+  "b": 0.62
+ },
+ "dl_tren": {
+  "title": "File:The reverse of the great seal of the United States - JT sculp. LCCN2004676788.jpg",
+  "file": "The reverse of the great seal of the United States - JT sculp. LCCN2004676788.jpg",
+  "license": "Public domain",
+  "artist": "James Trenchard",
+  "page": "https://commons.wikimedia.org/wiki/File:The_reverse_of_the_great_seal_of_the_United_States_-_JT_sculp._LCCN2004676788.jpg",
+  "w": 867,
+  "h": 1536,
+  "b": 0.51
+ },
+ "er_ferg": {
+  "title": "File:Orlando-Ferguson-flat-earth-map edit.jpg",
+  "file": "Orlando-Ferguson-flat-earth-map edit.jpg",
+  "license": "Public domain",
+  "artist": "Orlando Ferguson",
+  "page": "https://commons.wikimedia.org/wiki/File:Orlando-Ferguson-flat-earth-map_edit.jpg",
+  "w": 960,
+  "h": 661,
+  "b": 0.51
+ },
+ "er_marble": {
+  "title": "File:The Earth seen from Apollo 17.jpg",
+  "file": "The Earth seen from Apollo 17.jpg",
+  "license": "Public domain",
+  "artist": "NASA（アポロ17号の乗員）",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg",
+  "w": 960,
+  "h": 961,
+  "b": 0.9
+ },
+ "er_to": {
+  "title": "File:Diagrammatic T-O world map - 12th century.jpg",
+  "file": "Diagrammatic T-O world map - 12th century.jpg",
+  "license": "Public domain",
+  "artist": "セビリャのイシドルス（著）",
+  "page": "https://commons.wikimedia.org/wiki/File:Diagrammatic_T-O_world_map_-_12th_century.jpg",
+  "w": 608,
+  "h": 767,
+  "b": 0.55
+ },
+ "hn_girl": {
+  "title": "File:女子和式便所 2016 レバーは手でしっかりと押してください (28498825365).jpg",
+  "file": "女子和式便所 2016 レバーは手でしっかりと押してください (28498825365).jpg",
+  "license": "CC BY 2.0",
+  "artist": "jencu",
+  "page": "https://commons.wikimedia.org/wiki/File:%E5%A5%B3%E5%AD%90%E5%92%8C%E5%BC%8F%E4%BE%BF%E6%89%80_2016_%E3%83%AC%E3%83%90%E3%83%BC%E3%81%AF%E6%89%8B%E3%81%A7%E3%81%97%E3%81%A3%E3%81%8B%E3%82%8A%E3%81%A8%E6%8A%BC%E3%81%97%E3%81%A6%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84_%2828498825365%29.jpg",
+  "w": 960,
+  "h": 720,
+  "b": 0.58
+ },
+ "hn_kan": {
+  "title": "File:SekienKambari-nyudo.jpg",
+  "file": "SekienKambari-nyudo.jpg",
+  "license": "Public domain",
+  "artist": "鳥山石燕",
+  "page": "https://commons.wikimedia.org/wiki/File:SekienKambari-nyudo.jpg",
+  "w": 400,
+  "h": 528,
+  "b": 0.5
+ },
+ "hn_awano": {
+  "title": "File:旧粟野中学校廊下.jpg",
+  "file": "旧粟野中学校廊下.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Shikanuma",
+  "page": "https://commons.wikimedia.org/wiki/File:%E6%97%A7%E7%B2%9F%E9%87%8E%E4%B8%AD%E5%AD%A6%E6%A0%A1%E5%BB%8A%E4%B8%8B.jpg",
+  "w": 960,
+  "h": 1449,
+  "b": 0.9
+ },
+ "hn_pit": {
+  "title": "File:汲み取り式便所 (23656425).jpg",
+  "file": "汲み取り式便所 (23656425).jpg",
+  "license": "CC BY 2.0",
+  "artist": "Timothy Takemoto",
+  "page": "https://commons.wikimedia.org/wiki/File:%E6%B1%B2%E3%81%BF%E5%8F%96%E3%82%8A%E5%BC%8F%E4%BE%BF%E6%89%80_%2823656425%29.jpg",
+  "w": 960,
+  "h": 1044,
+  "b": 0.9
+ },
+ "ks_plat": {
+  "title": "File:Saginomiya-Station Platform.JPG",
+  "file": "Saginomiya-Station Platform.JPG",
+  "license": "CC BY-SA 4.0",
+  "artist": "Jubi mochi",
+  "page": "https://commons.wikimedia.org/wiki/File:Saginomiya-Station_Platform.JPG",
+  "w": 960,
+  "h": 720,
+  "b": 0.89
+ },
+ "ks_taka": {
+  "title": "File:First tunnel of the abandoned railway hike at Takarazuka, Japan.jpg",
+  "file": "First tunnel of the abandoned railway hike at Takarazuka, Japan.jpg",
+  "license": "Public domain",
+  "artist": "Ash rex（Wikivoyage）",
+  "page": "https://commons.wikimedia.org/wiki/File:First_tunnel_of_the_abandoned_railway_hike_at_Takarazuka%2C_Japan.jpg",
+  "w": 960,
+  "h": 1280,
+  "b": 0.85
+ },
+ "ks_gaku": {
+  "title": "File:岳南電車8000形.jpg",
+  "file": "岳南電車8000形.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "ボン太郎",
+  "page": "https://commons.wikimedia.org/wiki/File:%E5%B2%B3%E5%8D%97%E9%9B%BB%E8%BB%8A8000%E5%BD%A2.jpg",
+  "w": 960,
+  "h": 640,
+  "b": 0.67
+ },
+ "kr_lib": {
+  "title": "File:Naturalistslibra25-p326a-kraken.jpg",
+  "file": "Naturalistslibra25-p326a-kraken.jpg",
+  "license": "Public domain",
+  "artist": "W. H. Lizars",
+  "page": "https://commons.wikimedia.org/wiki/File:Naturalistslibra25-p326a-kraken.jpg",
+  "w": 912,
+  "h": 517,
+  "b": 0.64
+ },
+ "kr_carta": {
+  "title": "File:Carta Marina detail.jpeg",
+  "file": "Carta Marina detail.jpeg",
+  "license": "Public domain",
+  "artist": "オラウス・マグヌス",
+  "page": "https://commons.wikimedia.org/wiki/File:Carta_Marina_detail.jpeg",
+  "w": 932,
+  "h": 682,
+  "b": 0.8
+ },
+ "kr_pont": {
+  "title": "File:Erik Pontoppidan den Yngre.jpg",
+  "file": "Erik Pontoppidan den Yngre.jpg",
+  "license": "Public domain",
+  "artist": "作者不明",
+  "page": "https://commons.wikimedia.org/wiki/File:Erik_Pontoppidan_den_Yngre.jpg",
+  "w": 836,
+  "h": 1022,
+  "b": 0.9
+ },
+ "kr_scar": {
+  "title": "File:A piece of sperm whale skin with Giant Squid sucker scars.JPG",
+  "file": "A piece of sperm whale skin with Giant Squid sucker scars.JPG",
+  "license": "Public domain",
+  "artist": "NASA",
+  "page": "https://commons.wikimedia.org/wiki/File:A_piece_of_sperm_whale_skin_with_Giant_Squid_sucker_scars.JPG",
+  "w": 960,
+  "h": 1049,
+  "b": 0.51
+ },
+ "kr_ran": {
+  "title": "File:Giant squid Ranheim.jpg",
+  "file": "Giant squid Ranheim.jpg",
+  "license": "CC BY 2.0",
+  "artist": "NTNU Vitenskapsmuseet",
+  "page": "https://commons.wikimedia.org/wiki/File:Giant_squid_Ranheim.jpg",
+  "w": 960,
+  "h": 1440,
+  "b": 0.73
+ },
+ "am_buzz": {
+  "title": "File:Aldrin Apollo 11.jpg",
+  "file": "Aldrin Apollo 11.jpg",
+  "license": "Public domain",
+  "artist": "Neil A. Armstrong／NASA",
+  "page": "https://commons.wikimedia.org/wiki/File:Aldrin_Apollo_11.jpg",
+  "w": 960,
+  "h": 960,
+  "b": 0.9
+ },
+ "am_surv": {
+  "title": "File:Surveyor 3-Apollo 12.jpg",
+  "file": "Surveyor 3-Apollo 12.jpg",
+  "license": "Public domain",
+  "artist": "NASA, Alan L. Bean",
+  "page": "https://commons.wikimedia.org/wiki/File:Surveyor_3-Apollo_12.jpg",
+  "w": 960,
+  "h": 841,
+  "b": 0.83
+ },
+ "am_launch": {
+  "title": "File:Apollo 11 launch.jpg",
+  "file": "Apollo 11 launch.jpg",
+  "license": "Public domain",
+  "artist": "NASA",
+  "page": "https://commons.wikimedia.org/wiki/File:Apollo_11_launch.jpg",
+  "w": 960,
+  "h": 1200,
+  "b": 0.58
+ },
+ "am_jodrell": {
+  "title": "File:Lovell Telescope.jpg",
+  "file": "Lovell Telescope.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Mike Peel; Jodrell Bank Centre for Astrophysics, University of Manchester",
+  "page": "https://commons.wikimedia.org/wiki/File:Lovell_Telescope.jpg",
+  "w": 960,
+  "h": 634,
+  "b": 0.71
+ },
+ "am_lro17b": {
+  "title": "File:Apollo 17 landing site, labeled.jpg",
+  "file": "Apollo 17 landing site, labeled.jpg",
+  "license": "Public domain",
+  "artist": "NASA（Lunar Reconnaissance Orbiter）",
+  "page": "https://commons.wikimedia.org/wiki/File:Apollo_17_landing_site%2C_labeled.jpg",
+  "w": 960,
+  "h": 720,
+  "b": 0.84
+ },
+ "ns_aer": {
+  "title": "File:Aerial view of Loch Ness.jpg",
+  "file": "Aerial view of Loch Ness.jpg",
+  "license": "CC BY 4.0",
+  "artist": "Bmazerolles",
+  "page": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Loch_Ness.jpg",
+  "w": 960,
+  "h": 1280,
+  "b": 0.76
+ },
+ "ns_mon4": {
+  "title": "File:Loch Ness Monster 04.jpg",
+  "file": "Loch Ness Monster 04.jpg",
+  "license": "Public domain",
+  "artist": "Immanuel Giel",
+  "page": "https://commons.wikimedia.org/wiki/File:Loch_Ness_Monster_04.jpg",
+  "w": 960,
+  "h": 720,
+  "b": 0.9
+ },
+ "ns_wake": {
+  "title": "File:The wake of Jacobite Maverick, Loch Ness - geograph.org.uk - 5973619.jpg",
+  "file": "The wake of Jacobite Maverick, Loch Ness - geograph.org.uk - 5973619.jpg",
+  "license": "CC BY-SA 2.0",
+  "artist": "Julian Paren",
+  "page": "https://commons.wikimedia.org/wiki/File:The_wake_of_Jacobite_Maverick%2C_Loch_Ness_-_geograph.org.uk_-_5973619.jpg",
+  "w": 960,
+  "h": 721,
+  "b": 0.79
+ },
+ "sp_merc": {
+  "title": "File:Mercury in color - Prockter07 centered.jpg",
+  "file": "Mercury in color - Prockter07 centered.jpg",
+  "license": "Public domain",
+  "artist": "NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington",
+  "page": "https://commons.wikimedia.org/wiki/File:Mercury_in_color_-_Prockter07_centered.jpg",
+  "w": 960,
+  "h": 952,
+  "b": 0.9
+ },
+ "sp_cap": {
+  "title": "File:OSIRIS-REx Sample Return (NHQ202309240002).jpg",
+  "file": "OSIRIS-REx Sample Return (NHQ202309240002).jpg",
+  "license": "Public domain",
+  "artist": "NASA/Keegan Barber",
+  "page": "https://commons.wikimedia.org/wiki/File:OSIRIS-REx_Sample_Return_%28NHQ202309240002%29.jpg",
+  "w": 960,
+  "h": 639,
+  "b": 0.69
+ },
+ "sp_vial": {
+  "title": "File:Vial with Sample of Asteroid Bennu (Bennu Sample2).jpg",
+  "file": "Vial with Sample of Asteroid Bennu (Bennu Sample2).jpg",
+  "license": "Public domain",
+  "artist": "NASA Goddard Space Flight Center",
+  "page": "https://commons.wikimedia.org/wiki/File:Vial_with_Sample_of_Asteroid_Bennu_%28Bennu_Sample2%29.jpg",
+  "w": 960,
+  "h": 940,
+  "b": 0.59
+ },
+ "sp_webb": {
+  "title": "File:James Webb Primary Mirror.jpg",
+  "file": "James Webb Primary Mirror.jpg",
+  "license": "Public domain",
+  "artist": "NASA/MSFC/David Higginbotham",
+  "page": "https://commons.wikimedia.org/wiki/File:James_Webb_Primary_Mirror.jpg",
+  "w": 960,
+  "h": 639,
+  "b": 0.9
+ },
+ "sp_nancy": {
+  "title": "File:Dr Nancy Grace Roman with Hubble Space Telescope Model (2020-35-4666).jpg",
+  "file": "Dr Nancy Grace Roman with Hubble Space Telescope Model (2020-35-4666).jpg",
+  "license": "Public domain",
+  "artist": "NASA",
+  "page": "https://commons.wikimedia.org/wiki/File:Dr_Nancy_Grace_Roman_with_Hubble_Space_Telescope_Model_%282020-35-4666%29.jpg",
+  "w": 960,
+  "h": 540,
+  "b": 0.9
+ },
+ "ds_angl": {
+  "title": "File:Humpback anglerfish.png",
+  "file": "Humpback anglerfish.png",
+  "license": "Public domain",
+  "artist": "August Brauer『Die Tiefsee-Fische』（1906年）",
+  "page": "https://commons.wikimedia.org/wiki/File:Humpback_anglerfish.png",
+  "w": 505,
+  "h": 473,
+  "b": 0.57
+ },
+ "ds_iso": {
+  "title": "File:Bathynomus giganteus hi-res.jpg",
+  "file": "Bathynomus giganteus hi-res.jpg",
+  "license": "Public domain",
+  "artist": "NOAA",
+  "page": "https://commons.wikimedia.org/wiki/File:Bathynomus_giganteus_hi-res.jpg",
+  "w": 960,
+  "h": 540,
+  "b": 0.75
+ },
+ "ds_shin2": {
+  "title": "File:JAMSTEC's Shinkai 6500.jpg",
+  "file": "JAMSTEC's Shinkai 6500.jpg",
+  "license": "Public domain",
+  "artist": "NOAA（OAR/NURP）、JAMSTEC",
+  "page": "https://commons.wikimedia.org/wiki/File:JAMSTEC%27s_Shinkai_6500.jpg",
+  "w": 960,
+  "h": 618,
+  "b": 0.89
+ },
+ "ds_reef2": {
+  "title": "File:Récif corallien du canyon de la Petite Sole (Ifremer 00577-68908 - 27854).jpg",
+  "file": "Récif corallien du canyon de la Petite Sole (Ifremer 00577-68908 - 27854).jpg",
+  "license": "CC BY 4.0",
+  "artist": "Ifremer",
+  "page": "https://commons.wikimedia.org/wiki/File:R%C3%A9cif_corallien_du_canyon_de_la_Petite_Sole_%28Ifremer_00577-68908_-_27854%29.jpg",
+  "w": 960,
+  "h": 720,
+  "b": 0.9
+ },
+ "ds_mina": {
+  "title": "File:Minamitorishima airfield aerial potograph.jpg",
+  "file": "Minamitorishima airfield aerial potograph.jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "国土交通省",
+  "page": "https://commons.wikimedia.org/wiki/File:Minamitorishima_airfield_aerial_potograph.jpg",
+  "w": 541,
+  "h": 406,
+  "b": 0.9
+ },
+ "dt_3db": {
+  "title": "File:3d model of dyatlov pass 1.png",
+  "file": "3d model of dyatlov pass 1.png",
+  "license": "CC BY-SA 4.0",
+  "artist": "Merikanto",
+  "page": "https://commons.wikimedia.org/wiki/File:3d_model_of_dyatlov_pass_1.png",
+  "w": 960,
+  "h": 540,
+  "b": 0.9
+ },
+ "dt_upib": {
+  "title": "File:Главный корпус УрФУ.jpg",
+  "file": "Главный корпус УрФУ.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "AnnushkaW",
+  "page": "https://commons.wikimedia.org/wiki/File:%D0%93%D0%BB%D0%B0%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BA%D0%BE%D1%80%D0%BF%D1%83%D1%81_%D0%A3%D1%80%D0%A4%D0%A3.jpg",
+  "w": 960,
+  "h": 1280,
+  "b": 0.9
  }
 }

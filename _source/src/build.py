@@ -37,6 +37,9 @@ def B(k):
     m=META.get(k,{})
     return f' style="--b:{m.get("b",LUM.get(k,.7))}"'+(f' width="{m["w"]}" height="{m["h"]}"' if 'file' in m else '')
 def PATH(k):return 'articles/'+k+'/' if k in SL else 'category/'+k+'/' if k in CN else k+'/' if k else ''
+def lead(a):                            # 一覧の図版は、記事の先頭の画像と同じにする
+    m=re.search(r'^!\[([^|]+)\|',open(f'{R}/matome/{a[0]}.txt').read().split('\n## ')[0],re.M);return a[:3]+(m[1],)+a[4:] if m else a
+A=[lead(a) for a in A]
 class Site:
     def __init__(s,spa):s.spa=spa
     def L(s,k=''):                      # ページへのリンク
@@ -111,7 +114,7 @@ class Site:
         def il(x):
             x=re.sub(r'\*\*(.+?)\*\*',r'<b>\1</b>',e(x,False));x=re.sub(r'\[\[(.+?)\]\]',tm,x)
             return re.sub(r'\[(\d+)\]',lambda m:f'<sup><a href="#{P}s{m[1]}" data-j aria-label="資料{m[1]}">[{m[1]}]</a></sup>',x)
-        pts=[x[1:] for x in L if x.startswith('・')];b=[];src=[];s.ch=[];i=1;insrc=False;seen=set()
+        pts=[x[1:] for x in L if x.startswith('・')];b=[];src=[];s.ch=[];i=1;insrc=False;seen=set();ld=[]
         while i<len(L):
             x=L[i].rstrip();i+=1
             if not x or x.startswith('・') or i==2:continue
@@ -131,8 +134,8 @@ class Site:
                 b.append(f'<div class="kt" id="{k}"><b>よふかし図鑑の結論</b><p class="kv">{e(v)}</p><p class="ks">確からしさ：{c}<i aria-hidden="true">{"●"*n}{"○"*(4-n)}</i></p><p>{il(w)}</p></div>');continue
             if x.startswith('## '):
                 n=x[3:];k=f'{P}m{len(s.ch)+1}';s.ch.append((k,n));b.append(f'<h2 id="{k}">{e(n)}</h2>');continue
-            if x.startswith('!['):
-                k,c=x[2:-1].split('|');seen.add(k);b.append(s.fig(k,c));continue
+            if x.startswith('!['):          # 最初の「## 」より前の画像は、題名のすぐ下に大きく出す（その題材を代表する1枚。必ず付ける）
+                k,c=x[2:-1].split('|');n=not any(q.startswith('<h2') for q in b);seen.add(k);(ld if n else b).append(s.fig(k,c,not n));continue
             if x.startswith('> '):
                 m=re.match(r'> (.+?)（([^（）]+)）((?:\[\d+\])*)$',x) or sys.exit(f'{slug}: 引用の行が読めない {x}')
                 b.append(f'<blockquote class="q">{e(m[1])}<small>{e(m[2])}{il(m[3])}</small></blockquote>');continue
@@ -153,13 +156,15 @@ class Site:
         if max(map(int,re.findall(r'\[(\d+)\]',T)),default=0)>len(src):sys.exit(f'{slug}: 無い資料番号を使っている')
         if set(nt)-used:print('本文から開けない注釈',slug,set(nt)-used)
         if '◎' not in T:sys.exit(f'{slug}: 結論（◎）が無い')
+        if len(ld)!=1:sys.exit(f'{slug}: 先頭の画像（要点と最初の「## 」の間に1枚）が無い')
+        if len(seen)<6:print('画像が少ない（6枚より下）',slug,len(seen))
         mi=max(1,round(len(T.split('## 参考資料')[0])/500))
         k=f'{P}src';s.ch.append((k,'参考資料'));sr=f'<h2 id="{k}">参考資料</h2><ol class="src">{"".join(src)}</ol>'
         hr=HERO.get(slug);H=s.fig(hr[0],hr[1],False) if hr and hr[0] not in seen else ''
         o=([q for q in A if q[1]==cat and q[0]!=slug]+[q for q in A if q[1]!=cat])[:4]
         up=f'　{jd(UPDATED[slug])}更新' if slug in UPDATED else ''
         pt='<div class="pts"><b>ざっくり言うと</b><ul>'+''.join(f'<li>{e(q)}</li>' for q in pts)+f'</ul><a href="#{P}kt" data-j>先に結論を読む</a></div>'
-        return f'<article class="art"><header class="ah"><div class="in"><a class="chip" href="{s.L(cat)}">{CN[cat]}</a><h1>{e(t)}</h1><p class="ds">{e(L[1])}</p><p class="m">{jd(date)}公開{up}　約{mi}分</p></div></header><div class="ab">{s.video(slug)}{pt}{H}{s.ads(b,slug)}{lg}{sr}<h2>次に読む</h2><div class="rows">{"".join(s.row(q) for q in o)}</div>{s.sns()}</div></article>'
+        return f'<article class="art"><header class="ah"><div class="in"><a class="chip" href="{s.L(cat)}">{CN[cat]}</a><h1>{e(t)}</h1><p class="ds">{e(L[1])}</p><p class="m">{jd(date)}公開{up}　約{mi}分</p></div></header><div class="ab">{ld[0]}{s.video(slug)}{pt}{H}{s.ads(b,slug)}{lg}{sr}<h2>次に読む</h2><div class="rows">{"".join(s.row(q) for q in o)}</div>{s.sns()}</div></article>'
     def ads(s,b,slug):                  # 広告の枠。本文の中ほどに1つだけ。data.py の ADS が空のあいだと、NOAD の記事には出さない
         if not ADS or slug in NOAD:return ''.join(b)
         h=[i for i,x in enumerate(b) if x.startswith('<h2')];n=h[len(h)//2]
