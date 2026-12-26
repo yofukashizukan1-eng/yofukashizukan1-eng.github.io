@@ -247,25 +247,25 @@ class Site:
         if IRAI:yield 'business','企業・団体の方へ｜よふかし図書館','YouTubeチャンネル「よふかし図鑑」と公式サイト「よふかし図書館」の、スポンサー、広告、共同企画などの相談窓口です。',s.business()
         yield 'about','この図書館について｜よふかし図書館','よふかし図書館の調べ方、訂正の方針、プライバシーについて。',f'''<section class="sec"><div class="in txt"><h1>この図書館について</h1><p>よふかし図書館は、YouTubeチャンネル「<a href="{YT}">よふかし図鑑</a>」の公式サイトで、眠れない夜に読むまとめサイトです。都市伝説、陰謀論、ホラー、アングラ、宇宙と深海の最新情報を、出典つきで短くまとめています。同じ題材を<a href="{YT}">YouTubeの動画</a>でも取り上げます。</p>
 <h2>調べ方</h2><p>話の元になった記録を探します。公文書、論文、当時の新聞、所蔵する博物館の資料を優先し、使ったものは文の終わりに番号で示しています。</p><p>記録に書かれている事実と、私たちの考察は分けて書きます。考察のあとには必ず結論を出し、どれくらい確かだと考えているかを4段階で示します。新しい記録が見つかれば、結論も直します。ニュースのまとめは、公開した日の時点の内容です。</p><p>点線の付いた言葉を押すと、注釈が開きます。</p>
-<h2>案内役</h2><p>「もっとくわしい記録」の中に出てくるのは、解説するふくろうのミミと、質問する黒猫のコタです。二人の会話は本文のまとめなので、読み飛ばしても内容は変わりません。</p>
+<h2>案内役</h2><p>「もっとくわしい記録」の中に出てくるのは、解説するふくろうのミミと、質問する黒猫のコタです。二人の会話は本文のまとめなので、読み飛ばしても内容は変わりません。</p><p>ページの中にも、ドット絵のミミとコタがいます。さわると別の場所へ移ります。ミミを長押しするとミニゲーム、コタを長押しすると赤い点の遊びが始まります。左上のメニューからもミニゲームを開けます。気になるときは「あかり」の中の「休ませる」で消せます。</p>
 <h2>AIの利用</h2><p>記事の下調べと執筆、サイトの管理には、AI（Anthropic社のClaude）を使っています。間違いが起こりうることを前提に、出典を開いて確かめられる形で載せています。</p>
 <h2>画像</h2><p>写真と図版は、パブリックドメインか、クリエイティブ・コモンズなどの条件で自由に使える画像です。一部はWikimedia Commonsから直接表示しています。作者と利用条件は、画像の下に書いています。大きさや色を変えたものがあります。表紙の版画は「フラマリオン版画」（パブリックドメイン、色を加工）です。線画のアイコンは<a href="https://openmoji.org/">OpenMoji</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>、色を変更）です。</p><p>一覧の図版：{'／'.join(credit(a[3]) for a in A if a[3] in META)}</p>
 <h2>読む方へのお願い</h2><p>記事には、実際に亡くなった方や、そのご家族がいる出来事が出てきます。登場する人や関係者への誹謗中傷はおやめください。</p>
 <h2>訂正</h2><p>誤りが見つかったときは、記事を直し、改訂した日を記します。間違いのご指摘や調べてほしい話は、{f'<a href="{s.L("request")}">題材の依頼</a>のページか、' if IRAI else ''}<a href="{YT}">YouTubeチャンネル</a>の動画のコメント欄へお寄せください。</p>
-<h2 id="{'about-' if s.spa else ''}privacy">プライバシー</h2><p>'''+('記事の途中に、Google AdSenseの広告を載せています。Googleなどの広告配信事業者がクッキーを使い、ほかのサイトを見た記録などに合わせた広告を出すことがあります。<a href="https://adssettings.google.com/">Googleの広告設定</a>で止められます。くわしくは<a href="https://policies.google.com/technologies/ads?hl=ja">Googleの説明</a>をご覧ください。会員登録はありません。' if ADS else 'このサイト自体には、広告と会員登録はありません。')+('入力する所は「題材の依頼」と「企業・団体の方へ」のページだけです。' if IRAI else '入力フォームもありません。')+('一覧の「人気順」のために、記事が読まれた回数を数えています。記事を10秒以上開くと、その記事の回数が1つ増えます。だれが読んだかは記録しません。同じ人を何度も数えないように、その日に数えた記事の名前をお使いの端末の中に、1日だけ使える符号を受け取り口（Cloudflare）に置きます。IPアドレスそのものは記録しません。' if IRAI else '')+f'''「あかり」で選んだ明るさと文字の大きさは、お使いの端末の中にだけ保存されます。サイトを置いているGitHub（GitHub Pages）と、文字の書体を配信するGoogle Fonts、一部の写真を配信するWikimedia Commonsには、表示のためにIPアドレスなどの通信情報が送られます。YouTubeの動画を載せたページでは、YouTube（Google）にも通信情報が送られ、クッキーが使われることがあります。</p>'''+(f'<p><a href="{s.L("request")}">題材の依頼</a>から送られた内容は、Cloudflareのサービスで受け取り、確認します。くわしくはそのページに書いています。</p>' if IRAI else '')+f'''</div></section>'''
+<h2 id="{'about-' if s.spa else ''}privacy">プライバシー</h2><p>'''+('記事の途中に、Google AdSenseの広告を載せています。Googleなどの広告配信事業者がクッキーを使い、ほかのサイトを見た記録などに合わせた広告を出すことがあります。<a href="https://adssettings.google.com/">Googleの広告設定</a>で止められます。くわしくは<a href="https://policies.google.com/technologies/ads?hl=ja">Googleの説明</a>をご覧ください。会員登録はありません。' if ADS else 'このサイト自体には、広告と会員登録はありません。')+('入力する所は「題材の依頼」と「企業・団体の方へ」のページだけです。' if IRAI else '入力フォームもありません。')+('一覧の「人気順」のために、記事が読まれた回数を数えています。記事を10秒以上開くと、その記事の回数が1つ増えます。だれが読んだかは記録しません。同じ人を何度も数えないように、その日に数えた記事の名前をお使いの端末の中に、1日だけ使える符号を受け取り口（Cloudflare）に置きます。IPアドレスそのものは記録しません。' if IRAI else '')+f'''「あかり」で選んだ設定と、ミニゲームの最高記録は、お使いの端末の中にだけ保存されます。サイトを置いているGitHub（GitHub Pages）と、文字の書体を配信するGoogle Fonts、一部の写真を配信するWikimedia Commonsには、表示のためにIPアドレスなどの通信情報が送られます。YouTubeの動画を載せたページでは、YouTube（Google）にも通信情報が送られ、クッキーが使われることがあります。</p>'''+(f'<p><a href="{s.L("request")}">題材の依頼</a>から送られた内容は、Cloudflareのサービスで受け取り、確認します。くわしくはそのページに書いています。</p>' if IRAI else '')+f'''</div></section>'''
         for a in A:yield a[0],TT[a[0]]+'｜よふかし図書館',a[4],s.article(a)
     def top(s,cur='',ch=None):          # 左上の三本線＝全ページへのメニュー。ch=記事の章（目次）。スマホでは右下にも同じボタンを出す
         def a(k,t,ic='',n=''):return f'<a href="{s.L(k)}"{" aria-current=page" if k==cur else ""}>{ic}<span>{t}</span>{f"<small>{n}</small>" if n else ""}</a>'
         g=lambda t,x:f'<p>{t}</p>'+x
         m=a('','表紙',IC['home'])+g('記事を読む',a('articles','すべての記事',IC['book'],len(A))+''.join(a(k,n,svg(ic),sum(x[1]==k for x in A)) for k,n,d,ic in CATS))\
-         +g('調べる・見る',a('facts','噂と記録の早見表',IC['list'])+a('next','動画と予定',IC['play']))+(g('送る',a('request','題材を依頼する',IC['mail'])+a('business','企業・団体の方へ',IC['brief'])) if IRAI else '')\
+         +g('調べる・見る',a('facts','噂と記録の早見表',IC['list'])+a('next','動画と予定',IC['play'])+('' if s.spa else f'<button type="button" class="gb" data-game>{IC["game"]}<span>ミニゲーム</span></button>'))+(g('送る',a('request','題材を依頼する',IC['mail'])+a('business','企業・団体の方へ',IC['brief'])) if IRAI else '')\
          +g('このサイト',a('about','この図書館について',IC['info'])+f'<a href="{YT}">{IC["play"]}<span>YouTube「よふかし図鑑」</span></a>'+(f'<a href="{X}">{IC["x"]}<span>X</span></a>' if X else ''))
         tc='<details class="ak tc"><summary>'+IC['toc']+'目次</summary><div><ol>'+''.join(f'<li><a href="#{k}">{e(c)}</a></li>' for k,c in ch)+'</ol></div></details>' if ch else ''
         return f'<header class="top"><div class="in"><details class="mn"><summary aria-label="メニュー"><i></i></summary><nav aria-label="サイト内">{m}</nav></details><a class="logo" href="{s.L()}"><img src="{s.I("icon")}" alt="">よふかし図書館</a>{tc}{AK}</div></header><div class="fab">'+(f'<button type="button" data-o="tc">{IC["toc"]}目次</button>' if ch else '')+f'<button type="button" data-o="mn" aria-label="メニュー">{IC["menu"]}</button></div>'
     def foot(s):return f'<footer><div class="in"><p>よふかし図書館　NIGHT OWL FILES</p><p>YouTubeチャンネル「<a href="{YT}">よふかし図鑑</a>」の公式サイトです。出典の扱い、画像の利用条件、プライバシーは「<a href="{s.L("about")}">この図書館について</a>」にまとめています。</p></div></footer>'
 # あかり（明るさと文字の大きさ）。EARLYは画面が出る前に効かせて、白く光るのを防ぐ
-EARLY='<meta name="color-scheme" content="dark light"><meta name="theme-color" content="#11131b"><style>html{background:#11131b}</style><script>{const d=document.documentElement;d.dataset.js=1;try{for(const k of["akari","moji"]){const v=localStorage.getItem(k);if(v)d.dataset[k]=v}}catch(e){}}</script>'
-AK='<details class="ak"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17c0-2-3-3.500-3-7.500a6 6 0 0 1 12 0c0 4-3 5.500-3 7.500zM9.500 21h5"/></svg>あかり</summary><div><p>明るさ</p><span>'+''.join(f'<button type="button" data-k="akari" data-v="{v}">{t}</button>' for v,t in(('','夜'),('dim','豆電球'),('day','紙')))+'</span><p>記事の文字</p><span>'+''.join(f'<button type="button" data-k="moji" data-v="{v}">{t}</button>' for v,t in(('','標準'),('l','大きめ'),('xl','特大')))+'</span></div></details>'
+EARLY='<meta name="color-scheme" content="dark light"><meta name="theme-color" content="#11131b"><style>html{background:#11131b}</style><script>{const d=document.documentElement;d.dataset.js=1;try{for(const k of["akari","moji","mk"]){const v=localStorage.getItem(k);if(v)d.dataset[k]=v}}catch(e){}}</script>'
+AK='<details class="ak"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17c0-2-3-3.500-3-7.500a6 6 0 0 1 12 0c0 4-3 5.500-3 7.500zM9.500 21h5"/></svg>あかり</summary><div><p>明るさ</p><span>'+''.join(f'<button type="button" data-k="akari" data-v="{v}">{t}</button>' for v,t in(('','夜'),('dim','豆電球'),('day','紙')))+'</span><p>記事の文字</p><span>'+''.join(f'<button type="button" data-k="moji" data-v="{v}">{t}</button>' for v,t in(('','標準'),('l','大きめ'),('xl','特大')))+'</span><p>ミミとコタ</p><span>'+''.join(f'<button type="button" data-k="mk" data-v="{v}">{t}</button>' for v,t in(('','出す'),('off','休ませる')))+'</span></div></details>'
 AKJS='''{let bk;const pick=(p,go)=>{const n=p.closest('.nb');n.querySelectorAll('.np').forEach(x=>x.classList.toggle('on',x===p));n.querySelectorAll('[role=tab]').forEach(t=>{const o=t.getAttribute('aria-controls')===p.id;t.setAttribute('aria-selected',o);t.tabIndex=o?0:-1;if(o&&go)t.focus({preventScroll:true})})};
 document.addEventListener('click',e=>{const t=e.target.closest('.nb [role=tab]'),a=e.target.closest('a[data-n]'),r=e.target.closest('.bk');if(t)pick(document.getElementById(t.getAttribute('aria-controls')));if(a){e.preventDefault();const p=document.getElementById(a.getAttribute('href').slice(1)),n=p.closest('.nb');n.open=true;pick(p,1);if(!n.contains(a))bk=a;const b=n.querySelector('.bk');b.hidden=!bk;n.scrollIntoView({block:'center'})}if(r&&bk){bk.scrollIntoView({block:'center'});bk.focus({preventScroll:true});r.hidden=true}});
 document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('.nb [role=tab]'),d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!t||!d)return;const l=[...t.parentNode.children],x=l[(l.indexOf(t)+d+l.length)%l.length];e.preventDefault();pick(document.getElementById(x.getAttribute('aria-controls')),1)});
@@ -285,7 +285,7 @@ let j0;try{j0=new URLSearchParams(location.search).get('jun')||sessionStorage.ge
 W.forEach(w=>{w.z=Z;const o=j=>{w.dataset.j=j;return j};w.querySelectorAll('.jun button').forEach(b=>b.onclick=()=>{w.z=Z;go(w,o(b.dataset.jun),1)});go(w,o(T[j0]?j0:'new'),T[j0])});
 const K=document.body.dataset.k;if(K&&U)try{const t=new Date().toLocaleDateString('sv'),g=()=>{const v=JSON.parse(localStorage.getItem('yomu')||'{}');return v.d===t?v:{d:t,k:[]}};if(!g().k.includes(K)){let n=0;const i=setInterval(()=>{if(document.visibilityState==='visible'&&++n>=10){clearInterval(i);fetch(U+'/yomu',{method:'POST',body:K,keepalive:true}).then(r=>{if(r.ok){const v=g();v.k.push(K);localStorage.setItem('yomu',JSON.stringify(v))}}).catch(()=>{})}},1000)}}catch(e){}}'''%json.dumps(IRAI.rsplit('/',1)[0] if IRAI else '')
 def _i(d):return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{d}"/></svg>'
-IC={'mail':_i('M3 6h18v12H3zM3 7l9 7 9-7'),'home':_i('M4 11l8-7 8 7v9h-5v-6H9v6H4z'),'book':_i('M12 6c-2-1.500-5-2-8-2v14c3 0 6 .5 8 2 2-1.500 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14'),'list':_i('M4 6l1.500 1.500L8 5M4 13l1.500 1.500L8 12M12 6.500h8M12 13.500h8M4 20h16'),'play':_i('M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM10 9l5 3-5 3z'),'x':_i('M5 4l14 16M19 4L5 20'),'menu':_i('M4 7h16M4 12h16M4 17h16'),'info':_i('M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v5M12 8h.01'),'brief':_i('M4 8h16v11H4zM9 8V5h6v3M4 13h16'),'toc':_i('M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01')}
+IC={'game':_i('M7 8h10a5 5 0 0 1 5 5c0 5-4 6-5.5 2.500h-9C6 19 2 18 2 13a5 5 0 0 1 5-5zM8 11v4M6 13h4M15.500 12h.01M18 14h.01'),'mail':_i('M3 6h18v12H3zM3 7l9 7 9-7'),'home':_i('M4 11l8-7 8 7v9h-5v-6H9v6H4z'),'book':_i('M12 6c-2-1.500-5-2-8-2v14c3 0 6 .5 8 2 2-1.500 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14'),'list':_i('M4 6l1.500 1.500L8 5M4 13l1.500 1.500L8 12M12 6.500h8M12 13.500h8M4 20h16'),'play':_i('M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM10 9l5 3-5 3z'),'x':_i('M5 4l14 16M19 4L5 20'),'menu':_i('M4 7h16M4 12h16M4 17h16'),'info':_i('M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v5M12 8h.01'),'brief':_i('M4 8h16v11H4zM9 8V5h6v3M4 13h16'),'toc':_i('M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01')}
 RQM={'howto':'犯罪や違法行為のやり方、または違法なサイトへの案内にあたるおそれがあるため、送れません。広めた人が罪に問われることもあります。「何が起きたのか」「どんな被害があったのか」を知りたい、という形なら受け取れます。',
 'person':'一般の人の特定や、名誉を傷つける内容にあたるおそれがあるため、送れません。書いた人が名誉毀損などの責任を問われることもあります。名前や手がかりを消し、出来事そのものを題材にしてください。',
 'pii':'電話番号、メールアドレス、住所のような文字が入っています。自分のものでもほかの人のものでも、消してから送ってください。',
@@ -303,7 +303,25 @@ UPDATED={k:'2026-12-26' for k in 'dyatlov-pass flat-earth-myth moon-landing curs
 for k in SL:
     TT[k]=open(f'{R}/matome/{k}.txt').readline()[2:].strip()
 FONT='<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">'
-CSS=open(R+'/src/style.css').read();CV=hashlib.md5(CSS.encode()).hexdigest()[:8]   # 見た目を直したら番号が変わり、古い控えが使われない
+CSS=open(R+'/src/style.css').read()+open(R+'/src/mascot.css').read()
+# ミミとコタ（絵 e、動き m、ページ p、ミニゲーム g、開始 z）を1本にまとめる。記事の表示が終わってから読みこむ
+MJ='/* よふかし図書館：ミミとコタ */(()=>{"use strict";\n'+''.join(open(f'{R}/src/mascot_{k}.js').read() for k in 'empgz')+'})();';MV=hashlib.md5(MJ.encode()).hexdigest()[:8]
+def quiz():                             # quiz.txt をミニゲームの問題にする。形がおかしいと、ここで止まる
+    z={'f':[],'h':[],'k':[]};f=None;seen=set()
+    for i,l in enumerate(open(R+'/src/quiz.txt').read().split('\n'),1):
+        l=l.strip()
+        if not l or l[0]=='＃':continue
+        if l[0]=='#':f=l[1:].strip();z['f']+=[f] if f!='それって本当？' else [];continue
+        c=[x.strip() for x in l.split('|')];h=f=='それって本当？';assert len(c)==(6 if h else 9),f'quiz.txt {i}行目：区切りの数が違います'
+        q,a=c[0],c[1];x,k,n,u=c[-4:];assert q not in seen,f'quiz.txt {i}行目：同じ問題があります';seen.add(q)
+        assert not k or k in SL,f'quiz.txt {i}行目：記事 {k} がありません';assert x and (k or u),f'quiz.txt {i}行目：説明か出典がありません';assert not u or(u.startswith('https://') and n),f'quiz.txt {i}行目：出典の名前と住所'
+        d={'q':q,'x':x,'k':k,'n':n,'u':u}
+        if h:assert a in('本当','ウソ'),i;d['a']=a=='本当'
+        else:assert len({a,*c[2:5]})==4,f'quiz.txt {i}行目：選択肢が重なっています';d.update(a=a,w=c[2:5],f=f)
+        z['h' if h else 'k'].append({k:v for k,v in d.items() if v!=''})
+    return json.dumps(z,ensure_ascii=False,separators=(',',':'))
+QJ=quiz();QH=hashlib.md5(QJ.encode()).hexdigest()[:8]
+CV=hashlib.md5(CSS.encode()).hexdigest()[:8]   # 見た目を直したら番号が変わり、古い控えが使われない
 shutil.rmtree(R+'/out',ignore_errors=True)
 for d in('artifact','pages'):shutil.copytree(R+'/src/img',f'{R}/out/{d}/img')
 def prune(d,h):
@@ -322,7 +340,7 @@ H=f'''<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="vie
 open(R+'/out/artifact/index.html','w').write(H);prune(R+'/out/artifact',H)
 # 普通のサイト
 OG=lambda k:s.I(k) if 'file' in META.get(k,{}) else f'{BASE}img/{k}.jpg'
-s=Site(False);O=R+'/out/pages/';open(O+'style.css','w').write(CSS);open(O+'.nojekyll','w').write('');al='';urls=[]
+s=Site(False);O=R+'/out/pages/';open(O+'style.css','w').write(CSS);open(O+'.nojekyll','w').write('');open(O+'mascot.js','w').write(MJ);open(O+'quiz.json','w').write(QJ);al='';urls=[]
 for k,t,d,b0 in [(k,t,d,None) for k,t,d,_ in (setattr(s,'r','') or s.pages())]:
     path=PATH(k);s.r='../'*path.count('/')
     b=s.article(next(a for a in A if a[0]==k)) if k in SL else next(b for kk,_,_,b in s.pages() if kk==k);urls.append(path)
@@ -334,7 +352,7 @@ for k,t,d,b0 in [(k,t,d,None) for k,t,d,_ in (setattr(s,'r','') or s.pages())]:
     if BASE:og+=f'<link rel="alternate" type="application/rss+xml" title="よふかし図書館" href="{BASE}feed.xml">'
     if ADS:og+=f'<meta name="google-adsense-account" content="{ADS[0]}">'+(f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADS[0]}" crossorigin="anonymous"></script>' if k in SL and k not in NOAD else '')
     if VERIFY and not k:og+=f'<meta name="google-site-verification" content="{VERIFY}">'
-    h=f'<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{EARLY}<title>{e(t)}</title><meta name="description" content="{e(d)}">{og}<link rel="icon" href="{s.r}img/icon.jpg">{FONT}<link rel="stylesheet" href="{s.r}style.css?v={CV}"></head><body{f' data-k="{k}"' if k in SL else ''}>{s.top(k,s.ch if k in SL else None)}<main>{b}</main>{s.foot()}<script>{AKJS}{LSJS}</script></body></html>'
+    h=f'<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{EARLY}<title>{e(t)}</title><meta name="description" content="{e(d)}">{og}<link rel="icon" href="{s.r}img/icon.jpg">{FONT}<link rel="stylesheet" href="{s.r}style.css?v={CV}"></head><body{f' data-k="{k}"' if k in SL else ' data-mk="off"' if k in('request','business') else ''}>{s.top(k,s.ch if k in SL else None)}<main>{b}</main>{s.foot()}<script>{AKJS}{LSJS}</script><script defer src="{s.r}mascot.js?v={MV}" data-r="{s.r}" data-q="{QH}"></script></body></html>'
     os.makedirs(O+path,exist_ok=True);open(O+path+'index.html','w').write(h);al+=h
 prune(O.rstrip('/'),al)
 if BASE:
