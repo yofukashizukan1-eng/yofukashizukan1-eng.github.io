@@ -76,6 +76,7 @@ sup{line-height:0}
 /* 題材の依頼 */
 .rq .rl{margin:0 0 1.6em;padding:16px 18px 10px 2.1em;background:var(--box);border-radius:6px}.rq li{margin-bottom:7px;line-height:1.85}.rq ul{padding-left:1.2em}.fl{display:block;margin:1.5em 0 .5em}.fl b{display:block;color:var(--gold)}.fl small{font-size:14.5px;line-height:1.7;color:var(--mut)}
 .rq input,.rq textarea,.rq select{display:block;width:100%;font:500 17px/1.7 var(--san);min-height:52px;padding:10px 14px;color:var(--fg);background:var(--bg);border:1px solid var(--mut);border-radius:6px}.rq textarea{resize:vertical}.rq ::placeholder{color:var(--mut);opacity:1}
+.rq .ck{display:flex;align-items:center;gap:12px;min-height:52px;margin:10px 0 0;cursor:pointer}.rq .ck input{flex:none;width:26px;min-height:26px;height:26px;margin:0;padding:0;accent-color:var(--gold)}.rq input:disabled{opacity:.45}
 .hp{position:absolute;left:-9999px}.go{display:block;width:100%;min-height:58px;margin:26px 0 10px;font:700 18px/1.4 var(--san);color:var(--bg);background:var(--gold);border:0;border-radius:6px;cursor:pointer}.go:disabled{background:var(--mut)}
 .ms{margin:22px 0 0;padding:16px 18px;border:2px solid var(--seal);border-radius:6px;background:var(--box)}.ms.ok{border-color:var(--gold)}.txt .ms p{margin:0 0 .6em}.ms p:last-child{margin:0}.ms .go{margin:14px 0 2px;color:var(--gold);background:none;border:2px solid var(--gold)}
 
