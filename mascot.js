@@ -238,6 +238,29 @@ function pageWorld(){const box=$('div');box.id='mk';box.setAttribute('aria-hidde
  new MutationObserver(sync).observe(H,{attributes:true,attributeFilter:['data-mk']});w.off=false;sync();
  addEventListener('resize',()=>{const u=unit();if(u!==w.s){w.s=u;cat.key=owl.key=''}if(cat.st==='rest'&&!w.put&&!w.play){ca=null;cat.show(false);cat.go('gone');nextC=.8}},{passive:true});addEventListener('scroll',()=>{if(!w.play)kick(false)},{passive:true});
  const p=owlSpot();if(p){oa=p;owl.show(true);owl.x=p.x;owl.y=p.y}w.spot={catSpot,owlSpot,obst,clash};return w}
+// ---- コタの部屋の「いわくつきの物」。動画の「10選」に出てきた物を、部屋に入るたびに3つ、でたらめに選んで置く
+// 足し方：ITEM に1行足すだけ。n=名前 s=さわった時の一言（動画で確かめた事実だけ） v=どの回か a=くわしい記事（無ければ書かない） d=ドット絵（. はすきま。色は IC の記号）
+// 実在のキャラクターの見た目は描かない。遺体や遺品を遊び道具にしない（アイスマンは銅のおの、棺は石のふただけにする）
+Object.assign(C,{A:'#7b52b8',B:'#b48be8',D:'#23232e',E:'#6f7488',F:'#2f63c9',G:'#8fc0ff',H:'#eef6ff',I:'#a9c6dc',J:'#e2b23f',K:'#fff0a8',L:'#8a8478',M:'#b5ada0',N:'#5d574f',O:'#c8462f',S:'#f1d9bf',T:'#6b4a33',U:'#3c6a4c',V:'#6f9c78',W:'#b8683a',X:'#e39a62',Y:'#d8c9a0',Z:'#4f6fa8'});
+for(const k of'ABDEFGHIJKLMNOSTUVWXYZ')RGB[k]=[1,3,5].map(i=>parseInt(C[k].slice(i,i+2),16));
+const ITEM=[
+{n:'いわくつきの布人形',s:'アメリカの「アナベル人形」の話。「逃げた」も「消えた」も噂で、人形はケースの中にあった。',v:'呪物10選',d:['...TTTTTT...','..TTTTTTTT..','.TTSSSSSSTT.','.TSSSSSSSST.','.TSDSSSSDST.','TTSSSSSSSSTT','T.SSSOOSSS.T','O..SSSSSS..O','...ZZHHZZ...','..ZZZHHZZZ..','.SZZZHHZZZS.','.S.ZZHHZZ.S.','..ZZZHHZZZ..','..ZZZZZZZZ..','...SS..SS...','...DD..DD...']},
+{n:'おかっぱの日本人形',s:'北海道のお寺の「お菊人形」の話。髪が伸びたと、ちゃんと測った記録は見つかっていない。',v:'呪物10選',d:['...DDDDDD...','..DDDDDDDD..','.DDDDDDDDDD.','.DDHHHHHHDD.','.DHHHHHHHHD.','.DHDHHHHDHD.','.DHHHHHHHHD.','.DDHHOOHHDD.','.DD.HHHH.DD.','..OOHOOHOO..','.OOOOHHOOOO.','.OOKOOOOKOO.','.OOJJJJJJOO.','..OJJJJJJO..','..OOOOOOOO..','..OOKOOKOO..','..OOOOOOOO..']},
+{n:'割れた殺生石のかけら',s:'九つの尾の狐が石になった、という話で知られる。2022年にまっ二つに割れて、世界中のニュースになった。',v:'呪物10選',d:['......LMM.......','....LLMMMN......','...LLMMMLN..MM..','..LLMMLLLN.LMMN.','..HLMHLLHN.LMLN.','.LLHHLHHLNNLLLN.','.LLLLLLLLNNLLLNN','LLLLLLNLLN.LLNNN','LLLNLLLNNN.LLNNN','.NNNNNNNN..NNNN.']},
+{n:'紫のサファイア',s:'「デリーの紫のサファイア」。本当は紫水晶で、呪いの手紙を書いた持ち主は、小説も書く学者だった。',v:'呪物10選',d:['...BBBBBB...','..BBAAAABB..','.BBAABBAABB.','.BAABHBBAAB.','.BAABBBBAAB.','.BAAABBAAAB.','.JBAAAAAABJ.','..JBBBBBBJ..','...JJJJJJ...']},
+{n:'黒いダイヤ',s:'「ブラック・オルロフ」。インドの神様の像の目だった、という話を最初に言い出した人は、分かっていない。',v:'呪物10選',d:['....HHHH....','...HDDDDH...','..HDEDDEDH..','.HDEEDDEEDH.','.HDDDEEDDDH.','.HDDEEEEDDH.','..HDDEEDDH..','...HDDDDH...','....HDDH....','.....HH.....']},
+{n:'呪いをかけられた金の指輪',s:'「シルウィアヌスの指輪」。盗んだ相手を呪う板も見つかったが、同じ指輪だという決まった証拠はない。',v:'呪物10選',a:'curse-tablets',d:['...KKKK...','..KJJJJK..','.KJKKKJJK.','.KJJJJJJJ.','.JJ....JJ.','JJ......JJ','JJ......JJ','JJ......JJ','.JJ....JJ.','..JJJJJJ..','...JJJJ...']},
+{n:'王の墓の、緑の石',s:'ティムールの墓の話。「開けたら戦争になる」の噂がある。でも攻撃の命令は、墓を開ける半年前に出ていた。',v:'呪物10選',d:['..VVVVVVVVVVVV..','.VVUUUUUUUUUUVV.','.VUUVUVUVUVUUUV.','VVUUUUUUUUUUUUVV','UUUUUUUUUUUUUUUU','UKUKUKUKUKUKUKUK','UUUUUUUUUUUUUUUU','.NNNNNNNNNNNNNN.']},
+{n:'銅のおの',s:'氷の中から見つかった「アイスマン」の持ち物。5300年前の人が、本当に使っていた形のおの。',v:'呪物10選',d:['.........TT...','..XXXXX.TTT...','.XWWWWXTTTYY..','XWWWWWWTYTYT..','XWWWWWXTTYTY..','.XXXXX.TTT....','.......TTT....','.......TT.....','......TTT.....','......TT......','.....TTT......','.....TT.......','....TTT.......','....TT........']},
+{n:'王冠のダイヤ',s:'「コ・イ・ヌール」。今はイギリスの王冠に付いている。インドなどが、返してほしいと言っている。',v:'呪物10選',d:['......HH......','......JJ......','.....HHHH.....','.J..HHIIHH..J.','.JJ.HIIIIH.JJ.','.JJJJHIIHJJJJ.','.JAAJJHHJJAAJ.','.JAAAJJJJAAAJ.','.JJJJJJJJJJJJ.','.HOHZHOHZHOHZ.','.JJJJJJJJJJJJ.']},
+{n:'青いダイヤの首かざり',s:'「ホープダイヤ」。フランスで盗まれて、20年と2日後にロンドンに現れた。盗みの罪を問えなくなった直後だと言われている。',v:'呪物10選',d:['H............H','.H..........H.','.H..........H.','..H........H..','...HH....HH...','....HHHHHH....','...HGGFFGGH...','..HGFFFFFFGH..','..HFFGHGFFFH..','..HFFFGFFFFH..','...HFFFFFFH...','....HHHHHH....']}];
+class Item extends Sprite{constructor(w,t,u,v,sh){super(w,'itm');this.t=t;this.u=u;this.vv=v;this.sh=sh;this.wob=0;press(this.hit,{tap:()=>{this.wob=.5;w.info(this);kick()}});this.hit.setAttribute('role','button');this.hit.setAttribute('aria-label',t.n);this.hit.tabIndex=0;this.hit.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();w.info(this)}})}
+ step(dt){this.wob=Math.max(0,this.wob-dt);const s=this.w.s;this.paint('i'+s,()=>{const d=this.t.d,m=new Pix(Math.max(...d.map(r=>r.length))+2,d.length+2);m.grid(1,1,d);m.rim('p');return m});if(this.hs!==s){this.hs=s;const h=this.hit.style,a=Math.max(46,this.m.w*s+8),b=Math.max(46,this.m.h*s+8);h.left=(this.m.w*s-a)/2+'px';h.top=(this.m.h*s-b)/2+'px';h.width=a+'px';h.height=b+'px'}this.zi=this.y;const k=this.wob?Math.round(Math.sin(this.wob*38)*1.2):0;this.x+=k*s;this.place(this.m.w/2,this.m.h);this.x-=k*s}}
+// 置き場所を決める。まん中の座ぶとんと、ほかの物から離す。1つは低い本棚の上に置くことがある
+function putItems(w,g){const all=ITEM.slice(),L=[];for(let i=all.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[all[i],all[j]]=[all[j],all[i]]}
+ const last=(store.get('mk-it')||'').split('|'),A=all.filter(t=>!last.includes(t.n)).concat(all.filter(t=>last.includes(t.n))).slice(0,3);store.set('mk-it',A.map(t=>t.n).join('|'));
+ for(const t of A){let u=.5,v=.5,sh=!L.some(q=>q.sh)&&Math.random()<.35;for(let n=0;n<60;n++){u=R(.09,.91);v=R(.2,.95);if(Math.hypot((u-.5)*g.W,(v-.5)*(g.HH-g.FT)*2)<74*w.s)continue;if(L.some(q=>!q.sh&&Math.hypot((q.u-u)*g.W,(q.vv-v)*(g.HH-g.FT)*1.6)<44*w.s))continue;break}L.push(new Item(w,t,u,v,sh))}return L}
+const laid=(L,g,pf)=>{for(const o of L){o.hs=0;const p=pf[0];if(o.sh&&p){o.x=p.l+7*o.w.s;o.y=p.y+.5;o.z=p.z}else{o.z=0;o.x=g.W*o.u;o.y=g.FT+(g.HH-g.FT)*o.vv}o.key='';o.step(0)}};
 // ---- ミニゲーム
 let dlg=null,done=[];const quit=()=>{done.forEach(f=>f());done=[]};
 function dialog(cls,label){dlg&&dlg.close();const d=dlg=$('dialog','mg '+cls);d.setAttribute('aria-label',label);D.body.append(d);d.addEventListener('close',()=>{if(dlg===d){quit();dlg=null;if(page){page.pause=false;kick()}}d.remove()});d.showModal();if(page)page.pause=true;return d}
@@ -268,9 +291,11 @@ function room(){const b=shell('コタと遊ぼう',hall);b.classList.add('rm');c
  const size=()=>{W=stg.clientWidth;HH=stg.clientHeight;const d=DPR();w.s=Math.max(1,Math.round(cl(Math.min(W/215,HH/215),1.4,3)*d))/d;const s=w.s;FT=Math.round(HH*.6/s)*s;home={x:W*.5,y:FT+(HH-FT)*.5};per={x:Math.round(W*.6),y:Math.max(44*s,HH*.17)};pf=paintRoom(bg,Math.ceil(W/s),Math.ceil(HH/s),s,FT/s,per,home).map(p=>({l:p.l*s,r:p.r*s,y:p.y*s,z:p.z*s}))};
  size();w.xy=e=>{const q=stg.getBoundingClientRect();return{x:e.clientX-q.left,y:e.clientY-q.top}};w.b=()=>({l:0,r:W,t:FT+4*w.s,b:HH-3*w.s});w.top=()=>0;w.floor=y=>cl(y,FT+6*w.s,HH-5*w.s);
  const cat=w.cat=new Cat(w),owl=w.owl=new Owl(w);cat.x=home.x;cat.y=home.y;cat.rest(false,'sit');owl.x=per.x;owl.y=per.y;owl.zi=9000;
- const TIP={dot:'さわった所に、赤い点が出ます。',ball:'ボールを、つかんで投げられます。',lift:'コタを運べます。台の上にも置けます。'},B={};
+ // いわくつきの物（mascot_i.js）
+ const G=()=>({W,HH,FT}),its=putItems(w,G());laid(its,G(),pf);w.info=o=>{const c=$('div','itc');c.append($('b','',o.t.n),$('p','',o.t.s));const f=$('p','itf','動画「'+o.t.v+'」に出てくる物');if(o.t.a){const a=$('a','','くわしい記事を読む');a.href=ROOT+'articles/'+o.t.a+'/';f.append('　',a)}c.append(f);const x=btn('とじる','',()=>c.remove());c.append(x);stg.querySelectorAll('.itc').forEach(e=>e.remove());stg.append(c);x.focus({preventScroll:true})};
+ const TIP={dot:'さわった所に、赤い点が出ます。置いてある物は、さわると話が読めます。',ball:'ボールを、つかんで投げられます。',lift:'コタを運べます。台の上にも置けます。'},B={};
  const setM=m=>{w.mode=m;lay.dataset.m=m;tip.textContent=TIP[m];for(const k in B)B[k].setAttribute('aria-pressed',k===m);if(w.toy&&w.toy.kind!==m){w.toy.el.remove();w.toy=null;if(cat.st==='hunt')cat.rest(false,'sit')}if(m==='ball'){w.newToy('ball',{x:W*.5+(cat.x<W/2?1:-1)*W*.22,y:w.floor(FT+(HH-FT)*.6)}).z=60*w.s;cat.hunt()}};
- toys(w,lay,null);for(const[k,t]of[['dot','赤い点'],['ball','ボール'],['lift','持ち上げる']])bar.append(B[k]=btn(t,'',()=>setM(k)));bar.append(btn('ミミを呼ぶ','mm',()=>rescue()));setM('dot');size();cat.x=home.x;cat.y=home.y;owl.x=per.x;owl.y=per.y;
+ toys(w,lay,null);for(const[k,t]of[['dot','赤い点'],['ball','ボール'],['lift','持ち上げる']])bar.append(B[k]=btn(t,'',()=>setM(k)));bar.append(btn('ミミを呼ぶ','mm',()=>rescue()));setM('dot');size();cat.x=home.x;cat.y=home.y;owl.x=per.x;owl.y=per.y;laid(its,G(),pf);
  w.awake=()=>{lonely=0;if(!busy&&!['hunt','leap','held','fall','wait'].includes(cat.st)&&!cat.fl)cat.hunt()};
  const after=()=>{cat.fl=0;if(w.toy&&w.toy.idle<6)cat.hunt();else cat.rest(false,'sit')};
  // さわると、部屋の中を逃げ回る
@@ -283,14 +308,14 @@ function room(){const b=shell('コタと遊ぼう',hall);b.classList.add('rm');c
  press(owl.hit,{tap:gift,long:()=>{owl.wv=1.2},drop:rescue});
  petCat(w,{tap:()=>{if(cat.fl||['leap','wait'].includes(cat.st))return;flee()},pre:()=>{},lift:()=>{cat.fl=0;busy=false;lonely=0},long:()=>say(w,cat,'持ち上げるなら、このまま動かしてねー'),drop:()=>{const s=w.s;let py=cat.y;const x=cat.x=cl(cat.x,18*s,W-18*s),p=pf.find(q=>x>q.l-6*s&&x<q.r+6*s&&py<=q.y-q.z+16*s&&py>q.y-q.z-90*s);if(p){cat.y=p.y;cat.z=Math.max(p.z,p.y-py);cat.x=cl(x,p.l+8*s,p.r-8*s);cat.dropTo(p.z,()=>cat.rest(false,'sit'));return}cat.y=w.floor(py);cat.z=Math.max(4*s,cat.y-py);cat.dropTo(0,()=>{if(w.toy&&w.toy.idle<5&&w.mode!=='lift')cat.hunt();else cat.rest(false,'sit')})}});
  w.step=dt=>{const s=w.s;if(cat.carry){cat.x=owl.x;cat.y=home.y;cat.z=home.y-(owl.y+34*s);cat.hv=(owl.st==='fly'?(owl.f.x-owl.f.x0)*.12:0)}
-  if(w.toy)w.toy.step(dt);cat.step(dt);const T=w.toy,g=T&&T.idle<4?T:cat;owl.look={lx:Math.abs(g.x-owl.x)<26*s?0:sg(g.x-owl.x),ly:1};owl.step(dt);
+  for(const o of its)o.step(dt);if(w.toy)w.toy.step(dt);cat.step(dt);const T=w.toy,g=T&&T.idle<4?T:cat;owl.look={lx:Math.abs(g.x-owl.x)<26*s?0:sg(g.x-owl.x),ly:1};owl.step(dt);
   // 迷子・動けなくなったとき
   if(!busy&&!w.lifting){const bad=!isFinite(cat.x+cat.y+cat.z)||cat.x<-60*s||cat.x>W+60*s||cat.y>HH+60*s||cat.z>HH||(!['rest','hunt'].includes(cat.st)&&cat.t>9);if(bad)rescue();
    if(cat.st==='rest'&&!cat.fl){lonely+=dt;wander-=dt;if(T&&T.idle<.4&&w.mode!=='lift')cat.hunt();else if(wander<0){wander=R(9,18);const k=Math.random();if(cat.base>0)cat.leap(cl(cat.x+(cat.x<W/2?46:-46)*s,30,W-30),w.floor(FT+26*s),0,10*s,.4,()=>cat.moveTo(R(W*.2,W*.8),R(FT+12*s,HH-10*s),75*s/1.6,()=>cat.rest(false)));else if(k<.35&&pf.length)hop(pickOf(pf),()=>cat.rest(false));else if(k<.75)cat.moveTo(R(W*.15,W*.85),R(FT+12*s,HH-10*s),75*s/1.6,()=>cat.rest(false))}}else lonely=0;if(cat.st==='hunt'&&T&&T.idle>16){cat.rest(false);wander=6}
    if(lonely>32&&w.mode!=='lift'){lonely=0;gift()}}
   return true};
- worlds.add(w);last=performance.now();kick();const rs=new ResizeObserver(()=>{const c=stg.clientWidth,h=stg.clientHeight;if(Math.abs(c-W)<2&&Math.abs(h-HH)<2||!c)return;size();cat.key=owl.key='';if(w.toy)w.toy.key='';cat.x=cl(cat.x,20,W-20);cat.y=w.floor(cat.y);if(cat.base>0){cat.base=cat.z=0}if(owl.st==='perch'){owl.x=per.x;owl.y=per.y}});rs.observe(stg);done.push(()=>{worlds.delete(w);rs.disconnect()});
- if(window.__mk)window.__mk.room=Object.assign(w,{rescue,gift,flee,setM,hop,info:()=>({W,HH,FT,pf,busy})})}
+ worlds.add(w);last=performance.now();kick();const rs=new ResizeObserver(()=>{const c=stg.clientWidth,h=stg.clientHeight;if(Math.abs(c-W)<2&&Math.abs(h-HH)<2||!c)return;size();laid(its,G(),pf);cat.key=owl.key='';if(w.toy)w.toy.key='';cat.x=cl(cat.x,20,W-20);cat.y=w.floor(cat.y);if(cat.base>0){cat.base=cat.z=0}if(owl.st==='perch'){owl.x=per.x;owl.y=per.y}});rs.observe(stg);done.push(()=>{worlds.delete(w);rs.disconnect()});
+ if(window.__mk)window.__mk.room=Object.assign(w,{rescue,gift,flee,setM,hop,its,geo:()=>({W,HH,FT,pf,busy})})}
 // 部屋の絵。大きさに合わせて1ドットずつ描く。返り値は、コタが乗れる台
 function paintRoom(cv,w,h,s,ft,per,home){cv.width=w;cv.height=h;cv.style.width=w*s+'px';cv.style.height=h*s+'px';const x=cv.getContext('2d'),r=(c,a,b,i,j)=>{x.fillStyle=c;x.fillRect(Math.round(a),Math.round(b),Math.round(i),Math.round(j))};ft=Math.round(ft);let sd=7;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;
  r('#191c2c',0,0,w,ft);for(let i=0;i<w;i+=14)r('#1d2134',i,0,1,ft);r('#151826',0,ft-22,w,22);r('#252a40',0,ft-23,w,1);for(let i=5;i<w;i+=24){r('#1c2032',i,ft-18,16,13)}r('#2c2536',0,ft,w,h-ft);r('#120f18',0,ft,w,1);r('#3a3044',0,ft-2,w,2);

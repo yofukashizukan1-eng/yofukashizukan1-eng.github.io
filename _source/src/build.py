@@ -305,7 +305,7 @@ for k in SL:
 FONT='<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">'
 CSS=open(R+'/src/style.css').read()+open(R+'/src/mascot.css').read()
 # ミミとコタ（絵 e、動き m、ページ p、ミニゲーム g、開始 z）を1本にまとめる。記事の表示が終わってから読みこむ
-MJ='/* よふかし図書館：ミミとコタ */(()=>{"use strict";\n'+''.join(open(f'{R}/src/mascot_{k}.js').read() for k in 'empgz')+'})();';MV=hashlib.md5(MJ.encode()).hexdigest()[:8]
+MJ='/* よふかし図書館：ミミとコタ */(()=>{"use strict";\n'+''.join(open(f'{R}/src/mascot_{k}.js').read() for k in 'empigz')+'})();';MV=hashlib.md5(MJ.encode()).hexdigest()[:8]
 def quiz():                             # quiz.txt をミニゲームの問題にする。形がおかしいと、ここで止まる
     z={'f':[],'h':[],'k':[]};f=None;seen=set()
     for i,l in enumerate(open(R+'/src/quiz.txt').read().split('\n'),1):
