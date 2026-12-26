@@ -198,7 +198,7 @@ class Site:
 <section class="sec"><div class="in"><h2>新しい記事</h2>{s.ls(n[:6],False)}<a class="btn" href="{s.L('articles')}">すべての記事を見る</a></div></section>'''+(f'''<section class="sec"><div class="in"><h2>動画で見る</h2>{s.movie()}</div></section>''' if VIDEO else f'<section class="sec"><div class="in">{s.sns()}</div></section>')
     def ls(s,x,sort=True):              # 記事の一覧。sort=True なら、投稿順・人気順・おすすめ順を選べる
         x=sorted(x,key=lambda a:a[5],reverse=True)
-        b='<div class="jun" role="group" aria-label="並べかえ">'+''.join(f'<button type="button" data-jun="{k}" aria-pressed="{"true" if k=="new" else "false"}">{t}</button>' for k,t in(('new','投稿順'),('ninki','人気順'),('osusume','おすすめ順')))+'</div><p class="jn" aria-live="polite">新しく載せた記事から並んでいます。</p>' if sort and len(x)>1 else ''
+        b='<div class="jun" role="group" aria-label="並べかえ">'+''.join(f'<button type="button" data-jun="{k}" aria-pressed="{"true" if k=="new" else "false"}">{t}</button>' for k,t in(('new','投稿順'),('ninki','人気順'),('osusume','おすすめ順')))+'</div><p class="jn" aria-live="polite">新しく載せた順です。</p>' if sort and len(x)>1 else ''
         return f'<div class="lw">{b}<ol class="ls{"" if sort else " two"}">'+''.join(f'<li data-k="{a[0]}" data-n="{z}" data-o="{rank(a)}">{s.row(a,True)}</li>' for z,a in enumerate(x))+'</ol></div>'
     def ask(s):                         # 依頼ページへの道。受け取り口（IRAI）ができるまでは出さない
         return f'<a href="{s.L("request")}">{IC["mail"]}題材を依頼する</a>' if IRAI else ''
@@ -272,11 +272,11 @@ const f=()=>{b.forEach(x=>x.setAttribute('aria-pressed',(d.dataset[x.dataset.k]|
 b.forEach(x=>x.onclick=()=>{const{k,v}=x.dataset;if(v)d.dataset[k]=v;else delete d.dataset[k];try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}f()});
 document.addEventListener('click',e=>{const o=e.target.closest('.fab button');m.forEach(x=>{if(o&&x.classList.contains(o.dataset.o)){x.open=!x.open;if(x.open)(x.firstChild.offsetParent?x.firstChild:x.querySelector('a')).focus({preventScroll:true})}else if(!x.contains(e.target)||e.target===x||e.target.closest('a'))x.open=false})});let y0=0;addEventListener('scroll',()=>{const y=scrollY;if(Math.abs(y-y0)>12){d.dataset.dn=y>y0&&y>200?1:'';y0=y}},{passive:true});document.addEventListener('keydown',e=>{if(e.key==='Escape')m.forEach(x=>{if(x.open){x.open=false;x.firstChild.focus()}})});f()}'''
 # 一覧の並べかえと、読まれた回数（人気順のもと）
-LSJS='''{const U=%s,W=[...document.querySelectorAll('.lw')].filter(w=>w.querySelector('.jun')),Z=20,T={new:'新しく載せた記事から並んでいます。',ninki:'この30日によく読まれた記事から並んでいます。',osusume:'はじめての人に読んでほしい記事から並んでいます。'};let N;
+LSJS='''{const U=%s,W=[...document.querySelectorAll('.lw')].filter(w=>w.querySelector('.jun')),Z=20,T={new:'新しく載せた順です。',ninki:'この30日によく読まれた順です。',osusume:'はじめての人に読んでほしい順です。'};let N;
 const cnt=async()=>N||(N=await fetch(U+'/ninki').then(r=>r.json()).catch(()=>null));
 const go=async(w,j,save)=>{if(!T[j])j='new';const ol=w.querySelector('.ls'),li=[...ol.children],g=(x,k)=>+x.dataset[k];let msg=T[j],f=(a,b)=>g(a,'n')-g(b,'n');
 w.querySelectorAll('.jun button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.jun===j));if(j==='osusume')f=(a,b)=>g(a,'o')-g(b,'o');
-if(j==='ninki'){const c=await cnt();if(w.dataset.j!==j)return;const v=x=>(c&&c[x.dataset.k])||0;if(!c)msg='いまは人気順を調べられません。投稿順で並べています。';else if(!li.some(v))msg='読まれた回数を数え始めたところです。差がつくまでは、おすすめ順で並べています。';if(c)f=(a,b)=>v(b)-v(a)||g(a,'o')-g(b,'o')}
+if(j==='ninki'){const c=await cnt();if(w.dataset.j!==j)return;const v=x=>(c&&c[x.dataset.k])||0;if(!c)msg='今は人気順を調べられないので、投稿順です。';else if(!li.some(v))msg='回数を数え始めたところなので、今はおすすめ順です。';if(c)f=(a,b)=>v(b)-v(a)||g(a,'o')-g(b,'o')}
 li.sort(f).forEach((x,i)=>{x.hidden=i>=w.z;ol.append(x)});w.querySelector('.jn').textContent=msg;let b=w.querySelector('.mr');if(li.length>w.z){if(!b){b=document.createElement('button');b.type='button';b.className='btn mr';b.onclick=()=>{const i=w.z;w.z+=Z;go(w,w.dataset.j).then(()=>ol.children[i].firstChild.focus({preventScroll:true}))};w.append(b)}b.textContent='もっと見る（あと'+(li.length-w.z)+'本）'}else if(b)b.remove();
 if(save)try{sessionStorage.setItem('jun',j);if(location.search)history.replaceState(null,'',location.pathname)}catch(e){}};
 let j0;try{j0=new URLSearchParams(location.search).get('jun')||sessionStorage.getItem('jun')}catch(e){}

@@ -110,4 +110,4 @@ html{scroll-padding-top:66px}.top .in{min-height:54px;gap:4px}.logo{font-size:18
 sup a{font-size:13px;padding:12px 7px;margin:-12px -3px}.src li{margin-bottom:14px}
 footer{padding-bottom:96px}}
 @media print{.ak,.mn,.fab,.jun{display:none!important}}
-.hero p.of{font-size:15px;color:var(--gold);margin-top:14px}
+.hero p.of{font-size:min(15px,3.7vw);color:var(--gold);margin-top:14px}
