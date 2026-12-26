@@ -6,12 +6,14 @@ function madori(w,h){const ft=Math.round(h*.6),sh=Math.round(cl(ft*.2,30,46)),sw
  const wx=12,ww=Math.round(Math.min(w*.52,w-116)),wy=11,wh=Math.round(cl(ft*.5,50,130)),yb=wy+wh+7,ey=ft+(h-ft)*.5,M={w,h,ft,sh,sw,y0,py,px,c0,t1,t2,wx,ww,wy,wh,ex:w*.5,ey};
  // 乗れる台。via=そこへ行くまでに踏む台
  M.pf={hon:{l:30,r:sw-4,y:y0,z:sh},dai:{l:c0-2,r:c0+22,y:y0,z:t1},ue:{l:w-30,r:w-6,y:y0,z:t2,via:'dai'},mado:{l:wx+24,r:wx+ww-14,y:y0-1,z:y0-1-(wy+wh+3),via:'hon'},su:{l:px-30,r:px-12,y:y0,z:y0-py,via:'ue'}};
- // 机。窓がよく見える所に置く。大事件のとき、ミミがコタをここへ避難させる
- const dl=c0-sw>200?sw+42:Math.round(cl(sw+15,sw+6,c0-60)),dh=26;M.dk={x:dl,w:50,h:dh};M.pf.tsukue={l:dl+2,r:dl+48,y:y0,z:dh};
+ // 机。窓がよく見える所に置く。となりにテレビ。大事件のとき、ミミがコタをここへ避難させる
+ const wide=c0-sw>200,fr=c0-6-sw-3,dw=wide?50:Math.min(50,fr-47),dl=wide?sw+42:sw+3,dh=26;M.dk={x:dl,w:dw,h:dh};M.pf.tsukue={l:dl+2,r:dl+dw-2,y:y0,z:dh};
  // 品物の場所
  const g=ft-12-yb,iy=yb+Math.max(2,Math.round((g-28)*.42)),x0=sw+8,x1=c0-8,n=x1-x0,I={};I.san={x:x0+Math.round(n*.02),y:iy,w:24,h:28};I.kagami={x:x0+Math.round(n*.5)-8,y:iy+1,w:17,h:27};I.moe={x:x1-Math.round(n*.02)-24,y:iy,w:24,h:28};
  if(n<72){I.kagami={x:x0+n/2-6,y:iy+2,w:13,h:24};I.san={...I.san,w:21,x:x0};I.moe={...I.moe,w:21,x:x1-21}}
  if(y0-sh-yb>30)I.men={x:14,y:yb+Math.round((y0-sh-yb-20)*.4),w:16,h:19};else if(n>150)I.men={x:x0+Math.round(n*.25)+6,y:iy+4,w:16,h:19};
+ // テレビ。背の低い部屋では、台をなくして床に置く
+ {const low=ft-yb<78,bh=33,sth=low?3:12,tw=43,tx=wide?Math.round(cl(I.kagami.x+30,dl+60,c0-50)):Math.round(dl+dw+3+Math.max(0,(c0-6-dl-dw-3-tw)*.55)),ty=y0-sth-bh;M.tv={x:tx,y:ty,w:tw,h:bh+sth,bh,sx:tx+4,sy:ty+4,sw:29,sh:22};if(!wide){const t=Math.max(yb+2,Math.min(iy,ty-8-29));for(const k of['san','kagami','moe'])I[k].y+=t-iy}}
  I.tokei={x:px-43,y:py+10,w:15,h:15};
  I.hako={x:17,y:y0-sh-8,w:12,h:8};I.ningyo={x:sw-20,y:y0-15,w:12,h:14};I.ita={x:6,y:y0-13,w:13,h:10};M.I=I;return M}
 function heya(M){const cv=$('canvas');cv.width=M.w;cv.height=M.h;const x=cv.getContext('2d'),r=pen(x),{w,h,ft,sh,sw,y0,py,px,c0,t1,t2,wx,ww,wy,wh,ex,ey}=M,rn=rnd(7);
@@ -30,7 +32,9 @@ function heya(M){const cv=$('canvas');cv.width=M.w;cv.height=M.h;const x=cv.getC
  // 猫の台。柱では爪とぎができる
  const g='#8f7788',g2='#b59dae',po='#b89670';r(po,c0+9,y0-t1,5,t1);r('#92764f',c0+13,y0-t1,1,t1);r(po,w-17,y0-t2,5,t2);r('#92764f',w-13,y0-t2,1,t2);for(let j=y0-t2+5;j<y0;j+=4)r('#d3b189',w-17,j,4,1);for(let j=y0-t1+5;j<y0;j+=4)r('#d3b189',c0+9,j,4,1);r(g,c0-4,y0-t1,28,5);r(g2,c0-4,y0-t1,28,2);r(g,w-32,y0-t2,32,5);r(g2,w-32,y0-t2,32,2);r(g,c0,y0,w-c0,4);r(g2,c0,y0,w-c0,1);
  // 机
- {const d=M.dk,a=d.x,b=y0-d.h;r('#0003',a+2,y0,d.w-2,2);r('#5a4034',a+3,b+3,4,d.h-3);r('#5a4034',a+d.w-7,b+3,4,d.h-3);r('#72523f',a+3,b+3,1,d.h-3);r('#72523f',a+d.w-7,b+3,1,d.h-3);r('#6b4a3a',a+5,b+3,d.w-10,7);r('#7f5a46',a+15,b+4,20,5);r('#d9ac5c',a+24,b+6,2,1);r('#a07355',a,b,d.w,3);r('#bd8d6a',a,b,d.w,1);r('#5a4034',a+7,y0-6,d.w-14,2)}
+ {const d=M.dk,a=d.x,b=y0-d.h;r('#0003',a+2,y0,d.w-2,2);r('#5a4034',a+3,b+3,4,d.h-3);r('#5a4034',a+d.w-7,b+3,4,d.h-3);r('#72523f',a+3,b+3,1,d.h-3);r('#72523f',a+d.w-7,b+3,1,d.h-3);r('#6b4a3a',a+5,b+3,d.w-10,7);r('#7f5a46',a+d.w/2-10,b+4,20,5);r('#d9ac5c',a+d.w/2-1,b+6,2,1);r('#a07355',a,b,d.w,3);r('#bd8d6a',a,b,d.w,1);r('#5a4034',a+7,y0-6,d.w-14,2)}
+ // テレビ
+ {const T=M.tv,a=T.x,b=T.y,c=b+T.bh;r('#0003',a-1,y0,T.w+2,2);if(T.h-T.bh>4){r('#5a4034',a-2,c+2,T.w+4,2);r('#a07355',a-2,c,T.w+4,2);r('#4d362c',a,c+4,3,y0-c-4);r('#4d362c',a+T.w-3,c+4,3,y0-c-4);r('#3b2a26',a+3,y0-3,T.w-6,2)}else{r('#4d362c',a+3,c,4,y0-c);r('#4d362c',a+T.w-7,c,4,y0-c)}for(let i=0;i<8;i++){r('#9aa0b4',a+T.w/2-2-i*1.100,b-1-i,1,1);r('#9aa0b4',a+T.w/2+1+i*1.300,b-1-i*.8,1,1)}r('#6b4a3a',a+T.w/2-4,b-2,8,2);r('#6e4a38',a,b,T.w,T.bh);r('#8f6349',a,b,T.w,2);r('#57392b',a,c-2,T.w,2);r('#57392b',a+T.w-1,b,1,T.bh);r('#2a2430',a+2,b+2,T.w-11,T.bh-6);r('#3a3342',a+3,b+3,T.w-13,T.bh-8);r('#0c0e16',T.sx,T.sy,T.sw,T.sh);const p=a+T.w-8;r('#8f7a5a',p,b+4,6,T.bh-9);r('#d9c79b',p+1,b+5,4,4);r('#5a4632',p+3,b+5,1,2);r('#d9c79b',p+1,b+11,4,4);r('#5a4632',p+1,b+13,2,1);for(let j=0;j<4;j++)r('#5a4a3a',p+1,b+17+j*2,4,1)}
  // 敷物と座ぶとん
  const ell=(c,a,b)=>{for(let j=-b;j<=b;j++){const q=Math.round(a*Math.sqrt(1-j*j/(b*b||1)));r(c,ex-q,ey+1+j,q*2,1)}},ra=Math.min(w*.4,96),rb=Math.min((h-ft)*.36,26);ell('#74608a',ra,rb);ell('#5e4c73',ra-3,rb-2);ell('#866f9f',ra-8,rb-5);ell('#65527c',ra-10,rb-6);ell('#8a4a52',24,6);ell('#c26a6c',23,5);ell('#d98683',18,3);
  for(const k in M.I)shina(r,k,M.I[k],0);x.clearRect(wx,wy,ww,wh);r('#6e5a63',wx+Math.round(ww/2)-1,wy,2,wh);r('#6e5a63',wx,wy+Math.round(wh*.48),ww,2);return cv}

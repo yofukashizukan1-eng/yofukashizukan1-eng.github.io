@@ -124,6 +124,27 @@ export async function asa(env) {         // 朝に1回（cron）。今日と明�
   const s = (await r.json())[0].timeSeries[0], w = s.areas.find(a => a.area.code === '130010').weathers;
   for (let i = 0; i < Math.min(2, w.length); i++) await env.DB.prepare('INSERT INTO tenki(day,w,h) VALUES(?1,?2,?3) ON CONFLICT(day) DO UPDATE SET w=?2,h=?3').bind(s.timeDefines[i].slice(0, 10), w[i].replace(/[\s　]+/g, ' ').slice(0, 200), yohou(w[i])).run();
 }
+// テレビの「よふかし図鑑」で流す、公開ずみの動画の一覧。YouTubeが公開している新着一覧（RSS）を、日に4回だけ読む
+export const TVCH = [['UCUNyKRnnC-bxFKor_9p8lVg', 'よふかし図鑑']];   // ほかのチャンネル（ASMRなど）は、ここに足す
+export function rss(x) {
+  const u = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+  return [...x.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].map(m => ({ id: m[1].match(/<yt:videoId>([\w-]{11})</)?.[1], t: u(m[1].match(/<title>([^<]*)</)?.[1] || '').slice(0, 120), at: m[1].match(/<published>([^<]*)</)?.[1] || '' })).filter(v => v.id && v.t);
+}
+export async function eizo(env) {
+  for (const [id, nm] of TVCH) {
+    const r = await fetch('https://www.youtube.com/feeds/videos.xml?channel_id=' + id, { headers: { 'user-agent': 'Mozilla/5.0 (compatible; yofukashi-files.com)' } });
+    if (!r.ok) throw new Error('rss ' + r.status);
+    const x = await r.text(); if (!x.includes('<feed')) throw new Error('rss?');
+    const L = rss(x), now = new Date().toISOString();
+    for (const v of L) await env.DB.prepare('INSERT INTO eizo(id,t,at,ch,mita) VALUES(?1,?2,?3,?4,?5) ON CONFLICT(id) DO UPDATE SET t=?2,mita=?5').bind(v.id, v.t, v.at, nm, now).run();
+    if (L.length < 15) await env.DB.prepare('DELETE FROM eizo WHERE ch=? AND mita<?').bind(nm, now).run();   // 非公開にした動画は、一覧からも消す
+  }
+}
+async function tv(q, env, H) {
+  const c = globalThis.caches?.default, key = new URL('/tv', q.url).href, hit = await c?.match(key); if (hit) return hit;
+  const o = await env.DB.prepare('SELECT id,t,ch FROM eizo ORDER BY at DESC LIMIT 30').all(), s = new Response(JSON.stringify({ v: o.results || [] }), { headers: { ...H, 'cache-control': 'public, max-age=1800' } });
+  await c?.put(key, s.clone()); return s;
+}
 async function tenki(q, env, H) {        // しまってある今日の予報を返すだけ
   const c = globalThis.caches?.default, key = new URL('/tenki?' + day(), q.url).href, hit = await c?.match(key); if (hit) return hit;
   const o = await env.DB.prepare('SELECT day,w,h FROM tenki WHERE day=?').bind(day()).first(), s = new Response(JSON.stringify(o || { day: day() }), { headers: { ...H, 'cache-control': 'public, max-age=1800' } });
@@ -138,6 +159,7 @@ export default {
     try {
       if (path === '/ninki' && q.method === 'GET') return await ninki(q, env, H);
       if (path === '/tenki' && q.method === 'GET') return await tenki(q, env, H);
+      if (path === '/tv' && q.method === 'GET') return await tv(q, env, H);
       if (path === '/yomu' && q.method === 'POST') return await yomu(q, env, R);
     } catch (e) { console.log(e.message); return R({ r: 'down' }, 503); }
     if (q.method !== 'POST' || !(biz || path === '/irai')) return R({ r: 'none' }, 404);
@@ -173,7 +195,9 @@ export default {
       return R({ r: 'ok' });
     } catch (e) { console.log(e.message); return R({ r: 'down' }, 503); }
   },
-  async scheduled(_, env) {              // 1日1回、朝5時23分（日本時間）。天気予報の読みこみと片づけ
+  async scheduled(ev, env) {              // 1日1回、朝5時23分（日本時間）。天気予報の読みこみと片づけ
+    try { await eizo(env); } catch (e) { console.log(e.message); }
+    if (ev.cron && ev.cron !== '23 20 * * *') return;   // ほかの時刻は、動画の一覧だけ
     try { await asa(env); } catch (e) { console.log(e.message); }
     const ago = n => new Date(Date.now() - n * 864e5).toISOString();
     await env.DB.batch([env.DB.prepare('DELETE FROM kazu WHERE day<?').bind(ago(2).slice(0, 10)),
