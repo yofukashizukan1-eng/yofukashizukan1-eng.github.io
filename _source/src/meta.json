@@ -3631,5 +3631,15 @@
   "w": 960,
   "h": 1280,
   "b": 0.9
+ },
+ "il_weis": {
+  "title": "File:Johann Adam Weishaupt.jpg",
+  "file": "Johann Adam Weishaupt.jpg",
+  "license": "Public domain",
+  "artist": "Friedrich Rossmässler",
+  "page": "https://commons.wikimedia.org/wiki/File:Johann_Adam_Weishaupt.jpg",
+  "w": 960,
+  "h": 1248,
+  "b": 0.75
  }
 }
