@@ -142,6 +142,15 @@ class Site:
             if x.startswith('> '):
                 m=re.match(r'> (.+?)（([^（）]+)）((?:\[\d+\])*)$',x) or sys.exit(f'{slug}: 引用の行が読めない {x}')
                 b.append(f'<blockquote class="q">{e(m[1])}<small>{e(m[2])}{il(m[3])}</small></blockquote>');continue
+            if x.startswith('### '):b.append(f'<h3 class="h3">{e(x[4:])}</h3>');continue
+            if x.startswith('⇒'):b.append(f'<div class="tu"><b>つまり</b><p>{il(x[1:].strip())}</p></div>');continue
+            if x.startswith('時｜'):          # 年表：時｜いつ｜何が起きたか
+                g=[x]
+                while i<len(L) and L[i].startswith('時｜'):g.append(L[i].rstrip());i+=1
+                b.append('<ol class="tl">'+''.join(f'<li><b>{e(q.split("｜")[1])}</b><span>{il(q.split("｜",2)[2])}</span></li>' for q in g)+'</ol>');continue
+            if x.startswith('問｜'):          # よくある疑問：問｜… の次の行に 答｜…
+                if not L[i].startswith('答｜'):sys.exit(f'{slug}: 問の次に答がない {x}')
+                b.append(f'<div class="qa"><p class="qq0">{il(x[2:])}</p><p>{il(L[i][2:].rstrip())}</p></div>');i+=1;continue
             if x.startswith('|') or x.startswith('- '):
                 g=[x];h=x[0]
                 while i<len(L) and L[i].startswith(h):g.append(L[i]);i+=1
@@ -299,7 +308,7 @@ RQJS='{const M=%s,U=%s,f=document.getElementById("rq"),m=document.getElementById
 VERIFY='0tDk5gE-gH-XwblTTXorEVVOA-96HRpUCHtZ0y1Syjc'  # Search Console の所有確認。消さない
 DESC='都市伝説、陰謀論、ホラー、アングラ、宇宙と深海の最新情報を、出典つきで短くまとめるサイト。きさらぎ駅、ディアトロフ峠事件、ダークウェブの噂などを、すぐ読める形で。'
 SL=[a[0] for a in A];TT={};CN={k:n for k,n,*_ in CATS}
-UPDATED={k:'2026-12-26' for k in 'dyatlov-pass flat-earth-myth moon-landing curse-tablets kisaragi-station hanako nessie kraken dollar-eye atlantis amanoiwayato black-hole space-news-2026-12 deep-sea-2026 dark-web'.split()}  # 記事を直したら日付を変える
+UPDATED={k:'2026-12-26' for k in 'dyatlov-pass flat-earth-myth moon-landing curse-tablets kisaragi-station hanako nessie kraken dollar-eye atlantis amanoiwayato black-hole space-news-2026-12 deep-sea-2026 dark-web'.split()}|{k:'2027-01-01' for k in 'nessie'.split()}  # 記事を直したら日付を変える
 for k in SL:
     TT[k]=open(f'{R}/matome/{k}.txt').readline()[2:].strip()
 FONT='<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">'

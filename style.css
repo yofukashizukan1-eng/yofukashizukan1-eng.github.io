@@ -113,6 +113,11 @@ footer{padding-bottom:96px}}
 @media print{.ak,.mn,.fab,.jun{display:none!important}}
 .hero p.of{font-size:min(15px,3.7vw);color:var(--gold);margin-top:14px}
 
+.ab .h3{font:700 1.12em/1.6 var(--san);margin:1.9em 0 .5em;color:var(--gold)}
+.tu{margin:1.3em 0;padding:14px 18px;background:var(--box);border-radius:12px;border-left:4px solid var(--gold)}.tu b{display:block;font:700 .82em/1.5 var(--san);color:var(--gold)}.tu p{margin:2px 0 0}
+.tl{list-style:none;margin:1.3em 0;padding:0 0 0 18px;border-left:2px solid var(--line)}.tl li{position:relative;margin:0 0 1em;line-height:1.8}.tl li::before{content:"";position:absolute;left:-24px;top:.6em;width:10px;height:10px;border-radius:50%;background:var(--gold)}.tl b{display:block;color:var(--gold);font:700 .92em/1.6 var(--san)}.tl span{display:block}
+.qa{margin:1.2em 0;padding:0 0 .2em;border-bottom:1px solid var(--line)}.qa p{margin:0 0 .8em}.qa .qq0{font-weight:700;padding-left:1.7em;text-indent:-1.7em}.qa .qq0::before{content:"Q　";color:var(--gold)}
+
 /* ミミとコタ、ミニゲーム */
 body{position:relative}
 #mk{position:absolute;inset:0;z-index:12;overflow:hidden;overflow:clip;pointer-events:none}
