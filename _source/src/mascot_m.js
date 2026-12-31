@@ -5,11 +5,14 @@ const DPR=()=>Math.max(1,window.devicePixelRatio||1),unit=()=>{const d=DPR();ret
 const still=matchMedia('(prefers-reduced-motion:reduce)'),store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}};
 Object.assign(C,{r:'#c9574a',R:'#8f3830',q:'#e58a78',x:'#ff3b30',y:'#ffd9c9'});for(const k of'rRqxy')RGB[k]=[1,3,5].map(i=>parseInt(C[k].slice(i,i+2),16));
-// 長押し・タップ・ドラッグを見分ける。長押しになる前に指が動いたら、ふつうのスクロールにゆずる
+// マウスで使っているとき（PC）は、右クリックでも遊べる
+const PC=matchMedia('(hover:hover) and (pointer:fine)').matches,migite=e=>e.pointerType==='mouse'&&(e.button===2||e.button===0&&e.ctrlKey);
+// 長押し・タップ・ドラッグを見分ける。h.right＝右クリック。長押しになる前に指が動いたら、ふつうのスクロールにゆずる
 function press(el,h){let p=null;const end=(e,ok)=>{if(!p||e.pointerId!==p.id)return;clearTimeout(p.tm);const q=p;p=null;h.up&&h.up();if(q.long){h.drop&&h.drop(q.drag,e)}else if(ok&&!q.mv)h.tap&&h.tap(e)};
- el.addEventListener('pointerdown',e=>{if(e.button||p)return;e.stopPropagation();p={id:e.pointerId,x:e.clientX,y:e.clientY,t:e.pointerType};try{el.setPointerCapture(e.pointerId)}catch(_){}h.down&&h.down(e);p.tm=setTimeout(()=>{if(p&&!p.mv){p.long=1;buzz();h.long&&h.long(e)}},h.ms||480)});
+ el.addEventListener('pointerdown',e=>{if(migite(e)){e.preventDefault();e.stopPropagation();h.right&&h.right(e);kick();return}if(e.button||p)return;e.stopPropagation();p={id:e.pointerId,x:e.clientX,y:e.clientY,t:e.pointerType};try{el.setPointerCapture(e.pointerId)}catch(_){}h.down&&h.down(e);p.tm=setTimeout(()=>{if(p&&!p.mv){p.long=1;buzz();h.long&&h.long(e)}},h.ms||480)});
  el.addEventListener('pointermove',e=>{if(!p||e.pointerId!==p.id)return;const far=Math.hypot(e.clientX-p.x,e.clientY-p.y)>9;if(!p.long){if(far&&!p.mv){p.mv=1;clearTimeout(p.tm);if(h.free&&(p.t==='mouse'||h.free())){p.long=1;p.drag=1;h.lift&&h.lift(e)}}if(!p.long)return}if(far&&!p.drag){p.drag=1;h.lift&&h.lift(e)}if(p.drag)h.drag&&h.drag(e)});
- el.addEventListener('pointerup',e=>end(e,true));el.addEventListener('pointercancel',e=>end(e,false));
+ // スマホでは、指を離したあとに「クリック」がもう一度届く。それが、出たばかりの説明の「とじる」を押さないように止める
+ el.addEventListener('touchend',e=>{if(e.cancelable)e.preventDefault()},{passive:false});el.addEventListener('pointerup',e=>end(e,true));el.addEventListener('pointercancel',e=>end(e,false));
  el.addEventListener('touchmove',e=>{if(p&&(p.long||h.free&&h.free()))e.preventDefault()},{passive:false});el.addEventListener('contextmenu',e=>e.preventDefault());el.addEventListener('dragstart',e=>e.preventDefault())}
 class Sprite{constructor(w,cls){this.w=w;this.el=$('div','mks '+cls);this.cv=$('canvas');this.hit=$('i');this.el.append(this.cv,this.hit);w.box.append(this.el);this.x=this.y=this.z=0;this.dir=1;this.key='';this.on=true}
  paint(key,make,flip){if(key===this.key)return;this.key=key;const m=make();m.put(this.cv,flip);this.m=m;const s=this.w.s;this.cv.style.width=m.w*s+'px';this.cv.style.height=m.h*s+'px';let a=99,b=-1,c=99,d=-1;for(let j=0;j<m.h;j++)for(let i=0;i<m.w;i++)if(m.a[j*m.w+i]){const k=flip?m.w-1-i:i;if(k<a)a=k;if(k>b)b=k;if(j<c)c=j;if(j>d)d=j}const h=this.hit.style;h.left=a*s-4+'px';h.top=c*s-4+'px';h.width=(b-a+1)*s+8+'px';h.height=(d-c+1)*s+8+'px'}
@@ -114,13 +117,14 @@ function tick(n){raf=0;tmr=0;if(D.hidden)return;const now=performance.now(),dt=M
 function kick(hot=true){if(D.hidden||![...worlds].some(w=>!w.pause))return;if(hot){if(tmr){clearTimeout(tmr);tmr=0}if(!raf)raf=requestAnimationFrame(tick)}else if(!raf&&!tmr)tmr=setTimeout(()=>{last=performance.now()-60;tick()},90)}
 D.addEventListener('visibilitychange',()=>{if(!D.hidden){last=performance.now();kick()}});
 // 遊びの操作（赤い点・ボール・持ち上げ）。layer の上のタッチを受ける
-function toys(w,layer,menu){let lt=0;const xy=e=>w.xy(e),mk=(k,p)=>{if(w.toy&&w.toy.kind!==k){w.toy.el.remove();w.toy=null}if(!w.toy)w.toy=new Toy(w,k,p.x,p.y);return w.toy};w.newToy=mk;
+function toys(w,layer,menu,right){let lt=0;const xy=e=>w.xy(e),mk=(k,p)=>{if(w.toy&&w.toy.kind!==k){w.toy.el.remove();w.toy=null}if(!w.toy)w.toy=new Toy(w,k,p.x,p.y);return w.toy};w.newToy=mk;
  const mv=e=>{const t=w.toy;if(!t||!t.held)return;const n=performance.now(),p=xy(e);t.to(p.x,p.y,(n-t.mt)/1000);t.mt=n};
- const dn=e=>{if(w.mode==='lift')return;const p=xy(e),t=mk(w.mode==='ball'?'ball':'dot',p);t.held=1;t.idle=0;t.mt=performance.now()-16;t.vx=t.vy=t.vz=0;t.x=p.x;t.to(p.x,p.y,0);t.idle=0;w.awake();kick()},up=()=>{const t=w.toy;if(t&&t.held){t.let();kick()}};
- press(layer,{ms:650,down:dn,long:menu,free:()=>true,up});layer.addEventListener('pointermove',mv)}
+ const dn=e=>{if(w.mode==='lift'||w.mode==='oya')return;const p=xy(e),t=mk(w.mode==='ball'?'ball':'dot',p);t.held=1;t.idle=0;t.mt=performance.now()-16;t.vx=t.vy=t.vz=0;t.x=p.x;t.to(p.x,p.y,0);t.idle=0;w.awake();kick()},up=()=>{const t=w.toy;if(t&&t.held){t.let();kick()}};
+ press(layer,{ms:650,down:dn,long:menu,right:right||menu,free:()=>true,up,tap:e=>w.mode==='oya'&&w.oya&&w.oya(xy(e))});layer.addEventListener('pointermove',mv)}
 // コタの体にさわったとき
-function petCat(w,h){const c=w.cat;press(c.hit,{free:()=>(w.play||w.room)&&w.mode==='lift',tap:()=>h.tap(),lift:e=>{const p=w.xy(e);c.hold();c.z=0;c.show(true);c.x=p.x;c.y=p.y+30*w.s;w.lifting=1;h.lift&&h.lift();kick()},drag:e=>{const p=w.xy(e);c.hv=(c.hv||0)+(p.x-c.x);if(Math.abs(p.x-c.x)>3)c.dir=sg(p.x-c.x);c.x=p.x;c.y=p.y+30*w.s;kick()},drop:(dragged)=>{w.lifting=0;if(dragged)h.drop();else h.long();kick()}})}
+function petCat(w,h){const c=w.cat;press(c.hit,{right:h.right,free:()=>(w.play||w.room)&&w.mode==='lift',tap:()=>h.tap(),lift:e=>{const p=w.xy(e);c.hold();c.z=0;c.show(true);c.x=p.x;c.y=p.y+30*w.s;w.lifting=1;h.lift&&h.lift();kick()},drag:e=>{const p=w.xy(e);c.hv=(c.hv||0)+(p.x-c.x);if(Math.abs(p.x-c.x)>3)c.dir=sg(p.x-c.x);c.x=p.x;c.y=p.y+30*w.s;kick()},drop:(dragged)=>{w.lifting=0;if(dragged)h.drop();else h.long();kick()}})}
 const puff=function(sp,t){if(still.matches&&!this.room)return;const i=$('i','mkz mkn',t),o=sp instanceof Owl;i.style.left=sp.x+(o?12:sp.dir*15)*this.s-(o?0:14)+'px';i.style.top=sp.y-sp.z-(o?32:44)*this.s+'px';this.box.append(i);setTimeout(()=>i.remove(),2100)};
 const zz=function(c,dt){if(still.matches&&!this.room)return;c.zt=(c.zt||0)+dt;if(c.zt>2.4){c.zt=0;const i=$('i','mkz','z');i.style.left=c.x+(c.dir||.5)*14*this.s+'px';i.style.top=c.y-c.z-17*this.s+'px';this.box.append(i);setTimeout(()=>i.remove(),2100)}};
 // ふきだし
-function say(w,sp,text,ms=3600){w.bub&&w.bub.remove();const b=$('div','mkb',text);w.box.append(b);w.bub=b;const s=w.s,bd=w.b(),wd=b.offsetWidth,up=sp instanceof Owl?26*s:34*s;b.style.left=cl(sp.x-wd/2,bd.l+8,bd.r-wd-8)+'px';let y=sp.y-sp.z-up-b.offsetHeight-4;if(y<(w.room?4:scrollY+62))y=sp.y+10;b.style.top=y+'px';clearTimeout(w.bt);w.bt=setTimeout(()=>b.remove(),ms)}
+// kp=1 のせりふ（さわった物の説明など）は、読み終わるまで、ほかのひとりごとで消さない。長い文ほど、長く出す
+function say(w,sp,text,ms=3600,kp){const now=performance.now();if(!kp&&w.kp>now)return;ms=Math.max(ms,1500+text.length*(kp?150:95));w.kp=kp?now+ms:0;w.bub&&w.bub.remove();const b=$('div','mkb',text);w.box.append(b);w.bub=b;const s=w.s,bd=w.b(),wd=b.offsetWidth,up=sp instanceof Owl?26*s:34*s;b.style.left=cl(sp.x-wd/2,bd.l+8,bd.r-wd-8)+'px';let y=sp.y-sp.z-up-b.offsetHeight-4;if(y<(w.room?4:scrollY+62))y=sp.y+10;b.style.top=y+'px';clearTimeout(w.bt);w.bt=setTimeout(()=>b.remove(),ms)}
