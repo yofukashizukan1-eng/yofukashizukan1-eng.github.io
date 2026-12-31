@@ -308,7 +308,7 @@ RQJS='{const M=%s,U=%s,f=document.getElementById("rq"),m=document.getElementById
 VERIFY='0tDk5gE-gH-XwblTTXorEVVOA-96HRpUCHtZ0y1Syjc'  # Search Console の所有確認。消さない
 DESC='都市伝説、陰謀論、ホラー、アングラ、宇宙と深海の最新情報を、出典つきで短くまとめるサイト。きさらぎ駅、ディアトロフ峠事件、ダークウェブの噂などを、すぐ読める形で。'
 SL=[a[0] for a in A];TT={};CN={k:n for k,n,*_ in CATS}
-UPDATED={k:'2026-12-26' for k in 'dyatlov-pass flat-earth-myth moon-landing curse-tablets kisaragi-station hanako nessie kraken dollar-eye atlantis amanoiwayato black-hole space-news-2026-12 deep-sea-2026 dark-web'.split()}|{k:'2027-01-01' for k in 'nessie dyatlov-pass moon-landing kisaragi-station hanako kraken dollar-eye curse-tablets flat-earth-myth atlantis amanoiwayato black-hole'.split()}  # 記事を直したら日付を変える
+UPDATED={k:'2026-12-26' for k in 'dyatlov-pass flat-earth-myth moon-landing curse-tablets kisaragi-station hanako nessie kraken dollar-eye atlantis amanoiwayato black-hole space-news-2026-12 deep-sea-2026 dark-web'.split()}|{k:'2027-01-01' for k in 'nessie dyatlov-pass moon-landing kisaragi-station hanako kraken dollar-eye curse-tablets flat-earth-myth atlantis amanoiwayato black-hole hollow-moon dark-web illuminati'.split()}  # 記事を直したら日付を変える
 for k in SL:
     TT[k]=open(f'{R}/matome/{k}.txt').readline()[2:].strip()
 FONT='<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">'
