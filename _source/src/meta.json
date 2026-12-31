@@ -3641,5 +3641,33 @@
   "w": 960,
   "h": 1248,
   "b": 0.75
+ },
+ "jw_cut": {
+  "title": "二つのダイヤの重さ",
+  "license": "当館で作った図",
+  "artist": "よふかし図書館",
+  "page": "https://yofukashi-files.com/articles/cursed-diamonds/",
+  "b": 0.9
+ },
+ "jw_hope": {
+  "title": "ホープダイヤの持ち主",
+  "license": "当館で作った図",
+  "artist": "よふかし図書館",
+  "page": "https://yofukashi-files.com/articles/cursed-diamonds/",
+  "b": 0.9
+ },
+ "jw_koh": {
+  "title": "コ・イ・ヌールの持ち主",
+  "license": "当館で作った図",
+  "artist": "よふかし図書館",
+  "page": "https://yofukashi-files.com/articles/cursed-diamonds/",
+  "b": 0.9
+ },
+ "jw_flow": {
+  "title": "呪いの話の広がり",
+  "license": "当館で作った図",
+  "artist": "よふかし図書館",
+  "page": "https://yofukashi-files.com/articles/cursed-diamonds/",
+  "b": 0.9
  }
 }

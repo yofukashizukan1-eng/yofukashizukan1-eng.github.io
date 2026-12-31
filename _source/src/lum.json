@@ -32,5 +32,9 @@
 "er_columbus": 0.9,
 "er_flatmodel": 0.9,
 "er_row": 0.5,
-"dt_russia": 0.5
+"dt_russia": 0.5,
+"jw_cut": 0.9,
+"jw_flow": 0.9,
+"jw_hope": 0.9,
+"jw_koh": 0.9
 }
