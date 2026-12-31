@@ -119,8 +119,8 @@ D.addEventListener('visibilitychange',()=>{if(!D.hidden){last=performance.now();
 // 遊びの操作（赤い点・ボール・持ち上げ）。layer の上のタッチを受ける
 function toys(w,layer,menu,right){let lt=0;const xy=e=>w.xy(e),mk=(k,p)=>{if(w.toy&&w.toy.kind!==k){w.toy.el.remove();w.toy=null}if(!w.toy)w.toy=new Toy(w,k,p.x,p.y);return w.toy};w.newToy=mk;
  const mv=e=>{const t=w.toy;if(!t||!t.held)return;const n=performance.now(),p=xy(e);t.to(p.x,p.y,(n-t.mt)/1000);t.mt=n};
- const dn=e=>{if(w.mode==='lift'||w.mode==='oya')return;const p=xy(e),t=mk(w.mode==='ball'?'ball':'dot',p);t.held=1;t.idle=0;t.mt=performance.now()-16;t.vx=t.vy=t.vz=0;t.x=p.x;t.to(p.x,p.y,0);t.idle=0;w.awake();kick()},up=()=>{const t=w.toy;if(t&&t.held){t.let();kick()}};
- press(layer,{ms:650,down:dn,long:menu,right:right||menu,free:()=>true,up,tap:e=>w.mode==='oya'&&w.oya&&w.oya(xy(e))});layer.addEventListener('pointermove',mv)}
+ const dn=e=>{if(w.mode==='lift'||w.mode==='oya'||w.mode==='te')return;const p=xy(e),t=mk(w.mode==='ball'?'ball':'dot',p);t.held=1;t.idle=0;t.mt=performance.now()-16;t.vx=t.vy=t.vz=0;t.x=p.x;t.to(p.x,p.y,0);t.idle=0;w.awake();kick()},up=()=>{const t=w.toy;if(t&&t.held){t.let();kick()}};
+ press(layer,{ms:650,down:dn,long:menu,right:right||menu,free:()=>true,up,tap:e=>w.mode==='oya'?w.oya&&w.oya(xy(e)):w.mode==='te'&&w.te&&w.te(xy(e))});layer.addEventListener('pointermove',mv)}
 // コタの体にさわったとき
 function petCat(w,h){const c=w.cat;press(c.hit,{right:h.right,free:()=>(w.play||w.room)&&w.mode==='lift',tap:()=>h.tap(),lift:e=>{const p=w.xy(e);c.hold();c.z=0;c.show(true);c.x=p.x;c.y=p.y+30*w.s;w.lifting=1;h.lift&&h.lift();kick()},drag:e=>{const p=w.xy(e);c.hv=(c.hv||0)+(p.x-c.x);if(Math.abs(p.x-c.x)>3)c.dir=sg(p.x-c.x);c.x=p.x;c.y=p.y+30*w.s;kick()},drop:(dragged)=>{w.lifting=0;if(dragged)h.drop();else h.long();kick()}})}
 const puff=function(sp,t){if(still.matches&&!this.room)return;const i=$('i','mkz mkn',t),o=sp instanceof Owl;i.style.left=sp.x+(o?12:sp.dir*15)*this.s-(o?0:14)+'px';i.style.top=sp.y-sp.z-(o?32:44)*this.s+'px';this.box.append(i);setTimeout(()=>i.remove(),2100)};

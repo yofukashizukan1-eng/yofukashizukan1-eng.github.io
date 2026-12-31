@@ -99,6 +99,7 @@ function mimi(st,q={}){const m=new Pix(OW,OH),x=13,y=9+(q.dy||0),f=st==='u'||st=
  if(q.pf)for(let j=11;j<18;j++){m.p(x-1,y+j,'d');m.p(x+17,y+j,'d')}
  if(!q.bk)for(const ex of[4,11]){const cx=x+ex+tl+px0,cy=y+6+hy;if(q.bl||q.pr){m.p(cx-1,cy,'m');m.p(cx,cy+1,'m');m.p(cx+1,cy+1,'m');m.p(cx+2,cy,'m');continue}for(let j=-1;j<=2;j++)for(let i=-1;i<=2;i++)if(!((i===-1||i===2)&&(j===-1||j===2)))m.p(cx+i,cy+j,'g');const lx=q.lx||0,ly=q.ly||0,px=cx+(lx>0?1:lx<0?-1:0),py=cy+(ly>0?1:ly<0?-1:0);for(const[a,b]of[[0,0],[1,0],[0,1],[1,1]])m.p(px+a,py+b,'p');m.p(px,py,'w')}
  if(q.ang&&!q.bk)for(const[ex,d]of[[4,1],[11,-1]])for(let i=-2;i<=3;i++){const a=d>0?i:1-i,cx=x+ex+tl+px0,cy=y+6+hy;m.p(cx+i,cy-3+Math.floor((a+2)*.55),'d');m.p(cx+i,cy-4+Math.floor((a+2)*.55),'d')}
+ if(q.wor&&!q.bk)for(const[ex,d]of[[4,1],[11,-1]])for(let i=-2;i<=3;i++){const a=d>0?i:1-i;m.p(x+ex+tl+px0+i,y+6+hy-2-Math.floor((a+2)*.6),'d')}
  if(f||q.grab){m.p(x+5,y+20,'g');m.p(x+6,y+20,'g');m.p(x+10,y+20,'g');m.p(x+11,y+20,'g');if(q.grab){m.p(x+5,y+21,'g');m.p(x+11,y+21,'g');m.p(x+6,y+22,'g');m.p(x+10,y+22,'g')}}
  else{for(const i of[4,5,6,10,11,12])m.p(x+i,y+20+(q.fo&&(i>7)===(q.fo>0)?-1:0),'g')}
  if(q.wv){for(let k=0;k<5;k++)m.seg(x+16,y+12-k*.6,x+20+k*.4,y+6-k,1,.8,'d')}
