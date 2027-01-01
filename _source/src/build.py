@@ -57,8 +57,14 @@ class Site:
             return f'https://thumb.wikimedia.org/wikipedia/commons/thumb/{a}/960px-{t}' if m['w']==960 else f'https://upload.wikimedia.org/wikipedia/commons/{a}'
         if not os.path.exists(f'{R}/src/img/{n}.jpg'):sys.exit(f'画像が無い: {n}')
         return f'{s.r}img/{n}.jpg'
+    def TH(s,k,w=250):                  # 小さく出す場所では、小さい絵を読みこむ（Commonsで作れる幅は 250・330・500・960）
+        m=META.get(k,{})
+        if 'file' not in m or m['w']<=w:return s.I(k)
+        u=s.I(k)
+        if '/960px-' in u:return u.replace('/960px-',f'/{w}px-')
+        return u.replace('/commons/','/commons/thumb/').replace('upload.wikimedia','thumb.wikimedia')+f'/{w}px-'+u.rsplit('/',1)[1]
     def fig(s,k,cap,lazy=True):
-        return f'<figure><img src="{s.I(k)}"{B(k)} alt="{e(cap)}"{" loading=lazy" if lazy else ""}><figcaption>{e(cap)}<br>画像：{credit(k)}</figcaption></figure>'
+        return f'<figure><img src="{s.I(k)}"{B(k)} alt="{e(cap)}"{" loading=lazy" if lazy else " fetchpriority=high"}><figcaption>{e(cap)}<br>画像：{credit(k)}</figcaption></figure>'
     def long(s,a):                      # くわしい記録（content/ の長文）。(本文, 資料) を返す
         slug=a[0];T=open(f'{R}/content/{slug}.txt').read();P=slug+'-'
         lines=[x for x in T.split('\n')];t=lines[0][2:];h,_,sub=t.partition('　')
@@ -172,12 +178,16 @@ class Site:
         if len(ld)!=1:sys.exit(f'{slug}: 先頭の画像（要点と最初の「## 」の間に1枚）が無い')
         if len(seen)<6:print('画像が少ない（6枚より下）',slug,len(seen))
         mi=max(1,round(len(T.split('## 参考資料')[0])/500))
+        kz=''
+        if slug in KQ:
+            k=f'{P}quiz';kz=f'<section class="kz"><h2 id="{k}">ミミの3問クイズ</h2><div class="kq" data-q="{e(json.dumps(KQ[slug],ensure_ascii=False))}" data-i="{s.I("kao_mimi")}|{s.I("kao_kota")}"></div></section>'
+            z=[n for n,q in enumerate(s.ch) if q[1]=='もっとくわしい記録'];s.ch.insert(z[0] if z else len(s.ch),(k,'ミミの3問クイズ'))
         k=f'{P}src';s.ch.append((k,'参考資料'));sr=f'<h2 id="{k}">参考資料</h2><ol class="src">{"".join(src)}</ol>'
         hr=HERO.get(slug);H=s.fig(hr[0],hr[1],False) if hr and hr[0] not in seen else ''
         o=([q for q in A if q[1]==cat and q[0]!=slug]+[q for q in A if q[1]!=cat])[:4]
         up=f'　{jd(UPDATED[slug])}更新' if slug in UPDATED else ''
         pt='<div class="pts"><b>ざっくり言うと</b><ul>'+''.join(f'<li>{e(q)}</li>' for q in pts)+f'</ul><a href="#{P}kt" data-j>先に結論を読む</a></div>'
-        return f'<article class="art"><header class="ah"><div class="in"><a class="chip" href="{s.L(cat)}">{CN[cat]}</a><h1>{e(t)}</h1><p class="ds">{e(L[1])}</p><p class="m">{jd(date)}公開{up}　約{mi}分</p></div></header><div class="ab">{ld[0]}{s.video(slug)}{pt}{H}{s.ads(b,slug)}{lg}{sr}<h2>次に読む</h2><div class="rows">{"".join(s.row(q) for q in o)}</div>{s.sns()}</div></article>'
+        return f'<article class="art"><header class="ah"><div class="in"><a class="chip" href="{s.L(cat)}">{CN[cat]}</a><h1>{e(t)}</h1><p class="ds">{e(L[1])}</p><p class="m">{jd(date)}公開{up}　約{mi}分</p><div class="sh" hidden><button type="button" class="at" aria-pressed="false">あとで読む</button><span aria-live="polite"></span></div><div class="tz" hidden></div></div></header><div class="ab">{ld[0]}{s.video(slug)}{pt}{H}{s.ads(b,slug)}{kz}{lg}{sr}<h2>次に読む</h2><div class="rows">{"".join(s.row(q) for q in o)}</div>{s.sns()}</div></article>'
     def ads(s,b,slug):                  # 広告の枠。本文の中ほどに1つだけ。data.py の ADS が空のあいだと、NOAD の記事には出さない
         if not ADS or slug in NOAD:return ''.join(b)
         h=[i for i,x in enumerate(b) if x.startswith('<h2')];n=h[len(h)//2]
@@ -189,11 +199,13 @@ class Site:
         return f'<p class="soon">この題材の動画は準備中です。公開したら、ここで見られるようになります。<a href="{YT}">YouTubeチャンネル</a></p>' if slug in [q[2] for q in VID] else ''
     def sns(s):
         return f'<div class="sns"><p>新しい動画と記事は、こちらから。</p><a href="{YT}?sub_confirmation=1">{IC["play"]}YouTubeで登録する</a>'+(f'<a href="{X}">{IC["x"]}Xをフォローする</a>' if X else '')+s.ask()+'</div>'
-    def plate(s,a):
-        return f'<img src="{s.I(a[3])}"{B(a[3])} alt="" loading="lazy">' if a[3] in META else svg(a[3])
+    def plate(s,a,big=False):
+        if a[3] not in META:return svg(a[3])
+        k=a[3];m=META[k];ss=f' srcset="{s.TH(k,330)} 330w, {s.TH(k,500)} 500w, {s.I(k)} {m["w"]}w" sizes="(max-width:760px) calc(100vw - 36px), 360px"' if big and 'file' in m and m['w']>500 else ''
+        return f'<img src="{s.TH(k,500 if big else 250)}"{ss}{B(k)} alt="" loading="lazy">'
     def row(s,a,ds=False):return f'<a class="row" href="{s.L(a[0])}"><span class="pl">{s.plate(a)}</span><span><b>{e(TT[a[0]])}</b>{f"<i>{e(a[4])}</i>" if ds else ""}<small>{CN[a[1]]}　{jd(a[5])}{"　動画あり" if a[0] in VIDEO else ""}</small></span></a>'
     def card(s,a):
-        return f'<a class="card" href="{s.L(a[0])}"><span class="pl">{s.plate(a)}</span><h3>{e(TT[a[0]])}</h3><p>{e(a[4])}</p><small>{CN[a[1]]}　{jd(a[5])}</small></a>'
+        return f'<a class="card" href="{s.L(a[0])}"><span class="pl">{s.plate(a,True)}</span><h3>{e(TT[a[0]])}</h3><p>{e(a[4])}</p><small>{CN[a[1]]}　{jd(a[5])}</small></a>'
     def li(s,x):return ''.join(f'<li><b>{e(a)}</b><span>{e(b)}</span></li>' for a,b in x)
     def vids(s):return ''.join(f'<li><b>{e(a)}</b><span>{e(b)}</span>'+(f'<a href="{s.L(k)}">{"動画と記事を見る" if k in VIDEO else "先に記事を読む"}</a>' if k else '<i>記事は準備中</i>')+'</li>' for a,b,k in VID)
     def cats(s,no=''):return '<div class="cats">'+''.join(f'<a href="{s.L(k)}">{svg(ic)}<b>{n}</b></a>' for k,n,d,ic in CATS if k!=no)+(f'<a href="{s.L("articles")}">{IC["book"]}<b>すべての記事</b></a>' if no!='articles' else '')+'</div>'
@@ -203,6 +215,7 @@ class Site:
     def home(s):                        # 表紙は「種類」「おすすめ」「新しい記事」だけ。ほかのページへは左上のメニューから
         n=A[:];n.sort(key=lambda a:a[5],reverse=True);o=sorted(A,key=rank)[:3]
         return f'''<section class="hero"><div class="in"><div><h1>よふかし<br>図書館</h1><p class="of">YouTubeチャンネル「よふかし図鑑」の公式サイト</p><p>気になる噂や事件を、記録と写真で最後まで調べて、答えを出すまとめサイトです。</p></div><figure><img src="{s.I('hero')}"{B('hero')} alt="空の端から顔を出し、その向こうの仕組みをのぞく旅人の版画" width="1280" height="1072"></figure></div></section>
+<section class="sec" id="shiori" hidden><div class="in"><h2>しおり</h2><ol class="si"></ol></div></section>
 <section class="sec"><div class="in"><h2>種類からえらぶ</h2>{s.cats()}</div></section>
 <section class="sec"><div class="in"><h2>はじめての人におすすめ</h2><div class="shelf">{''.join(s.card(a) for a in o)}</div><a class="btn" href="{s.L('articles')}{'' if s.spa else '?jun=osusume'}">おすすめ順で見る</a></div></section>
 <section class="sec"><div class="in"><h2>新しい記事</h2>{s.ls(n[:6],False)}<a class="btn" href="{s.L('articles')}">すべての記事を見る</a></div></section>'''+(f'''<section class="sec"><div class="in"><h2>動画で見る</h2>{s.movie()}</div></section>''' if VIDEO else f'<section class="sec"><div class="in">{s.sns()}</div></section>')
@@ -262,7 +275,7 @@ class Site:
 <h2>画像</h2><p>写真と図版は、パブリックドメインか、クリエイティブ・コモンズなどの条件で自由に使える画像です。一部はWikimedia Commonsから直接表示しています。作者と利用条件は、画像の下に書いています。大きさや色を変えたものがあります。表紙の版画は「フラマリオン版画」（パブリックドメイン、色を加工）です。線画のアイコンは<a href="https://openmoji.org/">OpenMoji</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>、色を変更）です。</p><p>一覧の図版：{'／'.join(credit(a[3]) for a in A if a[3] in META)}</p>
 <h2>読む方へのお願い</h2><p>記事には、実際に亡くなった方や、そのご家族がいる出来事が出てきます。登場する人や関係者への誹謗中傷はおやめください。</p>
 <h2>訂正</h2><p>誤りが見つかったときは、記事を直し、改訂した日を記します。間違いのご指摘や調べてほしい話は、{f'<a href="{s.L("request")}">題材の依頼</a>のページか、' if IRAI else ''}<a href="{YT}">YouTubeチャンネル</a>の動画のコメント欄へお寄せください。</p>
-<h2 id="{'about-' if s.spa else ''}privacy">プライバシー</h2><p>'''+('記事の途中に、Google AdSenseの広告を載せています。Googleなどの広告配信事業者がクッキーを使い、ほかのサイトを見た記録などに合わせた広告を出すことがあります。<a href="https://adssettings.google.com/">Googleの広告設定</a>で止められます。くわしくは<a href="https://policies.google.com/technologies/ads?hl=ja">Googleの説明</a>をご覧ください。会員登録はありません。' if ADS else 'このサイト自体には、広告と会員登録はありません。')+('入力する所は「題材の依頼」と「企業・団体の方へ」のページだけです。' if IRAI else '入力フォームもありません。')+('一覧の「人気順」のために、記事が読まれた回数を数えています。記事を10秒以上開くと、その記事の回数が1つ増えます。だれが読んだかは記録しません。同じ人を何度も数えないように、その日に数えた記事の名前をお使いの端末の中に、1日だけ使える符号を受け取り口（Cloudflare）に置きます。IPアドレスそのものは記録しません。' if IRAI else '')+f'''「あかり」で選んだ設定と、ミニゲームの最高記録は、お使いの端末の中にだけ保存されます。サイトを置いているGitHub（GitHub Pages）と、文字の書体を配信するGoogle Fonts、一部の写真を配信するWikimedia Commonsには、表示のためにIPアドレスなどの通信情報が送られます。YouTubeの動画を載せたページでは、YouTube（Google）にも通信情報が送られ、クッキーが使われることがあります。</p>'''+(f'<p><a href="{s.L("request")}">題材の依頼</a>から送られた内容は、Cloudflareのサービスで受け取り、確認します。くわしくはそのページに書いています。</p>' if IRAI else '')+f'''</div></section>'''
+<h2 id="{'about-' if s.spa else ''}privacy">プライバシー</h2><p>'''+('記事の途中に、Google AdSenseの広告を載せています。Googleなどの広告配信事業者がクッキーを使い、ほかのサイトを見た記録などに合わせた広告を出すことがあります。<a href="https://adssettings.google.com/">Googleの広告設定</a>で止められます。くわしくは<a href="https://policies.google.com/technologies/ads?hl=ja">Googleの説明</a>をご覧ください。会員登録はありません。' if ADS else 'このサイト自体には、広告と会員登録はありません。')+('入力する所は「題材の依頼」と「企業・団体の方へ」のページだけです。' if IRAI else '入力フォームもありません。')+('一覧の「人気順」のために、記事が読まれた回数を数えています。記事を10秒以上開くと、その記事の回数が1つ増えます。だれが読んだかは記録しません。同じ人を何度も数えないように、その日に数えた記事の名前をお使いの端末の中に、1日だけ使える符号を受け取り口（Cloudflare）に置きます。IPアドレスそのものは記録しません。' if IRAI else '')+f'''「あかり」で選んだ設定、しおり（読んでいた場所と「あとで読む」の記事）、ミニゲームの最高記録は、お使いの端末の中にだけ保存されます。サイトを置いているGitHub（GitHub Pages）と、文字の書体を配信するGoogle Fonts、一部の写真を配信するWikimedia Commonsには、表示のためにIPアドレスなどの通信情報が送られます。YouTubeの動画を載せたページでは、YouTube（Google）にも通信情報が送られ、クッキーが使われることがあります。</p>'''+(f'<p><a href="{s.L("request")}">題材の依頼</a>から送られた内容は、Cloudflareのサービスで受け取り、確認します。くわしくはそのページに書いています。</p>' if IRAI else '')+f'''</div></section>'''
         for a in A:yield a[0],TT[a[0]]+'｜よふかし図書館',a[4],s.article(a)
     def top(s,cur='',ch=None):          # 左上の三本線＝全ページへのメニュー。ch=記事の章（目次）。スマホでは右下にも同じボタンを出す
         def a(k,t,ic='',n=''):return f'<a href="{s.L(k)}"{" aria-current=page" if k==cur else ""}>{ic}<span>{t}</span>{f"<small>{n}</small>" if n else ""}</a>'
@@ -312,7 +325,7 @@ SL=[a[0] for a in A];TT={};CN={k:n for k,n,*_ in CATS}
 UPDATED={k:'2026-12-26' for k in 'dyatlov-pass flat-earth-myth moon-landing curse-tablets kisaragi-station hanako nessie kraken dollar-eye atlantis amanoiwayato black-hole space-news-2026-12 deep-sea-2026 dark-web'.split()}|{k:'2027-01-01' for k in 'nessie dyatlov-pass moon-landing kisaragi-station hanako kraken dollar-eye curse-tablets flat-earth-myth atlantis amanoiwayato black-hole hollow-moon dark-web illuminati freemason deep-sea-2026 deep-sea-giants space-news-2026-12'.split()}  # 記事を直したら日付を変える
 for k in SL:
     TT[k]=open(f'{R}/matome/{k}.txt').readline()[2:].strip()
-FONT='<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">'
+FONT='<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://thumb.wikimedia.org"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">'
 CSS=open(R+'/src/style.css').read()+open(R+'/src/mascot.css').read()
 # ミミとコタ（絵 e、動き m、ページ p、ミニゲーム g、開始 z）を1本にまとめる。記事の表示が終わってから読みこむ
 MJ='/* よふかし図書館：ミミとコタ */(()=>{"use strict";\n'+''.join(open(f'{R}/src/mascot_{k}.js').read() for k in 'empgz')+'})();';MV=hashlib.md5(MJ.encode()).hexdigest()[:8]
@@ -331,6 +344,16 @@ def quiz():                             # quiz.txt をミニゲームの問題�
         else:assert len({a,*c[2:5]})==4,f'quiz.txt {i}行目：選択肢が重なっています';d.update(a=a,w=c[2:5],f=f)
         z['h' if h else 'k'].append({k:v for k,v in d.items() if v!=''})
     return json.dumps(z,ensure_ascii=False,separators=(',',':'))
+def kiji_quiz():                        # kiji_quiz.txt を、記事の終わりの3問クイズにする
+    z={};k=None
+    for i,l in enumerate(open(R+'/src/kiji_quiz.txt').read().split('\n'),1):
+        l=l.strip()
+        if not l or l[0]=='＃':continue
+        if l[0]=='#':k=l[1:].strip();assert k in SL and k not in z,f'kiji_quiz.txt {i}行目：記事 {k}';assert k not in NOAD,f'kiji_quiz.txt：{k} は実際の事件なので、クイズを付けない';z[k]=[];continue
+        c=[x.strip() for x in l.split('|')];assert len(c)==7 and all(c) and len(set(c[1:4]))==3,f'kiji_quiz.txt {i}行目：形がちがいます';z[k].append(c)
+    for k,v in z.items():assert len(v)==3,f'kiji_quiz.txt：{k} は3問にする'
+    return z
+KQ=kiji_quiz();SJS=open(R+'/src/shiori.js').read()
 QJ=quiz();QH=hashlib.md5(QJ.encode()).hexdigest()[:8]
 CV=hashlib.md5(CSS.encode()).hexdigest()[:8]   # 見た目を直したら番号が変わり、古い控えが使われない
 shutil.rmtree(R+'/out',ignore_errors=True)
@@ -363,7 +386,7 @@ for k,t,d,b0 in [(k,t,d,None) for k,t,d,_ in (setattr(s,'r','') or s.pages())]:
     if BASE:og+=f'<link rel="alternate" type="application/rss+xml" title="よふかし図書館" href="{BASE}feed.xml">'
     if ADS:og+=f'<meta name="google-adsense-account" content="{ADS[0]}">'+(f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADS[0]}" crossorigin="anonymous"></script>' if k in SL and k not in NOAD else '')
     if VERIFY and not k:og+=f'<meta name="google-site-verification" content="{VERIFY}">'
-    h=f'<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{EARLY}<title>{e(t)}</title><meta name="description" content="{e(d)}">{og}<link rel="icon" href="{s.r}img/icon.jpg">{FONT}<link rel="stylesheet" href="{s.r}style.css?v={CV}"></head><body{f' data-k="{k}"' if k in SL else ' data-mk="off"' if k in('request','business') else ''}>{s.top(k,s.ch if k in SL else None)}<main>{b}</main>{s.foot()}<script>{AKJS}{LSJS}</script><script defer src="{s.r}mascot.js?v={MV}" data-r="{s.r}" data-q="{QH}" data-o="{RV}"></script></body></html>'
+    h=f'<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{EARLY}<title>{e(t)}</title><meta name="description" content="{e(d)}">{og}<link rel="icon" href="{s.r}img/icon.jpg">{FONT}<link rel="stylesheet" href="{s.r}style.css?v={CV}"></head><body{f' data-k="{k}" data-t="{e(TT[k])}" data-th="{s.TH(im) if "file" in META[im] else BASE+"img/"+im+".jpg"}"' if k in SL else ' data-mk="off"' if k in('request','business') else ''}>{s.top(k,s.ch if k in SL else None)}<main>{b}</main>{s.foot()}<script>{AKJS}{LSJS}{SJS}</script><script defer src="{s.r}mascot.js?v={MV}" data-r="{s.r}" data-q="{QH}" data-o="{RV}"></script></body></html>'
     os.makedirs(O+path,exist_ok=True);open(O+path+'index.html','w').write(h);al+=h
 prune(O.rstrip('/'),al)
 if BASE:
