@@ -3906,5 +3906,56 @@
   "artist": "よふかし図書館",
   "page": "https://yofukashi-files.com/articles/antikythera/",
   "b": 0.9
+ },
+ "oa_navy": {
+  "title": "File:Giant Oarfish.jpg",
+  "file": "Giant Oarfish.jpg",
+  "license": "Public domain",
+  "artist": "Wm. Leo Smith（アメリカ海軍『All Hands』1997年4月号）",
+  "page": "https://commons.wikimedia.org/wiki/File:Giant_Oarfish.jpg",
+  "w": 960,
+  "h": 341,
+  "b": 0.85
+ },
+ "oa_berm": {
+  "title": "File:Giant oarfish bermuda beach 1860.jpg",
+  "file": "Giant oarfish bermuda beach 1860.jpg",
+  "license": "Public domain",
+  "artist": "『Harper's Weekly』（1860年3月3日）",
+  "page": "https://commons.wikimedia.org/wiki/File:Giant_oarfish_bermuda_beach_1860.jpg",
+  "w": 960,
+  "h": 429,
+  "b": 0.55
+ },
+ "oa_namazu": {
+  "title": "File:Takemikazuchi-pins-Namazu-with-Kaname-ishi-spirit-stone-1855.png",
+  "file": "Takemikazuchi-pins-Namazu-with-Kaname-ishi-spirit-stone-1855.png",
+  "license": "Public domain",
+  "artist": "作者不明（1855年）",
+  "page": "https://commons.wikimedia.org/wiki/File:Takemikazuchi-pins-Namazu-with-Kaname-ishi-spirit-stone-1855.png",
+  "w": 960,
+  "h": 1404,
+  "b": 0.65
+ },
+ "oa_dots": {
+  "title": "336件の記録と地震",
+  "license": "当館で作った図",
+  "artist": "よふかし図書館",
+  "page": "https://yofukashi-files.com/articles/oarfish-quake/",
+  "b": 0.9
+ },
+ "oa_toyama": {
+  "title": "富山湾のリュウグウノツカイの記録",
+  "license": "当館で作った図",
+  "artist": "よふかし図書館",
+  "page": "https://yofukashi-files.com/articles/oarfish-quake/",
+  "b": 0.9
+ },
+ "oa_chance": {
+  "title": "地震が起きる割合",
+  "license": "当館で作った図",
+  "artist": "よふかし図書館",
+  "page": "https://yofukashi-files.com/articles/oarfish-quake/",
+  "b": 0.9
  }
 }
