@@ -3779,5 +3779,132 @@
   "w": 960,
   "h": 721,
   "b": 0.8
+ },
+ "ak_main": {
+  "title": "File:NAMA Machine d'Anticythère 1.jpg",
+  "file": "NAMA Machine d'Anticythère 1.jpg",
+  "license": "CC BY 2.5",
+  "artist": "Marsyas",
+  "page": "https://commons.wikimedia.org/wiki/File:NAMA_Machine_d'Anticythère_1.jpg",
+  "w": 960,
+  "h": 856,
+  "b": 0.85
+ },
+ "ak_dive": {
+  "title": "File:Antikes Wrack von Antikythera 01.png",
+  "file": "Antikes Wrack von Antikythera 01.png",
+  "license": "Public domain",
+  "artist": "作者不明（1900〜01年）",
+  "page": "https://commons.wikimedia.org/wiki/File:Antikes_Wrack_von_Antikythera_01.png",
+  "w": 936,
+  "h": 780,
+  "b": 0.7
+ },
+ "ak_mykali": {
+  "title": "File:Antikes Wrack von Antikythera 03.jpg",
+  "file": "Antikes Wrack von Antikythera 03.jpg",
+  "license": "Public domain",
+  "artist": "作者不明（1900〜01年）",
+  "page": "https://commons.wikimedia.org/wiki/File:Antikes_Wrack_von_Antikythera_03.jpg",
+  "w": 783,
+  "h": 800,
+  "b": 0.7
+ },
+ "ak_ephebe": {
+  "title": "File:Antikythera Ephebe Portrait.jpg",
+  "file": "Antikythera Ephebe Portrait.jpg",
+  "license": "CC BY 4.0",
+  "artist": "Nikos Kitsakis",
+  "page": "https://commons.wikimedia.org/wiki/File:Antikythera_Ephebe_Portrait.jpg",
+  "w": 960,
+  "h": 1200,
+  "b": 0.7
+ },
+ "ak_small": {
+  "title": "File:Mechanism of Antikythera, 150-100 BC, NAMA, 191431.jpg",
+  "file": "Mechanism of Antikythera, 150-100 BC, NAMA, 191431.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Zde",
+  "page": "https://commons.wikimedia.org/wiki/File:Mechanism_of_Antikythera,_150-100_BC,_NAMA,_191431.jpg",
+  "w": 960,
+  "h": 640,
+  "b": 0.7
+ },
+ "ak_model": {
+  "title": "File:Antikythera mechanism clockface, 1st-2nd century BC, Greece (model).jpg",
+  "file": "Antikythera mechanism clockface, 1st-2nd century BC, Greece (model).jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Gts-tg",
+  "page": "https://commons.wikimedia.org/wiki/File:Antikythera_mechanism_clockface,_1st-2nd_century_BC,_Greece_(model).jpg",
+  "w": 960,
+  "h": 1280,
+  "b": 0.8
+ },
+ "ak_fragc": {
+  "title": "File:Antikythera Fragment C (Front).webp",
+  "file": "Antikythera Fragment C (Front).webp",
+  "license": "CC BY 4.0",
+  "artist": "Logg Tandy",
+  "page": "https://commons.wikimedia.org/wiki/File:Antikythera_Fragment_C_(Front).webp",
+  "w": 960,
+  "h": 960,
+  "b": 0.9
+ },
+ "ak_fragb": {
+  "title": "File:Antikythera Fragment B (Front).webp",
+  "file": "Antikythera Fragment B (Front).webp",
+  "license": "CC BY 4.0",
+  "artist": "Logg Tandy",
+  "page": "https://commons.wikimedia.org/wiki/File:Antikythera_Fragment_B_(Front).webp",
+  "w": 960,
+  "h": 960,
+  "b": 0.9
+ },
+ "ak_front": {
+  "title": "File:Antikythera Mechanism front panel - Freeth and Jones 2012.svg",
+  "file": "Antikythera Mechanism front panel - Freeth and Jones 2012.svg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Tomisti",
+  "page": "https://commons.wikimedia.org/wiki/File:Antikythera_Mechanism_front_panel_-_Freeth_and_Jones_2012.svg",
+  "w": 960,
+  "h": 1612,
+  "b": 0.7
+ },
+ "ak_back": {
+  "title": "File:Antikythera Mechanism back panel - Freeth and Jones 2012.svg",
+  "file": "Antikythera Mechanism back panel - Freeth and Jones 2012.svg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Tomisti",
+  "page": "https://commons.wikimedia.org/wiki/File:Antikythera_Mechanism_back_panel_-_Freeth_and_Jones_2012.svg",
+  "w": 960,
+  "h": 1612,
+  "b": 0.7
+ },
+ "ak_west": {
+  "title": "File:Cicero Discovering the Tomb of Archimedes by Benjamin West.jpeg",
+  "file": "Cicero Discovering the Tomb of Archimedes by Benjamin West.jpeg",
+  "license": "Public domain",
+  "artist": "Benjamin West",
+  "page": "https://commons.wikimedia.org/wiki/File:Cicero_Discovering_the_Tomb_of_Archimedes_by_Benjamin_West.jpeg",
+  "w": 960,
+  "h": 660,
+  "b": 0.9
+ },
+ "ak_dondi": {
+  "title": "File:De Dondi Clock Price 1959 8.png",
+  "file": "De Dondi Clock Price 1959 8.png",
+  "license": "Public domain",
+  "artist": "Derek J. de Solla Price",
+  "page": "https://commons.wikimedia.org/wiki/File:De_Dondi_Clock_Price_1959_8.png",
+  "w": 960,
+  "h": 936,
+  "b": 0.6
+ },
+ "ak_gear": {
+  "title": "歯車の計算とピンと溝",
+  "license": "当館で作った図",
+  "artist": "よふかし図書館",
+  "page": "https://yofukashi-files.com/articles/antikythera/",
+  "b": 0.9
  }
 }

@@ -18,6 +18,7 @@ ADS=()  # 広告（AdSense）。審査に通ったら ('ca-pub-番号','広告�
 NOAD=['epstein-files','dark-web','dyatlov-pass','freemason']  # 広告を出さない記事（犯罪や、実際に亡くなった人の話）
 X=''   # Xのアカウントができたら https://x.com/名前 を入れる。全ページに道が出る
 A=[
+('antikythera','rekishi','古代の技術','ak_main','沈没船から出た歯車。何を計算し、どこまで正確だったのか。','2027-01-01'),
 ('ufo-files','inbou','公開文書','uf_dec2025','602件の記録を読む。答えが出ない記録には、そろって足りない物があった。','2027-01-01'),
 ('epstein-files','inbou','公開文書','ep_mcc','顧客リスト、消えた1分、口封じ。三つの噂を公的な記録で確かめる。','2027-01-01'),
 ('cursed-diamonds','horror','呪物','cu_hope','持ち主は本当に不幸になったのか。呪いを足した人たちを記録で追う。','2027-01-01'),
@@ -42,7 +43,7 @@ A=[
 ('black-hole','uchu','宇宙','bh_m87','なぜ写真が撮れた？ 落ちたらどうなる？ をやさしく。','2026-12-13'),
 ]
 # おすすめ順。はじめての人に読んでほしい記事から。新しい記事を書いたら、合う位置に足す（足さなければ、この並びのあとに新しい順で付く）
-OSUSUME=['ufo-files','epstein-files','dyatlov-pass','dark-web','kisaragi-station','freemason','illuminati','nessie','moon-landing','curse-tablets','cursed-diamonds','black-hole','hollow-moon','deep-sea-giants','hanako','atlantis','deep-sea-2026','kraken','dollar-eye','space-news-2026-12','flat-earth-myth','amanoiwayato']
+OSUSUME=['ufo-files','epstein-files','dyatlov-pass','dark-web','kisaragi-station','freemason','illuminati','nessie','moon-landing','antikythera','curse-tablets','cursed-diamonds','black-hole','hollow-moon','deep-sea-giants','hanako','atlantis','deep-sea-2026','kraken','dollar-eye','space-news-2026-12','flat-earth-myth','amanoiwayato']
 HERO={'dyatlov-pass':None,'flat-earth-myth':None,'moon-landing':('am_boot','1969年7月、月面に残されたバズ・オルドリンの足跡'),'curse-tablets':None}
 VID=[('エプスタイン事件','裁判の記録と公開文書から、事件とその周りの陰謀論を確かめる','epstein-files'),
 ('UFOファイル','2026年に公開された記録に、何が書いてあるのか','ufo-files'),
@@ -61,7 +62,8 @@ DEEP=[('月から帰れなかったときの文章','1969年7月、使われず�
 ('ロズウェルの花柄テープ','残骸の「謎の文字」と、気球の部品を作った会社の話'),
 ('殺生石と火山ガス','九尾の狐の伝説は、危険を知らせる役目を果たしていたのか'),
 ('ガリレオの指','墓を移すときに持ち去られた指が、博物館に並ぶまで')]
-F=[('アメリカ政府は、宇宙人の証拠を公開した','2026年に公開された602件に、宇宙人の証拠だと認められた物はない。中心は「未解決」の記録で、距離や速さを計算できる材料が残っていないため、答えが出せない。','証拠なし','','ufo-files'),
+F=[('アンティキティラ島の機械は、超古代文明の遺物だ','刻まれた文字も月の名前もギリシャの物。同じ時代のキケロの本にも、似た装置が出てくる。太陽や月の動きを見せる、手回しの宇宙の模型と考えられる。','ギリシャの機械','','antikythera'),
+('アメリカ政府は、宇宙人の証拠を公開した','2026年に公開された602件に、宇宙人の証拠だと認められた物はない。中心は「未解決」の記録で、距離や速さを計算できる材料が残っていないため、答えが出せない。','証拠なし','','ufo-files'),
 ('エプスタインの「顧客リスト」がある','司法省とFBIは2025年7月、罪を示すような一覧は見つからなかったと発表した。名前の載った資料は大量にあるが、名前があることと罪を犯したことは別。出ていない資料も残る。','見つかっていない','o','epstein-files'),
 ('ホープダイヤの持ち主は、みんな不幸になった','おもな持ち主7人のうち、不運な話が残るのは3人。1909年の新聞には、記録の裏付けがない犠牲者が並んでいた。宝石商が噂を売り文句に使ったとも見られている。','後から足された話','','cursed-diamonds'),
 ('イルミナティは今も世界を支配している','1776年にドイツ南部で生まれた本物の秘密結社だが、1787年に活動を終えた。今の噂は、1790年代の本と、1960年代に雑誌へ送られたいたずらの文章が育てた。','記録が否定','','illuminati'),

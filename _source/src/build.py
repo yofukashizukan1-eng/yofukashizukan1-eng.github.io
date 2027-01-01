@@ -53,6 +53,7 @@ class Site:
         if 'file' in m:
             f=m['file'].replace(' ','_');h=hashlib.md5(f.encode()).hexdigest();q=quote(f);a=f'{h[0]}/{h[:2]}/{q}'
             t='thumbnail.'+f.rsplit('.',1)[1] if len(f.encode())>160 else q   # 長すぎる名前は、Commons側で thumbnail に縮められる
+            if f.endswith('.svg'):t+='.png'   # 図（SVG）は、Commons側でPNGに直した物を出す
             return f'https://thumb.wikimedia.org/wikipedia/commons/thumb/{a}/960px-{t}' if m['w']==960 else f'https://upload.wikimedia.org/wikipedia/commons/{a}'
         if not os.path.exists(f'{R}/src/img/{n}.jpg'):sys.exit(f'画像が無い: {n}')
         return f'{s.r}img/{n}.jpg'
