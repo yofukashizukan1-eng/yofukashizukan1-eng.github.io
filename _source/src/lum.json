@@ -36,5 +36,9 @@
 "jw_cut": 0.9,
 "jw_flow": 0.9,
 "jw_hope": 0.9,
-"jw_koh": 0.9
+"jw_koh": 0.9,
+"cr_hopemail": 0.63,
+"cr_kohcrown": 0.5,
+"cr_kohrep": 0.9,
+"cr_nadir": 0.81
 }

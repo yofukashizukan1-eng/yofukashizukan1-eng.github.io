@@ -1459,16 +1459,18 @@
   "license": "CC BY 2.0",
   "artist": "aiva.",
   "page": "https://commons.wikimedia.org/wiki/File:Replica_of_the_Koh-i-Noor_(cropped).jpg",
-  "w": 1280,
-  "h": 1280
+  "w": 960,
+  "h": 960,
+  "b": 0.9
  },
  "cr_kohcrown": {
   "title": "File:Queen Mary's Crown.png",
   "license": "Public domain",
   "artist": "Cyril James Humphries Davenport",
   "page": "https://commons.wikimedia.org/wiki/File:Queen_Mary%27s_Crown.png",
-  "w": 1280,
-  "h": 1386
+  "w": 960,
+  "h": 1039,
+  "b": 0.5
  },
  "cr_nadir": {
   "title": "File:Nadir Shah on the Peacock Throne after his defeat of Muhammad Shah. ca. 1850, San Diego MOA.jpg",
@@ -1476,7 +1478,8 @@
   "artist": "AnonymousUnknown author",
   "page": "https://commons.wikimedia.org/wiki/File:Nadir_Shah_on_the_Peacock_Throne_after_his_defeat_of_Muhammad_Shah._ca._1850,_San_Diego_MOA.jpg",
   "w": 960,
-  "h": 746
+  "h": 746,
+  "b": 0.75
  },
  "cr_duleep": {
   "title": "File:\"The Maharajah Dhulep Sing\", by J. D. Harding after Charles Stewart Hardinge, 1847.jpg",
@@ -1515,8 +1518,9 @@
   "license": "Public domain",
   "artist": "United States Post Office Department",
   "page": "https://commons.wikimedia.org/wiki/File:Hope_Diamond_US_Mail_parcel-1958.jpg",
-  "w": 500,
-  "h": 392
+  "w": 720,
+  "h": 565,
+  "b": 0.6
  },
  "cr_victoria": {
   "title": "File:Franz Xaver Winterhalter Queen Victoria (cropped).jpg",
