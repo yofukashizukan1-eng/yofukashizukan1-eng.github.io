@@ -16,6 +16,7 @@ DOMAIN='yofukashi-files.com'  # 独自ドメイン。2026-12-26に設定済み�
 IRAI='https://uketsuke.yofukashi-files.com/irai'  # 題材の依頼の受け取り口（Cloudflare Workers の住所＋/irai）。空のあいだは、依頼ページも道も出ない
 ADS=()  # 広告（AdSense）。審査に通ったら ('ca-pub-番号','広告枠の番号')
 NOAD=['epstein-files','dark-web','dyatlov-pass','freemason']  # 広告を出さない記事（犯罪や、実際に亡くなった人の話）
+DVTH={'1017803':'https://d1ldvf68ux039x.cloudfront.net/thumbs/frames/video/2608/1017803/DOD_111887446.0000001/800x450_q95.jpg'}  # DVIDS（アメリカ軍の公式配信）の映像の見出し画像
 X=''   # Xのアカウントができたら https://x.com/名前 を入れる。全ページに道が出る
 A=[
 ('antikythera','rekishi','古代の技術','ak_main','沈没船から出た歯車。何を計算し、どこまで正確だったのか。','2027-01-01'),
