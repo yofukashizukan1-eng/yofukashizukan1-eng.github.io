@@ -42,7 +42,7 @@ if(i>=h0&&h0>=0)put(o=>{o.i=i;o.h=chap(i);o.p=Math.round(100*i/(end>0?end:ch.len
 ['wheel','touchmove','keydown','pointerdown'].forEach(n=>addEventListener(n,()=>{mv=true},{passive:true}));
 addEventListener('scroll',()=>{if(!w)w=setTimeout(save,500)},{passive:true});addEventListener('pagehide',()=>{if(w){clearTimeout(w);save()}});
 /* 記事の中の映像。押したら、その場で再生の窓に替える */
-document.addEventListener('click',e=>{const a=e.target.closest('.mp');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();const f=mk('iframe');f.src=a.dataset.m;f.title=a.dataset.t;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';a.replaceWith(f);f.focus()});
+document.addEventListener('click',e=>{const a=e.target.closest('.mp');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();const f=mk('iframe');f.src=a.dataset.m;f.title=a.dataset.t;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';if(f.src.includes('dvidshub')){f.setAttribute('scrolling','no');f.style.cssText='aspect-ratio:auto;height:'+Math.round(a.offsetWidth*9/16+26)+'px'}a.replaceWith(f);f.focus()});
 /* クイズ */
 const q=$('.kq');if(q){const Q=JSON.parse(q.dataset.q),[mi,ko]=q.dataset.i.split('|');let n=0,ok=0;
 const say=(k,t)=>{const d=mk('div','ty'+(k?' k':'')),g=mk('img'),c=mk('div');g.src=k?ko:mi;g.alt='';c.append(mk('b','',k?'コタ':'ミミ'),mk('p','',t));d.append(g,c);return d};
