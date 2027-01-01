@@ -1,0 +1,47 @@
+# 管理室（kanri.yofukashi-files.com）で直した内容を、自動で組み立てて公開する。
+# 動くのは「管理室：」で始まる変更のときだけ。組み立てに失敗したら、その変更を取り消して、サイトを元のままに保つ。
+name: 管理室の変更を公開
+on:
+  push:
+    branches: [main]
+    paths: ['_source/**']
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: kumitate
+  cancel-in-progress: false
+jobs:
+  kumitate:
+    if: startsWith(github.event.head_commit.message, '管理室：')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main, fetch-depth: 30}
+      - name: 組み立てて公開
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.sha }}
+          REPO: ${{ github.repository }}
+        run: |
+          git config user.name yofukashizukan
+          git config user.email yofukashizukan1-eng@users.noreply.github.com
+          ok=1
+          for i in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            if (cd _source && python3 src/build.py https://yofukashizukan1-eng.github.io) && [ -s _source/out/pages/index.html ]; then
+              cp -r _source/out/pages/. .
+              m='サイトを組み立て直し'; ok=1
+            else
+              git reset -q --hard origin/main
+              git revert --no-edit "$SHA" && git commit -q --amend -m '取り消し：組み立てられない変更だったので、元に戻した'
+              ok=0
+            fi
+            git add -A
+            [ $ok = 1 ] && { git diff --cached --quiet || git commit -q -m "$m"; }
+            if git push -q origin HEAD:main; then break; fi
+            sleep 5
+          done
+          gh api -X POST "repos/$REPO/pages/builds" || echo '公開の合図は不要でした'
+          [ $ok = 1 ]
