@@ -4,8 +4,10 @@
   "license": "Public domain",
   "artist": "Master Sgt. Ken Hammond, U.S. Air Force",
   "page": "https://commons.wikimedia.org/wiki/File:The_Pentagon_US_Department_of_Defense_building.jpg",
-  "w": 1280,
-  "h": 808
+  "w": 960,
+  "h": 606,
+  "file": "The Pentagon US Department of Defense building.jpg",
+  "b": 0.8
  },
  "ufo_whitehouse": {
   "title": "File:North Façade White House.JPG",
@@ -84,8 +86,10 @@
   "license": "Public domain",
   "artist": "Bob Simons, U.S. Air Force",
   "page": "https://commons.wikimedia.org/wiki/File:NORADTunnelEntrance1.jpg",
-  "w": 1280,
-  "h": 854
+  "w": 960,
+  "h": 640,
+  "file": "NORADTunnelEntrance1.jpg",
+  "b": 0.8
  },
  "ufo_starlink": {
   "title": "File:Trails made by Starlink satellites (iau-ann19035a).jpg",
@@ -124,8 +128,10 @@
   "license": "Public domain",
   "artist": "United States Air Force",
   "page": "https://commons.wikimedia.org/wiki/File:Mogul_balloon_train_USAF_1995.png",
-  "w": 970,
-  "h": 1028
+  "w": 960,
+  "h": 1017,
+  "file": "Mogul balloon train USAF 1995.png",
+  "b": 0.8
  },
  "ufo_highdive": {
   "title": "File:The Roswell Report - Case Closed.jpg",
@@ -156,8 +162,10 @@
   "license": "Public domain",
   "artist": "Mass Communications Specialist 3rd Class Kristopher Wilson",
   "page": "https://commons.wikimedia.org/wiki/File:FA-18F-USN-RedRippers-20070406.jpg",
-  "w": 1280,
-  "h": 956
+  "w": 960,
+  "h": 717,
+  "file": "FA-18F-USN-RedRippers-20070406.jpg",
+  "b": 0.8
  },
  "ufo_roosevelt": {
   "title": "File:200125-N-LH674-1073 USS Theodore Roosevelt (CVN-71).jpg",
@@ -220,8 +228,10 @@
   "license": "Public domain",
   "artist": "Tech. Sgt. Lee Schading",
   "page": "https://commons.wikimedia.org/wiki/File:An_air-to-air_front_view_of_a_AC-130_Hercules_aircraft_in-flight_near_Hurlburt_Field_DF-ST-89-00413.jpg",
-  "w": 1280,
-  "h": 861
+  "w": 960,
+  "h": 646,
+  "file": "An air-to-air front view of a AC-130 Hercules aircraft in-flight near Hurlburt Field DF-ST-89-00413.jpg",
+  "b": 0.8
  },
  "ufo_u2": {
   "title": "File:SmithsonianU2rightside.JPG",
@@ -276,8 +286,10 @@
   "license": "CC BY-SA 4.0",
   "artist": "Fotoafdrukken Koninklijke Luchtmacht",
   "page": "https://commons.wikimedia.org/wiki/File:Een_Cougar_tijdens_nachtelijk_flare-dispensing_boven_zee.jpg",
-  "w": 1280,
-  "h": 1008
+  "w": 960,
+  "h": 756,
+  "file": "Een Cougar tijdens nachtelijk flare-dispensing boven zee.jpg",
+  "b": 0.8
  },
  "ufo_missile": {
   "title": "File:AIM-9L DF-ST-82-10199.jpg",
@@ -2247,8 +2259,10 @@
   "license": "Public domain",
   "artist": "United States Air Force",
   "page": "https://commons.wikimedia.org/wiki/File:1952_UFO_Flap_-_Air_Force_frequency_graph_of_UFO_reports.png",
-  "w": 1280,
-  "h": 794
+  "w": 960,
+  "h": 595,
+  "file": "1952 UFO Flap - Air Force frequency graph of UFO reports.png",
+  "b": 0.6
  },
  "uf_a51": {
   "title": "File:Area 51 28 August 1968 2.jpg",
@@ -2272,7 +2286,9 @@
   "artist": "MilborneOne",
   "page": "https://commons.wikimedia.org/wiki/File:01-RIAT2003-80-0786-F-117A-USAF.jpg",
   "w": 876,
-  "h": 495
+  "h": 495,
+  "file": "01-RIAT2003-80-0786-F-117A-USAF.jpg",
+  "b": 0.8
  },
  "uf_balloon": {
   "title": "File:Chinese balloon over Billings, MT-1 February 2023.jpg",
@@ -3669,5 +3685,95 @@
   "artist": "よふかし図書館",
   "page": "https://yofukashi-files.com/articles/cursed-diamonds/",
   "b": 0.9
+ },
+ "uf_dec2025": {
+  "title": "File:UAP Photo December 2025.jpg",
+  "file": "UAP Photo December 2025.jpg",
+  "license": "Public domain",
+  "artist": "アメリカ国防総省",
+  "page": "https://commons.wikimedia.org/wiki/File:UAP_Photo_December_2025.jpg",
+  "w": 960,
+  "h": 640,
+  "b": 0.8
+ },
+ "ep_mcc": {
+  "title": "File:MCC New York jeh.JPG",
+  "file": "MCC New York jeh.JPG",
+  "license": "CC0",
+  "artist": "Jim.henderson",
+  "page": "https://commons.wikimedia.org/wiki/File:MCC_New_York_jeh.JPG",
+  "w": 960,
+  "h": 765,
+  "b": 0.8
+ },
+ "ep_sign": {
+  "title": "File:Signature of Jeffrey Epstein in Non-Prosecution Agreement of Jeffrey Epstein by Alexander Acosta, Page 7.jpg",
+  "file": "Signature of Jeffrey Epstein in Non-Prosecution Agreement of Jeffrey Epstein by Alexander Acosta, Page 7.jpg",
+  "license": "Public domain",
+  "artist": "アメリカ連邦検事局",
+  "page": "https://commons.wikimedia.org/wiki/File:Signature_of_Jeffrey_Epstein_in_Non-Prosecution_Agreement_of_Jeffrey_Epstein_by_Alexander_Acosta%2C_Page_7.jpg",
+  "w": 944,
+  "h": 325,
+  "b": 0.6
+ },
+ "ep_herald": {
+  "title": "File:Miami Herald building.jpg",
+  "file": "Miami Herald building.jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "Marc Averette",
+  "page": "https://commons.wikimedia.org/wiki/File:Miami_Herald_building.jpg",
+  "w": 960,
+  "h": 720,
+  "b": 0.8
+ },
+ "ep_court": {
+  "title": "File:Thurgood Marshall United States Courthouse 2018-06-14.jpg",
+  "file": "Thurgood Marshall United States Courthouse 2018-06-14.jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "aismallard",
+  "page": "https://commons.wikimedia.org/wiki/File:Thurgood_Marshall_United_States_Courthouse_2018-06-14.jpg",
+  "w": 960,
+  "h": 720,
+  "b": 0.8
+ },
+ "ep_doj": {
+  "title": "File:2014-04-04-Robert-F-Kennedy-Department-of-Justice-Building-Washington-DC.jpg",
+  "file": "2014-04-04-Robert-F-Kennedy-Department-of-Justice-Building-Washington-DC.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Gunnar Klack",
+  "page": "https://commons.wikimedia.org/wiki/File:2014-04-04-Robert-F-Kennedy-Department-of-Justice-Building-Washington-DC.jpg",
+  "w": 960,
+  "h": 747,
+  "b": 0.8
+ },
+ "ep_memo": {
+  "title": "File:First page of the memo released in July 2025 by the FBI about the final investigation findings of Jeffrey Epstein 01.jpg",
+  "file": "First page of the memo released in July 2025 by the FBI about the final investigation findings of Jeffrey Epstein 01.jpg",
+  "license": "Public domain",
+  "artist": "United States Department of Justice",
+  "page": "https://commons.wikimedia.org/wiki/File:First_page_of_the_memo_released_in_July_2025_by_the_FBI_about_the_final_investigation_findings_of_Jeffrey_Epstein_01.jpg",
+  "w": 960,
+  "h": 1259,
+  "b": 0.6
+ },
+ "ep_capitol": {
+  "title": "File:United States Capitol west front edit2.jpg",
+  "file": "United States Capitol west front edit2.jpg",
+  "license": "Public domain",
+  "artist": "Architect of the Capitol",
+  "page": "https://commons.wikimedia.org/wiki/File:United_States_Capitol_west_front_edit2.jpg",
+  "w": 960,
+  "h": 497,
+  "b": 0.8
+ },
+ "ep_nm": {
+  "title": "File:New Mexico State Capitol 2.jpg",
+  "file": "New Mexico State Capitol 2.jpg",
+  "license": "CC BY 4.0",
+  "artist": "F McGady",
+  "page": "https://commons.wikimedia.org/wiki/File:New_Mexico_State_Capitol_2.jpg",
+  "w": 960,
+  "h": 721,
+  "b": 0.8
  }
 }
