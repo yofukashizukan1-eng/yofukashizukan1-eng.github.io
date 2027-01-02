@@ -3957,5 +3957,113 @@
   "artist": "よふかし図書館",
   "page": "https://yofukashi-files.com/articles/oarfish-quake/",
   "b": 0.9
+ },
+ "pe_eld": {
+  "title": "File:USS Eldridge (DE-173) underway, circa in 1944.jpg",
+  "file": "USS Eldridge (DE-173) underway, circa in 1944.jpg",
+  "license": "Public domain",
+  "artist": "U.S. Navy",
+  "page": "https://commons.wikimedia.org/wiki/File:USS_Eldridge_%28DE-173%29_underway%2C_circa_in_1944.jpg",
+  "w": 729,
+  "h": 398,
+  "b": 0.9
+ },
+ "pe_yard": {
+  "title": "File:Aerial view of the Philadelphia Naval Shipyard Reserve Basin on 19 May 1955 (80-G-668655).jpg",
+  "file": "Aerial view of the Philadelphia Naval Shipyard Reserve Basin on 19 May 1955 (80-G-668655).jpg",
+  "license": "Public domain",
+  "artist": "U.S. Navy（撮影者不明）",
+  "page": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_Philadelphia_Naval_Shipyard_Reserve_Basin_on_19_May_1955_%2880-G-668655%29.jpg",
+  "w": 960,
+  "h": 975,
+  "b": 0.7
+ },
+ "pe_lib": {
+  "title": "File:SS John W. Brown aerial photo.jpg",
+  "file": "SS John W. Brown aerial photo.jpg",
+  "license": "Public domain",
+  "artist": "作者不明（1943年ごろ）",
+  "page": "https://commons.wikimedia.org/wiki/File:SS_John_W._Brown_aerial_photo.jpg",
+  "w": 960,
+  "h": 735,
+  "b": 0.7
+ },
+ "pe_luft": {
+  "title": "File:Luftmine (LM).jpg",
+  "file": "Luftmine (LM).jpg",
+  "license": "Public domain",
+  "artist": "Lieutenant Hugh Randall Syme",
+  "page": "https://commons.wikimedia.org/wiki/File:Luftmine_%28LM%29.jpg",
+  "w": 424,
+  "h": 638,
+  "b": 0.7
+ },
+ "pe_timm": {
+  "title": "File:USS Timmerman (DD-828) underway off Newport RI in 1953.jpg",
+  "file": "USS Timmerman (DD-828) underway off Newport RI in 1953.jpg",
+  "license": "Public domain",
+  "artist": "U.S. Navy",
+  "page": "https://commons.wikimedia.org/wiki/File:USS_Timmerman_%28DD-828%29_underway_off_Newport_RI_in_1953.jpg",
+  "w": 960,
+  "h": 723,
+  "b": 0.6
+ },
+ "pe_canal": {
+  "title": "File:Chesapeake and Delaware Canal eastern entrance.jpg",
+  "file": "Chesapeake and Delaware Canal eastern entrance.jpg",
+  "license": "Public domain",
+  "artist": "Anthony Bley, U.S. Army Corps of Engineers",
+  "page": "https://commons.wikimedia.org/wiki/File:Chesapeake_and_Delaware_Canal_eastern_entrance.jpg",
+  "w": 960,
+  "h": 632,
+  "b": 0.7
+ },
+ "pe_largs": {
+  "title": "File:HMS Largs by night with incomplete Diffused Lighting Camouflage 1942.jpg",
+  "file": "HMS Largs by night with incomplete Diffused Lighting Camouflage 1942.jpg",
+  "license": "Public domain",
+  "artist": "UK Admiralty",
+  "page": "https://commons.wikimedia.org/wiki/File:HMS_Largs_by_night_with_incomplete_Diffused_Lighting_Camouflage_1942.jpg",
+  "w": 960,
+  "h": 312,
+  "b": 0.9
+ },
+ "pe_rim": {
+  "title": "File:HMCS Rimouski K121 MC-2853.jpg",
+  "file": "HMCS Rimouski K121 MC-2853.jpg",
+  "license": "Public domain",
+  "artist": "Ken Macpherson / Naval Museum of Alberta",
+  "page": "https://commons.wikimedia.org/wiki/File:HMCS_Rimouski_K121_MC-2853.jpg",
+  "w": 960,
+  "h": 545,
+  "b": 0.55
+ },
+ "pe_dates": {
+  "title": "2隻がいた場所（1943年）",
+  "license": "当館で作った図",
+  "artist": "よふかし図書館",
+  "page": "https://yofukashi-files.com/articles/philadelphia-experiment/",
+  "b": 0.9
+ },
+ "pe_map": {
+  "title": "エルドリッジの航路",
+  "license": "当館で作った図",
+  "artist": "よふかし図書館",
+  "page": "https://yofukashi-files.com/articles/philadelphia-experiment/",
+  "b": 0.9
+ },
+ "pe_degauss": {
+  "title": "消磁の考え方",
+  "license": "当館で作った図",
+  "artist": "よふかし図書館",
+  "page": "https://yofukashi-files.com/articles/philadelphia-experiment/",
+  "b": 0.9
+ },
+ "pe_letter": {
+  "title": "Letter of Albert Einstein to Lieutenant Stephen Brunauer, 6/18/1943",
+  "license": "Public domain",
+  "artist": "アメリカ国立公文書館（305248）。説明の文字は当館",
+  "page": "https://docsteach.org/documents/document/1-letter-of-albert-einstein-to-the-lieutenant-stephen-brunauer-us-navy-bureau-of-ordnance",
+  "b": 0.8
  }
 }

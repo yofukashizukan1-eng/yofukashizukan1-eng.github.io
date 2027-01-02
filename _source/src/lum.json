@@ -48,5 +48,9 @@
 "kao_mimi": 0.9,
 "oa_chance": 0.9,
 "oa_dots": 0.9,
-"oa_toyama": 0.9
+"oa_toyama": 0.9,
+"pe_dates": 0.9,
+"pe_degauss": 0.9,
+"pe_letter": 0.8,
+"pe_map": 0.9
 }

@@ -19,6 +19,7 @@ NOAD=['epstein-files','dark-web','dyatlov-pass','freemason']  # 広告を出さ�
 DVTH={'1017803':'https://d1ldvf68ux039x.cloudfront.net/thumbs/frames/video/2608/1017803/DOD_111887446.0000001/800x450_q95.jpg'}  # DVIDS（アメリカ軍の公式配信）の映像の見出し画像
 X=''   # Xのアカウントができたら https://x.com/名前 を入れる。全ページに道が出る
 A=[
+('philadelphia-experiment','inbou','陰謀論','pe_eld','噂の日、その船は別の港にいた。消えた軍艦の話を、日誌と手紙で解く。','2027-01-02'),
 ('oarfish-quake','shinkai','深海魚と地震','oa_navy','前ぶれなのか、336件の記録を数えた。当たりは1件、それも別の魚。','2027-01-02'),
 ('antikythera','rekishi','古代の技術','ak_main','沈没船から出た歯車。何を計算し、どこまで正確だったのか。','2027-01-01'),
 ('ufo-files','inbou','公開文書','uf_dec2025','602件の記録を読む。答えが出ない記録には、そろって足りない物があった。','2027-01-01'),
@@ -45,7 +46,7 @@ A=[
 ('black-hole','uchu','宇宙','bh_m87','なぜ写真が撮れた？ 落ちたらどうなる？ をやさしく。','2026-12-13'),
 ]
 # おすすめ順。はじめての人に読んでほしい記事から。新しい記事を書いたら、合う位置に足す（足さなければ、この並びのあとに新しい順で付く）
-OSUSUME=['ufo-files','epstein-files','dyatlov-pass','dark-web','kisaragi-station','freemason','illuminati','nessie','oarfish-quake','moon-landing','antikythera','curse-tablets','cursed-diamonds','black-hole','hollow-moon','deep-sea-giants','hanako','atlantis','deep-sea-2026','kraken','dollar-eye','space-news-2026-12','flat-earth-myth','amanoiwayato']
+OSUSUME=['ufo-files','epstein-files','dyatlov-pass','dark-web','kisaragi-station','freemason','illuminati','nessie','oarfish-quake','moon-landing','philadelphia-experiment','antikythera','curse-tablets','cursed-diamonds','black-hole','hollow-moon','deep-sea-giants','hanako','atlantis','deep-sea-2026','kraken','dollar-eye','space-news-2026-12','flat-earth-myth','amanoiwayato']
 HERO={'dyatlov-pass':None,'flat-earth-myth':None,'moon-landing':('am_boot','1969年7月、月面に残されたバズ・オルドリンの足跡'),'curse-tablets':None}
 VID=[('エプスタイン事件','裁判の記録と公開文書から、事件とその周りの陰謀論を確かめる','epstein-files'),
 ('UFOファイル','2026年に公開された記録に、何が書いてあるのか','ufo-files'),
@@ -64,7 +65,8 @@ DEEP=[('月から帰れなかったときの文章','1969年7月、使われず�
 ('ロズウェルの花柄テープ','残骸の「謎の文字」と、気球の部品を作った会社の話'),
 ('殺生石と火山ガス','九尾の狐の伝説は、危険を知らせる役目を果たしていたのか'),
 ('ガリレオの指','墓を移すときに持ち去られた指が、博物館に並ぶまで')]
-F=[('リュウグウノツカイがあがると、大地震が来る','深海魚が現れた記録336件のうち、30日以内に100キロ以内で大きな地震があったのは1件。それも別の魚だった。富山湾では冬に多く見つかるが、地震は一年を通して起きている。','前ぶれではない','','oarfish-quake'),
+F=[('アメリカ海軍は1943年、軍艦を透明にして瞬間移動させた','航海日誌では、噂の日、船はニューヨークにいた。話の出どころは一人の船員の手紙で、船の名前も本人が間違いだと認めている。機雷から気づかれなくする「消磁」は本物の技術。','記録が否定','','philadelphia-experiment'),
+('リュウグウノツカイがあがると、大地震が来る','深海魚が現れた記録336件のうち、30日以内に100キロ以内で大きな地震があったのは1件。それも別の魚だった。富山湾では冬に多く見つかるが、地震は一年を通して起きている。','前ぶれではない','','oarfish-quake'),
 ('アンティキティラ島の機械は、超古代文明の遺物だ','刻まれた文字も月の名前もギリシャの物。同じ時代のキケロの本にも、似た装置が出てくる。太陽や月の動きを見せる、手回しの宇宙の模型と考えられる。','ギリシャの機械','','antikythera'),
 ('アメリカ政府は、宇宙人の証拠を公開した','2026年に公開された602件に、宇宙人の証拠だと認められた物はない。中心は「未解決」の記録で、距離や速さを計算できる材料が残っていないため、答えが出せない。','証拠なし','','ufo-files'),
 ('エプスタインの「顧客リスト」がある','司法省とFBIは2025年7月、罪を示すような一覧は見つからなかったと発表した。名前の載った資料は大量にあるが、名前があることと罪を犯したことは別。出ていない資料も残る。','見つかっていない','o','epstein-files'),
